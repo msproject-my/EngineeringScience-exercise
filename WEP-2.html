@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set 2 | Latihan Interaktif - Work, Energy & Power (CLO1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf.js untuk muat turun PDF terus dalam 1 halaman A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .scheme-box {
+            transition: all 0.3s ease-in-out;
+        }
+        .option-card {
+            transition: all 0.2s ease;
+        }
+        .option-card:hover {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+        /* Mod kompak apabila dijana menjadi PDF supaya muat dalam 1 muka surat A4 */
+        .pdf-compact-mode {
+            width: 760px !important;
+            max-width: 760px !important;
+            padding: 18px 22px !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+        }
+        .pdf-compact-mode .slip-header {
+            padding-bottom: 10px !important;
+            margin-bottom: 0 !important;
+        }
+        .pdf-compact-mode .slip-title {
+            font-size: 17px !important;
+            line-height: 1.2 !important;
+        }
+        .pdf-compact-mode .slip-score-box {
+            padding: 6px 12px !important;
+        }
+        .pdf-compact-mode .slip-score-val {
+            font-size: 20px !important;
+        }
+        .pdf-compact-mode .slip-meta-box {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode .slip-parts-grid {
+            gap: 6px !important;
+        }
+        .pdf-compact-mode .slip-part-card {
+            padding: 6px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode table {
+            font-size: 10.5px !important;
+            line-height: 1.3 !important;
+        }
+        .pdf-compact-mode th,
+        .pdf-compact-mode td {
+            padding: 5px 7px !important;
+        }
+        .pdf-compact-mode .slip-footer {
+            padding-top: 6px !important;
+            font-size: 9.5px !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- Header / Banner -->
+    <header class="no-print bg-gradient-to-r from-blue-900 to-sky-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                <span class="bg-blue-950/60 text-blue-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-blue-400/30">SET 2 • WORK, ENERGY & POWER • CLO1</span>
+                <h1 class="text-lg sm:text-2xl font-bold mt-1">Latihan Interaktif: Kerja, Tenaga & Kuasa</h1>
+            </div>
+            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shrink-0">
+                <div class="text-center sm:text-right">
+                    <div class="text-xs text-blue-100">Markah Semasa</div>
+                    <div id="header-score" class="text-xl font-extrabold text-amber-300">0 / 25</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6" id="quiz-container">
+
+        <!-- Maklumat Pelajar (Nama, No. Matrik & Kelas) -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                <h2 class="font-bold text-slate-900 text-base">Maklumat Pelajar (Untuk Helaian Slip Keputusan)</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Penuh Pelajar</label>
+                    <input type="text" id="student-name" placeholder="Contoh: Aiman Hakim bin Zulkifli" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">No. Matrik / ID Pelajar</label>
+                    <input type="text" id="student-id" placeholder="Contoh: 10DEE25F1050" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kelas / Seksyen</label>
+                    <input type="text" id="student-class" placeholder="Contoh: DEE1B / Kumpulan 2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Arahan Pelajar -->
+        <div class="no-print bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl shadow-sm">
+            <h2 class="font-bold text-blue-900 text-sm">Arahan kepada Pelajar (Set 2 - Work, Energy & Power):</h2>
+            <p class="text-xs sm:text-sm text-blue-800 mt-1 leading-relaxed">
+                Sila lengkapkan maklumat diri di atas dan pilih jawapan yang paling tepat bagi setiap bahagian. Klik butang <strong>"Semak & Jana Helaian Keputusan"</strong> di bahagian bawah untuk menyemak markah mengikut <strong>Skema Pemarkahan</strong> (25 Markah Penuh) serta memuat turun slip keputusan anda dalam format PDF.
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (a): KERJA, TENAGA KINETIK & PRINSIP KEABADIAN TENAGA (8M)   -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-blue-700 mr-1.5">(a)</span>
+                    <span class="font-semibold text-slate-800">Definitions, SI Units & Principle of Conservation of Energy</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Takrifan, Unit SI & Prinsip Keabadian Tenaga</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">8 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (a)(i) Define work and its SI unit (2 marks) -->
+                <div id="q-a1" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. Define work and its SI unit.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Takrifkan kerja dan unit SI nya.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[2 marks / 2 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">1. Takrifan Kerja (Work) [1m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a1_def" value="correct" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm"><strong>Hasil darab daya dengan sesaran</strong> pada arah daya bertindak (W = F × s).</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a1_def" value="wrong1" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Kadar perubahan tenaga atau kadar kerja yang dilakukan dalam satu saat.</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a1_def" value="wrong2" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga yang tersimpan dalam sesuatu objek disebabkan kedudukannya.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="a1_unit" class="block text-xs font-bold text-slate-800 uppercase">2. Unit SI bagi Kerja [1m]:</label>
+                            <select id="a1_unit" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500">
+                                <option value="">-- Pilih Unit SI Kerja --</option>
+                                <option value="Joule (J) atau N·m">Joule (J) atau N·m</option>
+                                <option value="Watt (W)">Watt (W)</option>
+                                <option value="Newton (N)">Newton (N)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="scheme-a1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (a)(ii) Define kinetic energy and its SI unit (2 marks) -->
+                <div id="q-a2" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. Define kinetic energy and its SI unit.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Takrifkan tenaga kinetik dan unit SI nya.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[2 marks / 2 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">1. Takrifan Tenaga Kinetik (Kinetic Energy) [1m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a2_def" value="wrong1" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga yang tersimpan dalam sesuatu objek disebabkan oleh ketinggian atau keadaannya.</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a2_def" value="correct" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga yang dimiliki oleh sesuatu objek disebabkan oleh <strong>pergerakan (halajunya)</strong> (Eₖ = ½mv²).</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a2_def" value="wrong2" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Nisbah kuasa keluaran berguna kepada kuasa masukan dalam peratus.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="a2_unit" class="block text-xs font-bold text-slate-800 uppercase">2. Unit SI bagi Tenaga Kinetik [1m]:</label>
+                            <select id="a2_unit" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500">
+                                <option value="">-- Pilih Unit SI Tenaga Kinetik --</option>
+                                <option value="Joule (J)">Joule (J)</option>
+                                <option value="Watt (W)">Watt (W)</option>
+                                <option value="kg·m/s">kg·m/s</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="scheme-a2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (a)(iii) State THREE (3) principle of conservation of energy with ONE (1) suitable example (4 marks) -->
+                <div id="q-a3" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">iii. State THREE (3) principle of conservation of energy with ONE (1) suitable example regarding the conservation of energy in real life.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Nyatakan TIGA (3) prinsip keabadian tenaga dengan SATU (1) contoh yang sesuai berkaitan prinsip keabadian tenaga.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <!-- 3 Pernyataan Prinsip Keabadian Tenaga [3m] -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">1. Pilih TIGA (3) pernyataan Prinsip Keabadian Tenaga [3m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="checkbox" name="a3_prin" value="Tenaga tidak boleh dicipta" class="mt-1 mr-2.5 rounded text-blue-600 a3-cb shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga <strong>tidak boleh dicipta</strong> (Energy cannot be created) [1m]</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="checkbox" name="a3_prin" value="Tenaga tidak boleh dimusnahkan" class="mt-1 mr-2.5 rounded text-blue-600 a3-cb shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga <strong>tidak boleh dimusnahkan</strong> (Energy cannot be destroyed) [1m]</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="checkbox" name="a3_prin" value="Tenaga boleh berubah daripada satu bentuk ke bentuk yang lain" class="mt-1 mr-2.5 rounded text-blue-600 a3-cb shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga <strong>boleh berubah daripada satu bentuk ke bentuk yang lain</strong> (jumlah tenaga sentiasa malar) [1m]</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="checkbox" name="a3_prin" value="Tenaga boleh dicipta dan dimusnahkan sesuka hati" class="mt-1 mr-2.5 rounded text-blue-600 a3-cb shrink-0">
+                                    <span class="text-xs sm:text-sm">Tenaga boleh dicipta baharu dan dihapuskan sepenuhnya dalam sistem tertutup</span>
+                                </label>
+                            </div>
+                            <p class="text-xs text-amber-600 font-medium hidden" id="a3-warn">* Anda hanya boleh memilih maksimum 3 pernyataan sahaja.</p>
+                        </div>
+
+                        <!-- 1 Contoh Kehidupan Sebenar [1m] -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">2. Pilih SATU (1) contoh dalam kehidupan sebenar [1m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a3_ex" value="correct" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Empangan hidroelektrik: Tenaga keupayaan graviti air bertukar kepada tenaga kinetik dan tenaga elektrik.</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a3_ex" value="wrong1" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Batu yang pegun di atas tanah tanpa sebarang perubahan bentuk tenaga.</span>
+                                </label>
+                                <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="a3_ex" value="wrong2" class="mt-1 mr-2.5 text-blue-600 shrink-0">
+                                    <span class="text-xs sm:text-sm">Objek yang terapung pegun di angkasa lepas tanpa geseran.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheme-a3" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (b): PENGIRAAN KERJA BERSUDUT & HALAJU TRAK (8 MARKAH)       -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-blue-700 mr-1.5">(b)</span>
+                    <span class="font-semibold text-slate-800">Work Done at an Angle & Kinetic Energy Velocity Calculation</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Pengiraan Kerja Bersudut & Halaju daripada Tenaga Kinetik</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">8 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (b)(i) Worker uses a broom F = 55 N, angle = 60°, s = 12 m (4 marks) -->
+                <div id="q-b1" class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. A worker uses a broom to push water across the floor with a force of 55 N acting at an angle of 60° to the floor. If the broom moves 12 m horizontally, calculate the work done by the worker.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Seorang pekerja menggunakan penyapu untuk menolak air di lantai dengan daya 55 N pada sudut 60° terhadap lantai. Jika penyapu bergerak sejauh 12 m secara mendatar, kirakan kerja yang dilakukan oleh pekerja tersebut.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="330 J" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">330 J</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="571.58 J" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">571.58 J</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="660 J" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">660 J</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="27.5 J" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">27.5 J</span>
+                        </label>
+                    </div>
+                    <div id="scheme-b1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (b)(ii) Cement mixer truck m = 25 000 kg, EK = 73 000 J (4 marks) -->
+                <div id="q-b2" class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. A cement mixer truck of mass 25 000 kg is moving along a straight road. Its kinetic energy is 73 000 J. Calculate the velocity of the truck.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Sebuah trak pengadun simen berjisim 25 000 kg bergerak di atas jalan lurus. Tenaga kinetik trak tersebut ialah 73 000 J. Kirakan halaju trak itu.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b2" value="2.42 m/s" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">2.42 m/s (atau 2.417 m/s)</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b2" value="5.84 m/s" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">5.84 m/s</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b2" value="1.71 m/s" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">1.71 m/s</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b2" value="2.92 m/s" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">2.92 m/s</span>
+                        </label>
+                    </div>
+                    <div id="scheme-b2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (c): KUASA KELUARAN & KECEKAPAN KREN (9 MARKAH)              -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-blue-700 mr-1.5">(c)</span>
+                    <span class="font-semibold text-slate-800">A crane lifts a weight of 2 000 N to a height of 5 m in 4 seconds. The crane uses 12 000 J of energy from its motor.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-1">Sebuah kren mengangkat berat 2 000 N ke ketinggian 5 m dalam masa 4 saat. Kren menggunakan tenaga sebanyak 12 000 J dari motor.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">9 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (c)(i) Calculate the power output of the crane (5 marks) -->
+                <div id="q-c1" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. Calculate the power output of the crane.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Kirakan kuasa keluaran kren.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[5 marks / 5 markah]</span>
+                    </div>
+
+                    <!-- Langkah kerja skema: Kerja keluaran (2m) + Kuasa keluaran (3m) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <label for="c1_work" class="block text-xs font-bold text-slate-700 mb-1.5">1. Kerja / Tenaga Keluaran Berguna (W_out = F × h) [2m]:</label>
+                            <select id="c1_work" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500">
+                                <option value="">-- Pilih Kerja / Tenaga Keluaran --</option>
+                                <option value="10,000 J">10,000 J</option>
+                                <option value="12,000 J">12,000 J</option>
+                                <option value="40,000 J">40,000 J</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="c1_pout" class="block text-xs font-bold text-slate-700 mb-1.5">2. Kuasa Keluaran Kren (P_out = W_out ÷ t) [3m]:</label>
+                            <select id="c1_pout" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500">
+                                <option value="">-- Pilih Kuasa Keluaran Kren --</option>
+                                <option value="2,500 W">2,500 W (atau 2.5 kW)</option>
+                                <option value="3,000 W">3,000 W (atau 3.0 kW)</option>
+                                <option value="500 W">500 W</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="scheme-c1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (c)(ii) Calculate the efficiency of the crane (4 marks) -->
+                <div id="q-c2" class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. Calculate the efficiency of the crane.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Hitungkan kecekapan kren.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_eff" value="83.33%" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">83.33%</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_eff" value="120.00%" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">120.00%</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_eff" value="16.67%" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">16.67%</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_eff" value="75.00%" class="mr-3 text-blue-600 shrink-0">
+                            <span class="font-mono text-sm">75.00%</span>
+                        </label>
+                    </div>
+
+                    <div id="scheme-c2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Butang Tindakan Utama -->
+        <div class="no-print flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button type="button" onclick="gradeQuiz()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3.5 px-8 rounded-xl shadow-md transition transform active:scale-95 text-base cursor-pointer">
+                Semak & Jana Helaian Keputusan
+            </button>
+            <button type="button" onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3.5 px-6 rounded-xl transition text-base cursor-pointer">
+                Set Semula Kuiz
+            </button>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (MUAT TURUN PDF 1 MUKA SURAT)           -->
+        <!-- ===================================================================== -->
+        <section id="result-sheet-wrapper" class="hidden space-y-4 pt-4">
+            
+            <!-- Bar Kawalan Muat Turun PDF Sahaja -->
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="text-center sm:text-left">
+                    <h3 class="font-bold text-sm sm:text-base">Helaian Keputusan Set 2 (Work, Energy & Power) Telah Dijana!</h3>
+                    <p class="text-xs text-slate-300">Muat turun slip keputusan lengkap ini terus dalam format PDF (muat 1 halaman A4).</p>
+                </div>
+                <div class="flex justify-center">
+                    <button type="button" id="btn-download-pdf" onclick="downloadResultPDF()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+                        </svg>
+                        <span>Muat Turun PDF (1 Halaman)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kertas Slip Keputusan 1 Helaian -->
+            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-4">
+                
+                <!-- Kepala Slip -->
+                <div class="slip-header border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Slip Keputusan Penilaian Interaktif • Set 2 (CLO1)</p>
+                        <h2 class="slip-title text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kerja, Tenaga, Kuasa & Kecekapan (Work, Energy & Power)</h2>
+                        <p class="text-xs text-slate-500 mt-1" id="slip-timestamp">Tarikh & Masa: -</p>
+                    </div>
+                    <div class="slip-score-box bg-blue-50 border-2 border-blue-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
+                        <span class="text-[11px] font-bold uppercase text-blue-800 tracking-wider">Markah Akhir</span>
+                        <span id="slip-total-score" class="slip-score-val text-2xl sm:text-3xl font-black text-blue-950">0 / 25</span>
+                        <span id="slip-grade-percent" class="text-xs font-bold text-blue-700">0% (Gred: -)</span>
+                    </div>
+                </div>
+
+                <!-- Butiran Pelajar -->
+                <div class="slip-meta-box grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
+                        <span id="slip-name" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
+                        <span id="slip-id" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
+                        <span id="slip-class" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Pecahan Bahagian -->
+                <div class="slip-parts-grid grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (a)</span>
+                        <span id="slip-part-a" class="font-extrabold text-slate-900 text-base">0 / 8</span>
+                    </div>
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (b)</span>
+                        <span id="slip-part-b" class="font-extrabold text-slate-900 text-base">0 / 8</span>
+                    </div>
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (c)</span>
+                        <span id="slip-part-c" class="font-extrabold text-slate-900 text-base">0 / 9</span>
+                    </div>
+                </div>
+
+                <!-- Jadual Perbandingan Jawapan Pelajar vs Skema Jawapan Sebenar -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-3 rounded-tl-lg w-14">Soalan</th>
+                                <th class="p-3">Jawapan Dipilih Pelajar</th>
+                                <th class="p-3">Jawapan Sebenar & Skema Pemarkahan</th>
+                                <th class="p-3 rounded-tr-lg text-center w-16">Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="slip-table-body" class="divide-y divide-slate-200 border border-slate-200">
+                            <!-- Diisi secara dinamik oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Nota Kaki Slip -->
+                <div class="slip-footer pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+                    <span>Dijana secara automatik oleh Sistem Penilaian Interaktif CLO1 (Set 2 - Work, Energy & Power)</span>
+                    <span>Skema Pemarkahan Standard Peperiksaan (25 Markah Penuh)</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mesej Notifikasi Custom -->
+    <div id="toast-msg" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
+
+    <script>
+        // Hadkan pilihan checkbox maksimum 3 untuk Bahagian (a)(iii)
+        function setupCheckboxLimit(selector, warnId, maxLimit) {
+            const checkboxes = document.querySelectorAll(selector);
+            const warnEl = document.getElementById(warnId);
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checked = document.querySelectorAll(selector + ':checked');
+                    if (checked.length > maxLimit) {
+                        cb.checked = false;
+                        warnEl.classList.remove('hidden');
+                        showToast(`Anda hanya dibenarkan memilih maksimum ${maxLimit} pernyataan sahaja.`);
+                    } else {
+                        warnEl.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        setupCheckboxLimit('.a3-cb', 'a3-warn', 3);
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function getGrade(percent) {
+            if (percent >= 80) return "A (Cemerlang)";
+            if (percent >= 65) return "B (Kepujian)";
+            if (percent >= 50) return "C (Lulus)";
+            if (percent >= 40) return "D (Lulus Lemah)";
+            return "F (Gagal - Perlu Ulangkaji)";
+        }
+
+        function gradeQuiz() {
+            let scoreA = 0;
+            let scoreB = 0;
+            let scoreC = 0;
+            const rowsData = [];
+
+            // --- (a)(i) Define work & SI unit (2 Markah) ---
+            let s_a1 = 0;
+            const a1Def = document.querySelector('input[name="a1_def"]:checked');
+            let a1DefText = "Tiada";
+            if (a1Def) {
+                if (a1Def.value === 'correct') {
+                    s_a1 += 1;
+                    a1DefText = "Hasil darab daya dengan sesaran pada arah daya (Betul)";
+                } else {
+                    a1DefText = "Salah";
+                }
+            }
+            const a1Unit = document.getElementById('a1_unit').value;
+            if (a1Unit === 'Joule (J) atau N·m') s_a1 += 1;
+            scoreA += s_a1;
+
+            const a1StudentSummary = `<strong>Takrifan:</strong> ${a1DefText}<br><strong>Unit SI:</strong> ${a1Unit || 'Tiada'}`;
+            const a1SchemeSummary = `<strong>Takrifan [1m]:</strong> Hasil darab daya dengan sesaran pada arah daya bertindak.<br><strong>Unit SI [1m]:</strong> Joule (J) atau N·m.`;
+
+            document.getElementById('scheme-a1').classList.remove('hidden');
+            document.getElementById('scheme-a1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(i):</span>
+                    <span>Markah Anda: ${s_a1} / 2</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(i)", student: a1StudentSummary, scheme: a1SchemeSummary, mark: `${s_a1} / 2`, full: s_a1 === 2 });
+
+            // --- (a)(ii) Define kinetic energy & SI unit (2 Markah) ---
+            let s_a2 = 0;
+            const a2Def = document.querySelector('input[name="a2_def"]:checked');
+            let a2DefText = "Tiada";
+            if (a2Def) {
+                if (a2Def.value === 'correct') {
+                    s_a2 += 1;
+                    a2DefText = "Tenaga disebabkan pergerakan/halajunya (Betul)";
+                } else {
+                    a2DefText = "Salah";
+                }
+            }
+            const a2Unit = document.getElementById('a2_unit').value;
+            if (a2Unit === 'Joule (J)') s_a2 += 1;
+            scoreA += s_a2;
+
+            const a2StudentSummary = `<strong>Takrifan:</strong> ${a2DefText}<br><strong>Unit SI:</strong> ${a2Unit || 'Tiada'}`;
+            const a2SchemeSummary = `<strong>Takrifan [1m]:</strong> Tenaga yang dimiliki oleh objek disebabkan pergerakan (halajunya).<br><strong>Unit SI [1m]:</strong> Joule (J).`;
+
+            document.getElementById('scheme-a2').classList.remove('hidden');
+            document.getElementById('scheme-a2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(ii):</span>
+                    <span>Markah Anda: ${s_a2} / 2</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(ii)", student: a2StudentSummary, scheme: a2SchemeSummary, mark: `${s_a2} / 2`, full: s_a2 === 2 });
+
+            // --- (a)(iii) THREE principles of conservation of energy + ONE example (4 Markah) ---
+            let s_a3 = 0;
+            const prinChecked = Array.from(document.querySelectorAll('.a3-cb:checked')).map(el => el.value);
+            const validPrinciples = [
+                'Tenaga tidak boleh dicipta',
+                'Tenaga tidak boleh dimusnahkan',
+                'Tenaga boleh berubah daripada satu bentuk ke bentuk yang lain'
+            ];
+            prinChecked.forEach(item => {
+                if (validPrinciples.includes(item)) s_a3 += 1;
+            });
+
+            const a3Ex = document.querySelector('input[name="a3_ex"]:checked');
+            let a3ExText = "Tiada";
+            if (a3Ex) {
+                if (a3Ex.value === 'correct') {
+                    s_a3 += 1;
+                    a3ExText = "Empangan hidroelektrik (Betul)";
+                } else {
+                    a3ExText = "Salah";
+                }
+            }
+            scoreA += s_a3;
+
+            const a3StudentSummary = `<strong>Prinsip:</strong> ${prinChecked.length ? prinChecked.join('; ') : 'Tiada'}<br><strong>Contoh:</strong> ${a3ExText}`;
+            const a3SchemeSummary = `<strong>Prinsip [3m]:</strong> Tenaga tidak boleh dicipta [1m], tidak boleh dimusnahkan [1m], tetapi boleh berubah bentuk [1m].<br><strong>Contoh [1m]:</strong> Empangan hidroelektrik (tenaga keupayaan → kinetik → elektrik).`;
+
+            document.getElementById('scheme-a3').classList.remove('hidden');
+            document.getElementById('scheme-a3').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(iii):</span>
+                    <span>Markah Anda: ${s_a3} / 4</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a3SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(iii)", student: a3StudentSummary, scheme: a3SchemeSummary, mark: `${s_a3} / 4`, full: s_a3 === 4 });
+
+            // --- (b)(i) Work done by worker using broom W = F s cos θ (4 Markah) ---
+            let s_b1 = 0;
+            const b1Ans = document.querySelector('input[name="b1"]:checked');
+            const b1Val = b1Ans ? b1Ans.value : "Tiada jawapan dipilih";
+            if (b1Val === '330 J') s_b1 = 4;
+            scoreB += s_b1;
+
+            const b1SchemeSummary = `<span class="font-mono text-xs">W = F s cos θ [1m]<br>W = 55 × 12 × cos 60° = 660 × 0.5 [2m]<br>W = <strong>330 J</strong> [1m]</span>`;
+            document.getElementById('scheme-b1').classList.remove('hidden');
+            document.getElementById('scheme-b1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(i):</span>
+                    <span>Markah Anda: ${s_b1} / 4</span>
+                </div>
+                <div class="text-emerald-800">${b1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(i)", student: `<span class="font-mono">${b1Val}</span>`, scheme: b1SchemeSummary, mark: `${s_b1} / 4`, full: s_b1 === 4 });
+
+            // --- (b)(ii) Velocity of cement mixer truck (4 Markah) ---
+            let s_b2 = 0;
+            const b2Ans = document.querySelector('input[name="b2"]:checked');
+            const b2Val = b2Ans ? b2Ans.value : "Tiada jawapan dipilih";
+            if (b2Val === '2.42 m/s') s_b2 = 4;
+            scoreB += s_b2;
+
+            const b2SchemeSummary = `<span class="font-mono text-xs">Eₖ = ½mv² → 73,000 = ½(25,000)v² [2m]<br>v² = 73,000 / 12,500 = 5.84 [1m]<br>v = √5.84 = <strong>2.42 m/s</strong> [1m]</span>`;
+            document.getElementById('scheme-b2').classList.remove('hidden');
+            document.getElementById('scheme-b2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(ii):</span>
+                    <span>Markah Anda: ${s_b2} / 4</span>
+                </div>
+                <div class="text-emerald-800">${b2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(ii)", student: `<span class="font-mono">${b2Val}</span>`, scheme: b2SchemeSummary, mark: `${s_b2} / 4`, full: s_b2 === 4 });
+
+            // --- (c)(i) Power output of the crane (5 Markah: 2m kerja + 3m kuasa) ---
+            let s_c1 = 0;
+            const c1Work = document.getElementById('c1_work').value;
+            const c1Pout = document.getElementById('c1_pout').value;
+
+            if (c1Work === '10,000 J') s_c1 += 2;
+            if (c1Pout === '2,500 W') s_c1 += 3;
+            scoreC += s_c1;
+
+            const c1StudentSummary = `Kerja Keluaran: <span class="font-mono">${c1Work || 'Tiada'}</span><br>Kuasa Keluaran: <span class="font-mono">${c1Pout || 'Tiada'}</span>`;
+            const c1SchemeSummary = `<span class="font-mono text-xs">W_out = F × h = 2,000 × 5 = <strong>10,000 J</strong> [2m]<br>P_out = W_out / t = 10,000 / 4 = <strong>2,500 W</strong> (2.5 kW) [3m]</span>`;
+
+            document.getElementById('scheme-c1').classList.remove('hidden');
+            document.getElementById('scheme-c1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(i):</span>
+                    <span>Markah Anda: ${s_c1} / 5</span>
+                </div>
+                <div class="text-emerald-800">${c1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(c)(i)", student: c1StudentSummary, scheme: c1SchemeSummary, mark: `${s_c1} / 5`, full: s_c1 === 5 });
+
+            // --- (c)(ii) Efficiency of the crane (4 Markah) ---
+            let s_c2 = 0;
+            const c2Eff = document.querySelector('input[name="c2_eff"]:checked');
+            const c2EffVal = c2Eff ? c2Eff.value : "Tiada jawapan dipilih";
+            if (c2EffVal === '83.33%') s_c2 = 4;
+            scoreC += s_c2;
+
+            const c2SchemeSummary = `<span class="font-mono text-xs">η = (E_out / E_in) × 100% (atau P_out / P_in × 100%) [1m]<br>η = (10,000 / 12,000) × 100% [2m]<br>η = <strong>83.33%</strong> [1m]</span>`;
+            document.getElementById('scheme-c2').classList.remove('hidden');
+            document.getElementById('scheme-c2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(ii):</span>
+                    <span>Markah Anda: ${s_c2} / 4</span>
+                </div>
+                <div class="text-emerald-800">${c2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(c)(ii)", student: `<span class="font-mono">${c2EffVal}</span>`, scheme: c2SchemeSummary, mark: `${s_c2} / 4`, full: s_c2 === 4 });
+
+            // --- KEMASKINI SKOR & HELAIAN KEPUTUSAN RASMI ---
+            const totalScore = scoreA + scoreB + scoreC;
+            const percentage = Math.round((totalScore / 25) * 100);
+            const gradeLabel = getGrade(percentage);
+
+            const studentName = document.getElementById('student-name').value.trim() || "Pelajar (Tidak Dinyatakan)";
+            const studentId = document.getElementById('student-id').value.trim() || "-";
+            const studentClass = document.getElementById('student-class').value.trim() || "-";
+            const nowStr = new Date().toLocaleString('ms-MY', { dateStyle: 'long', timeStyle: 'short' });
+
+            document.getElementById('header-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-timestamp').textContent = `Tarikh & Masa Penilaian: ${nowStr}`;
+            document.getElementById('slip-name').textContent = studentName;
+            document.getElementById('slip-id').textContent = studentId;
+            document.getElementById('slip-class').textContent = studentClass;
+
+            document.getElementById('slip-total-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-grade-percent').textContent = `${percentage}% • ${gradeLabel}`;
+            document.getElementById('slip-part-a').textContent = `${scoreA} / 8`;
+            document.getElementById('slip-part-b').textContent = `${scoreB} / 8`;
+            document.getElementById('slip-part-c').textContent = `${scoreC} / 9`;
+
+            const tbody = document.getElementById('slip-table-body');
+            tbody.innerHTML = rowsData.map(row => `
+                <tr class="${row.full ? 'bg-emerald-50/40' : 'bg-white'}">
+                    <td class="p-3 font-bold text-slate-900 align-top">${row.q}</td>
+                    <td class="p-3 text-slate-700 align-top">${row.student}</td>
+                    <td class="p-3 text-emerald-900 bg-emerald-50/30 align-top">${row.scheme}</td>
+                    <td class="p-3 font-extrabold text-center align-top ${row.full ? 'text-emerald-700' : 'text-amber-700'}">${row.mark}</td>
+                </tr>
+            `).join('');
+
+            const sheetWrapper = document.getElementById('result-sheet-wrapper');
+            sheetWrapper.classList.remove('hidden');
+            sheetWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            showToast(`Penilaian Set 2 (Work, Energy & Power) selesai! Markah: ${totalScore} / 25 (${percentage}%)`);
+        }
+
+        // Fungsi Muat Turun 1 Helaian Slip Keputusan terus sebagai PDF (1 muka surat A4)
+        async function downloadResultPDF() {
+            const slipEl = document.getElementById('official-slip');
+            const btn = document.getElementById('btn-download-pdf');
+            const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
+            const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+            if (typeof html2pdf === 'undefined') {
+                showToast("Pustaka PDF sedang dimuatkan. Sila cuba sebentar lagi.");
+                return;
+            }
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Menjana PDF 1 Halaman...</span>';
+
+            slipEl.classList.add('pdf-compact-mode');
+
+            const opt = {
+                margin:       [6, 6, 6, 6],
+                filename:     `Slip_Keputusan_WorkEnergyPower_Set2_${safeName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all'] }
+            };
+
+            try {
+                await html2pdf().set(opt).from(slipEl).save();
+                showToast("Fail PDF Set 2 (Work, Energy & Power) berjaya dimuat turun dalam 1 halaman!");
+            } catch (err) {
+                showToast("Gagal menjana PDF secara automatik. Sila cuba semula.");
+            } finally {
+                slipEl.classList.remove('pdf-compact-mode');
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHTML;
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.scheme-box').forEach(el => el.classList.add('hidden'));
+            document.getElementById('result-sheet-wrapper').classList.add('hidden');
+            document.getElementById('header-score').textContent = '0 / 25';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Kuiz Set 2 (Work, Energy & Power) telah ditetapkan semula.");
+        }
+    </script>
+</body>
+</html>
