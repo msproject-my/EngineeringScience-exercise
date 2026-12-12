@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set 2 | Latihan Interaktif - Solid and Fluid (CLO1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf.js untuk muat turun PDF terus dalam 1 halaman A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .scheme-box {
+            transition: all 0.3s ease-in-out;
+        }
+        .option-card {
+            transition: all 0.2s ease;
+        }
+        .option-card:hover {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+        }
+        /* Mod kompak apabila dijana menjadi PDF supaya muat dalam 1 muka surat A4 */
+        .pdf-compact-mode {
+            width: 760px !important;
+            max-width: 760px !important;
+            padding: 18px 22px !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+        }
+        .pdf-compact-mode .slip-header {
+            padding-bottom: 10px !important;
+            margin-bottom: 0 !important;
+        }
+        .pdf-compact-mode .slip-title {
+            font-size: 17px !important;
+            line-height: 1.2 !important;
+        }
+        .pdf-compact-mode .slip-score-box {
+            padding: 6px 12px !important;
+        }
+        .pdf-compact-mode .slip-score-val {
+            font-size: 20px !important;
+        }
+        .pdf-compact-mode .slip-meta-box {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode .slip-parts-grid {
+            gap: 6px !important;
+        }
+        .pdf-compact-mode .slip-part-card {
+            padding: 6px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode table {
+            font-size: 10.5px !important;
+            line-height: 1.3 !important;
+        }
+        .pdf-compact-mode th,
+        .pdf-compact-mode td {
+            padding: 5px 7px !important;
+        }
+        .pdf-compact-mode .slip-footer {
+            padding-top: 6px !important;
+            font-size: 9.5px !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- Header / Banner -->
+    <header class="no-print bg-gradient-to-r from-sky-900 to-blue-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                <span class="bg-sky-950/60 text-sky-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-sky-400/30">SET 2 • SOLID AND FLUID • CLO1</span>
+                <h1 class="text-lg sm:text-2xl font-bold mt-1">Latihan Interaktif: Solid and Fluid</h1>
+            </div>
+            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shrink-0">
+                <div class="text-center sm:text-right">
+                    <div class="text-xs text-sky-100">Markah Semasa</div>
+                    <div id="header-score" class="text-xl font-extrabold text-amber-300">0 / 25</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6" id="quiz-container">
+
+        <!-- Maklumat Pelajar (Nama, No. Matrik & Kelas) -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
+                <h2 class="font-bold text-slate-900 text-base">Maklumat Pelajar (Untuk Helaian Slip Keputusan)</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Penuh Pelajar</label>
+                    <input type="text" id="student-name" placeholder="Contoh: Muhammad Irfan bin Salleh" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">No. Matrik / ID Pelajar</label>
+                    <input type="text" id="student-id" placeholder="Contoh: 10DEE25F1080" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kelas / Seksyen</label>
+                    <input type="text" id="student-class" placeholder="Contoh: DEE1B / Kumpulan 2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Arahan Pelajar -->
+        <div class="no-print bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-xl shadow-sm">
+            <h2 class="font-bold text-sky-900 text-sm">Arahan kepada Pelajar (Set 2 - Solid and Fluid):</h2>
+            <p class="text-xs sm:text-sm text-sky-800 mt-1 leading-relaxed">
+                Sila lengkapkan maklumat diri di atas dan pilih jawapan yang paling tepat bagi setiap bahagian (menggunakan nilai pecutan graviti <strong>g = 9.81 m/s²</strong>). Klik butang <strong>"Semak & Jana Helaian Keputusan"</strong> di bahagian bawah untuk menyemak markah mengikut <strong>Skema Pemarkahan</strong> (25 Markah Penuh) serta memuat turun slip keputusan anda dalam format PDF.
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (a): PRINSIP ARCHIMEDES & CIRI PEPEJAL, CECAIR, GAS (8M)     -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-sky-700 mr-1.5">(a)</span>
+                    <span class="font-semibold text-slate-800">Archimedes Principle & Characteristics of Solid, Liquid and Gas</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Prinsip Archimedes & Ciri-ciri Pepejal, Cecair dan Gas</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">8 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (a)(i) State the definition of Archimedes Principle (2 marks) -->
+                <div id="q-a1" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. State the definition of Archimedes Principle.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Nyatakan definisi Prinsip Archimedes.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[2 marks / 2 markah]</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">Pilih pernyataan definisi Prinsip Archimedes yang tepat (2 markah):</label>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_arch" value="correct" class="mt-1 mr-3 text-sky-600 focus:ring-sky-500 shrink-0">
+                                <span class="text-sm leading-snug">Apabila suatu objek <strong>direndam sepenuhnya atau sebahagiannya</strong> di dalam bendalir, ia mengalami <strong>daya apungan (tujah ke atas) yang sama dengan berat bendalir yang disesarkan</strong>. <br><span class="text-xs text-slate-500 italic">(When a body is wholly or partially immersed in a fluid, it experiences an upthrust / buoyant force equal to the weight of the fluid displaced.)</span></span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_arch" value="wrong1" class="mt-1 mr-3 text-sky-600 focus:ring-sky-500 shrink-0">
+                                <span class="text-sm leading-snug">Tekanan yang dikenakan ke atas bendalir tertutup akan dipindahkan secara seragam ke seluruh bendalir tersebut. <br><span class="text-xs text-slate-500 italic">(Pressure applied to an enclosed fluid is transmitted undiminished to every part of the fluid.)</span></span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_arch" value="wrong2" class="mt-1 mr-3 text-sky-600 focus:ring-sky-500 shrink-0">
+                                <span class="text-sm leading-snug">Apabila halaju bendalir bertambah, tekanan dalam bendalir tersebut akan berkurang. <br><span class="text-xs text-slate-500 italic">(When the speed of a fluid increases, the pressure within the fluid decreases.)</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="scheme-a1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (a)(ii) List TWO (2) characteristics of each solid, liquid and gas (6 marks) -->
+                <div id="q-a2" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. List TWO (2) characteristics of each solid, liquid and gas.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Senaraikan DUA (2) ciri bagi setiap pepejal, cecair dan gas.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[6 marks / 6 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Pepejal (Solid) [2m] -->
+                        <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                                <h4 class="font-bold text-xs uppercase text-slate-800">1. Pepejal / Solid [2m]</h4>
+                            </div>
+                            <div>
+                                <label for="a2_solid_1" class="block text-xs font-semibold text-slate-700 mb-1">Ciri 1 (Bentuk & Isipadu) [1m]:</label>
+                                <select id="a2_solid_1" class="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Pilih Ciri 1 --</option>
+                                    <option value="Mempunyai bentuk dan isipadu tetap">Mempunyai bentuk dan isipadu tetap</option>
+                                    <option value="Mengikut bentuk bekas tetapi isipadu tetap">Mengikut bentuk bekas tetapi isipadu tetap</option>
+                                    <option value="Tiada bentuk dan isipadu tetap">Tiada bentuk dan isipadu tetap</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="a2_solid_2" class="block text-xs font-semibold text-slate-700 mb-1">Ciri 2 (Kebolehmampatan) [1m]:</label>
+                                <select id="a2_solid_2" class="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Pilih Ciri 2 --</option>
+                                    <option value="Tidak boleh dimampatkan (zarah tersusun rapat)">Tidak boleh dimampatkan (zarah tersusun rapat)</option>
+                                    <option value="Sukar dimampatkan">Sukar dimampatkan</option>
+                                    <option value="Sangat mudah dimampatkan">Sangat mudah dimampatkan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Cecair (Liquid) [2m] -->
+                        <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                                <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
+                                <h4 class="font-bold text-xs uppercase text-slate-800">2. Cecair / Liquid [2m]</h4>
+                            </div>
+                            <div>
+                                <label for="a2_liq_1" class="block text-xs font-semibold text-slate-700 mb-1">Ciri 1 (Bentuk & Isipadu) [1m]:</label>
+                                <select id="a2_liq_1" class="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Pilih Ciri 1 --</option>
+                                    <option value="Mempunyai bentuk dan isipadu tetap">Mempunyai bentuk dan isipadu tetap</option>
+                                    <option value="Isipadu tetap tetapi mengikut bentuk bekas">Isipadu tetap tetapi mengikut bentuk bekas</option>
+                                    <option value="Tiada bentuk dan isipadu tetap">Tiada bentuk dan isipadu tetap</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="a2_liq_2" class="block text-xs font-semibold text-slate-700 mb-1">Ciri 2 (Sifat Aliran) [1m]:</label>
+                                <select id="a2_liq_2" class="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Pilih Ciri 2 --</option>
+                                    <option value="Tidak boleh mengalir">Tidak boleh mengalir</option>
+                                    <option value="Boleh mengalir dan sukar dimampatkan">Boleh mengalir dan sukar dimampatkan</option>
+                                    <option value="Sangat mudah dimampatkan">Sangat mudah dimampatkan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Gas [2m] -->
+                        <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                                <h4 class="font-bold text-xs uppercase text-slate-800">3. Gas [2m]</h4>
+                            </div>
+                            <div>
+                                <label for="a2_gas_1" class="block text-xs font-semibold text-slate-700 mb-1">Ciri 1 (Bentuk & Isipadu) [1m]:</label>
+                                <select id="a2_gas_1" class="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Pilih Ciri 1 --</option>
+                                    <option value="Mempunyai bentuk dan isipadu tetap">Mempunyai bentuk dan isipadu tetap</option>
+                                    <option value="Isipadu tetap tetapi mengikut bentuk bekas">Isipadu tetap tetapi mengikut bentuk bekas</option>
+                                    <option value="Tiada bentuk dan isipadu tetap (memenuhi ruang)">Tiada bentuk dan isipadu tetap (memenuhi ruang)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="a2_gas_2" class="block text-xs font-semibold text-slate-700 mb-1">Ciri 2 (Kebolehmampatan) [1m]:</label>
+                                <select id="a2_gas_2" class="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Pilih Ciri 2 --</option>
+                                    <option value="Tidak boleh dimampatkan">Tidak boleh dimampatkan</option>
+                                    <option value="Sukar dimampatkan">Sukar dimampatkan</option>
+                                    <option value="Sangat mudah dimampatkan (zarah berjauhan)">Sangat mudah dimampatkan (zarah berjauhan)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheme-a2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (b): KETUMPATAN BANDINGAN & TEKANAN SILINDER (9 MARKAH)      -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-sky-700 mr-1.5">(b)</span>
+                    <span class="font-semibold text-slate-800">Density, Relative Density & Pressure on a Cylindrical Container</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Ketumpatan, Ketumpatan Bandingan & Tekanan Bekas Silinder</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">9 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (b)(i) Copper block density and relative density (4 marks) -->
+                <div id="q-b1" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. A copper block with a volume of 0.0075 m³ is placed in water. The block weighs 1.02 kg. Calculate the copper block density and its relative density. (Given ρ_water = 1000 kg/m³)</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Satu bongkah kuprum berisipadu 0.0075 m³ dimasukkan ke dalam air. Berat bongkah kuprum itu adalah 1.02 kg. Cari ketumpatan bahan dan ketumpatan bandingannya. (Diberi ρ_water = 1000 kg/m³)</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <!-- Ketumpatan Bongkah Kuprum (ρ) [2m] -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">1. Ketumpatan Bongkah Kuprum (ρ = m ÷ V) [2m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="b1_dens" value="136 kg/m³" class="mr-2.5 text-sky-600 shrink-0">
+                                    <span class="font-mono text-sm">136 kg/m³</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="b1_dens" value="0.00765 kg/m³" class="mr-2.5 text-sky-600 shrink-0">
+                                    <span class="font-mono text-sm">0.00765 kg/m³</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="b1_dens" value="1,360 kg/m³" class="mr-2.5 text-sky-600 shrink-0">
+                                    <span class="font-mono text-sm">1,360 kg/m³</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Ketumpatan Bandingan (Relative Density) [2m] -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">2. Ketumpatan Bandingan (ρ_bahan ÷ ρ_air) [2m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="b1_rel" value="0.136" class="mr-2.5 text-sky-600 shrink-0">
+                                    <span class="font-mono text-sm">0.136 (tiada unit)</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="b1_rel" value="1.36" class="mr-2.5 text-sky-600 shrink-0">
+                                    <span class="font-mono text-sm">1.36</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="b1_rel" value="136,000" class="mr-2.5 text-sky-600 shrink-0">
+                                    <span class="font-mono text-sm">136,000</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheme-b1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (b)(ii) Cylindrical container mass calculation (5 marks) -->
+                <div id="q-b2" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. A cylindrical container with a base diameter of 0.5 m in contact with the floor exerts a pressure of 9500 Pa on the floor. Calculate the mass of the container.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Sebuah bekas silinder dengan diameter tapak 0.5 m bersentuhan dengan lantai memberikan tekanan 9500 Pa ke atas lantai. Kirakan jisim bekas tersebut.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[5 marks / 5 markah]</span>
+                    </div>
+
+                    <!-- Langkah kerja skema (5 Markah: 1.5m Luas Tapak A, 1.5m Daya F=PA, 2m Jisim m=F/g) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <label for="b2_area" class="block text-xs font-bold text-slate-700 mb-1.5">1. Luas Tapak Bulatan (A = πr² = π(0.25)²) [1.5m]:</label>
+                            <select id="b2_area" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Pilih Luas Tapak Silinder --</option>
+                                <option value="0.1963 m²">0.1963 m² (0.1964 m²)</option>
+                                <option value="0.7854 m²">0.7854 m²</option>
+                                <option value="0.25 m²">0.25 m²</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="b2_force" class="block text-xs font-bold text-slate-700 mb-1.5">2. Daya / Berat Bekas (F = P × A) [1.5m]:</label>
+                            <select id="b2_force" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Pilih Nilai Daya (N) --</option>
+                                <option value="1,865.32 N">1,865.32 N (1,864.85 N)</option>
+                                <option value="7,461.28 N">7,461.28 N</option>
+                                <option value="4,750.00 N">4,750.00 N</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">3. Pilih Jisim Bekas Silinder (Mass, m = F ÷ g) [2m]:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_mass" value="190.14 kg" class="mr-2 text-sky-600 shrink-0">
+                                <span class="font-mono text-sm">190.14 kg (190.1 kg)</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_mass" value="760.58 kg" class="mr-2 text-sky-600 shrink-0">
+                                <span class="font-mono text-sm">760.58 kg</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_mass" value="484.20 kg" class="mr-2 text-sky-600 shrink-0">
+                                <span class="font-mono text-sm">484.20 kg</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_mass" value="18.65 kg" class="mr-2 text-sky-600 shrink-0">
+                                <span class="font-mono text-sm">18.65 kg</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="scheme-b2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (c): SISTEM HIDRAULIK (DAYA TUJAH & JARAK OMBOH) (8 MARKAH)  -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-sky-700 mr-1.5">(c)</span>
+                    <span class="font-semibold text-slate-800">A basic hydraulic system consists of a small piston and a large piston with a cross-sectional area of 4 cm² and 50 cm² respectively. When a force of 25 N is applied to the small piston, the small piston moves down by 10 cm. Calculate:</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-1">Satu sistem hidraulik yang asas terdiri daripada omboh kecil dan omboh besar dengan luas keratan rentas 4 cm² dan 50 cm² masing-masing. Apabila satu daya 25 N dikenakan ke atas omboh kecil, omboh kecil itu bergerak ke bawah sebanyak 10 cm. Hitungkan:</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">8 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (c)(i) thrust exerted on the large piston (4 marks) -->
+                <div id="q-c1" class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. thrust exerted on the large piston. / <span class="italic font-normal">daya tujah yang dikenakan ke atas omboh besar.</span></h3>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1_thrust" value="312.5 N" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">312.5 N</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1_thrust" value="2.0 N" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">2.0 N</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1_thrust" value="125.0 N" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">125.0 N</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1_thrust" value="500.0 N" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">500.0 N</span>
+                        </label>
+                    </div>
+
+                    <div id="scheme-c1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (c)(ii) distance of the large piston moves upward in cm (4 marks) -->
+                <div id="q-c2" class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. distance of the large piston moves upward in cm. / <span class="italic font-normal">jarak omboh besar naik ke atas dalam cm.</span></h3>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_dist" value="0.8 cm" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">0.8 cm</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_dist" value="125 cm" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">125 cm</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_dist" value="8.0 cm" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">8.0 cm</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c2_dist" value="2.0 cm" class="mr-3 text-sky-600 shrink-0">
+                            <span class="font-mono text-sm">2.0 cm</span>
+                        </label>
+                    </div>
+
+                    <div id="scheme-c2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Butang Tindakan Utama -->
+        <div class="no-print flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button type="button" onclick="gradeQuiz()" class="bg-sky-700 hover:bg-sky-800 text-white font-bold py-3.5 px-8 rounded-xl shadow-md transition transform active:scale-95 text-base cursor-pointer">
+                Semak & Jana Helaian Keputusan
+            </button>
+            <button type="button" onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3.5 px-6 rounded-xl transition text-base cursor-pointer">
+                Set Semula Kuiz
+            </button>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (MUAT TURUN PDF 1 MUKA SURAT)           -->
+        <!-- ===================================================================== -->
+        <section id="result-sheet-wrapper" class="hidden space-y-4 pt-4">
+            
+            <!-- Bar Kawalan Muat Turun PDF Sahaja -->
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="text-center sm:text-left">
+                    <h3 class="font-bold text-sm sm:text-base">Helaian Keputusan Set 2 (Solid and Fluid) Telah Dijana!</h3>
+                    <p class="text-xs text-slate-300">Muat turun slip keputusan lengkap ini terus dalam format PDF (muat 1 halaman A4).</p>
+                </div>
+                <div class="flex justify-center">
+                    <button type="button" id="btn-download-pdf" onclick="downloadResultPDF()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+                        </svg>
+                        <span>Muat Turun PDF (1 Halaman)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kertas Slip Keputusan 1 Helaian -->
+            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-4">
+                
+                <!-- Kepala Slip -->
+                <div class="slip-header border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-sky-700">Slip Keputusan Penilaian Interaktif • Set 2 (CLO1)</p>
+                        <h2 class="slip-title text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Pepejal & Bendalir (Solid and Fluid)</h2>
+                        <p class="text-xs text-slate-500 mt-1" id="slip-timestamp">Tarikh & Masa: -</p>
+                    </div>
+                    <div class="slip-score-box bg-sky-50 border-2 border-sky-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
+                        <span class="text-[11px] font-bold uppercase text-sky-800 tracking-wider">Markah Akhir</span>
+                        <span id="slip-total-score" class="slip-score-val text-2xl sm:text-3xl font-black text-sky-950">0 / 25</span>
+                        <span id="slip-grade-percent" class="text-xs font-bold text-sky-700">0% (Gred: -)</span>
+                    </div>
+                </div>
+
+                <!-- Butiran Pelajar -->
+                <div class="slip-meta-box grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
+                        <span id="slip-name" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
+                        <span id="slip-id" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
+                        <span id="slip-class" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Pecahan Bahagian -->
+                <div class="slip-parts-grid grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (a)</span>
+                        <span id="slip-part-a" class="font-extrabold text-slate-900 text-base">0 / 8</span>
+                    </div>
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (b)</span>
+                        <span id="slip-part-b" class="font-extrabold text-slate-900 text-base">0 / 9</span>
+                    </div>
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (c)</span>
+                        <span id="slip-part-c" class="font-extrabold text-slate-900 text-base">0 / 8</span>
+                    </div>
+                </div>
+
+                <!-- Jadual Perbandingan Jawapan Pelajar vs Skema Jawapan Sebenar -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-3 rounded-tl-lg w-14">Soalan</th>
+                                <th class="p-3">Jawapan Dipilih Pelajar</th>
+                                <th class="p-3">Jawapan Sebenar & Skema Pemarkahan</th>
+                                <th class="p-3 rounded-tr-lg text-center w-16">Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="slip-table-body" class="divide-y divide-slate-200 border border-slate-200">
+                            <!-- Diisi secara dinamik oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Nota Kaki Slip -->
+                <div class="slip-footer pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+                    <span>Dijana secara automatik oleh Sistem Penilaian Interaktif CLO1 (Set 2 - Solid and Fluid)</span>
+                    <span>Skema Pemarkahan Standard Peperiksaan (25 Markah Penuh)</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mesej Notifikasi Custom -->
+    <div id="toast-msg" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function getGrade(percent) {
+            if (percent >= 80) return "A (Cemerlang)";
+            if (percent >= 65) return "B (Kepujian)";
+            if (percent >= 50) return "C (Lulus)";
+            if (percent >= 40) return "D (Lulus Lemah)";
+            return "F (Gagal - Perlu Ulangkaji)";
+        }
+
+        function gradeQuiz() {
+            let scoreA = 0;
+            let scoreB = 0;
+            let scoreC = 0;
+            const rowsData = [];
+
+            // --- (a)(i) State definition of Archimedes Principle (2 Markah) ---
+            let s_a1 = 0;
+            const a1Arch = document.querySelector('input[name="a1_arch"]:checked');
+            let a1ArchText = "Tiada jawapan dipilih";
+            if (a1Arch) {
+                if (a1Arch.value === 'correct') {
+                    s_a1 = 2;
+                    a1ArchText = "Daya apungan sama dengan berat bendalir yang disesarkan (Betul)";
+                } else {
+                    a1ArchText = "Salah";
+                }
+            }
+            scoreA += s_a1;
+
+            const a1SchemeSummary = `Apabila objek <strong>direndam sepenuhnya atau sebahagiannya</strong> dalam bendalir [1m], ia mengalami <strong>daya apungan yang sama dengan berat bendalir yang disesarkan</strong> [1m].`;
+
+            document.getElementById('scheme-a1').classList.remove('hidden');
+            document.getElementById('scheme-a1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(i):</span>
+                    <span>Markah Anda: ${s_a1} / 2</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(i)", student: a1ArchText, scheme: a1SchemeSummary, mark: `${s_a1} / 2`, full: s_a1 === 2 });
+
+            // --- (a)(ii) TWO characteristics of solid, liquid and gas (6 Markah) ---
+            let s_a2 = 0;
+            const s1 = document.getElementById('a2_solid_1').value;
+            const s2 = document.getElementById('a2_solid_2').value;
+            const l1 = document.getElementById('a2_liq_1').value;
+            const l2 = document.getElementById('a2_liq_2').value;
+            const g1 = document.getElementById('a2_gas_1').value;
+            const g2 = document.getElementById('a2_gas_2').value;
+
+            if (s1 === 'Mempunyai bentuk dan isipadu tetap') s_a2 += 1;
+            if (s2 === 'Tidak boleh dimampatkan (zarah tersusun rapat)') s_a2 += 1;
+            if (l1 === 'Isipadu tetap tetapi mengikut bentuk bekas') s_a2 += 1;
+            if (l2 === 'Boleh mengalir dan sukar dimampatkan') s_a2 += 1;
+            if (g1 === 'Tiada bentuk dan isipadu tetap (memenuhi ruang)') s_a2 += 1;
+            if (g2 === 'Sangat mudah dimampatkan (zarah berjauhan)') s_a2 += 1;
+            scoreA += s_a2;
+
+            const a2StudentSummary = `<strong>Pepejal:</strong> ${s1 || '-'} | ${s2 || '-'}<br><strong>Cecair:</strong> ${l1 || '-'} | ${l2 || '-'}<br><strong>Gas:</strong> ${g1 || '-'} | ${g2 || '-'}`;
+            const a2SchemeSummary = `<strong>Pepejal [2m]:</strong> Bentuk & isipadu tetap [1m]; Tidak boleh dimampatkan [1m].<br><strong>Cecair [2m]:</strong> Isipadu tetap, ikut bentuk bekas [1m]; Boleh mengalir & sukar dimampatkan [1m].<br><strong>Gas [2m]:</strong> Tiada bentuk & isipadu tetap [1m]; Sangat mudah dimampatkan [1m].`;
+
+            document.getElementById('scheme-a2').classList.remove('hidden');
+            document.getElementById('scheme-a2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(ii):</span>
+                    <span>Markah Anda: ${s_a2} / 6</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(ii)", student: a2StudentSummary, scheme: a2SchemeSummary, mark: `${s_a2} / 6`, full: s_a2 === 6 });
+
+            // --- (b)(i) Copper block density & relative density (4 Markah) ---
+            let s_b1 = 0;
+            const b1Dens = document.querySelector('input[name="b1_dens"]:checked');
+            const b1DensVal = b1Dens ? b1Dens.value : "Tiada";
+            if (b1DensVal === '136 kg/m³') s_b1 += 2;
+
+            const b1Rel = document.querySelector('input[name="b1_rel"]:checked');
+            const b1RelVal = b1Rel ? b1Rel.value : "Tiada";
+            if (b1RelVal === '0.136') s_b1 += 2;
+            scoreB += s_b1;
+
+            const b1StudentSummary = `Ketumpatan: <span class="font-mono">${b1DensVal}</span><br>Ketumpatan Bandingan: <span class="font-mono">${b1RelVal}</span>`;
+            const b1SchemeSummary = `<span class="font-mono text-xs">ρ = m / V = 1.02 / 0.0075 = <strong>136 kg/m³</strong> [2m]<br>Ketumpatan Bandingan = ρ_kuprum / ρ_air = 136 / 1000 = <strong>0.136</strong> [2m]</span>`;
+
+            document.getElementById('scheme-b1').classList.remove('hidden');
+            document.getElementById('scheme-b1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(i):</span>
+                    <span>Markah Anda: ${s_b1} / 4</span>
+                </div>
+                <div class="text-emerald-800">${b1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(i)", student: b1StudentSummary, scheme: b1SchemeSummary, mark: `${s_b1} / 4`, full: s_b1 === 4 });
+
+            // --- (b)(ii) Mass of cylindrical container (5 Markah) ---
+            let s_b2 = 0;
+            const b2Area = document.getElementById('b2_area').value;
+            const b2Force = document.getElementById('b2_force').value;
+            const b2Mass = document.querySelector('input[name="b2_mass"]:checked');
+            const b2MassVal = b2Mass ? b2Mass.value : "Tiada";
+
+            if (b2Area === '0.1963 m²') s_b2 += 1.5;
+            if (b2Force === '1,865.32 N') s_b2 += 1.5;
+            if (b2MassVal === '190.14 kg') s_b2 += 2;
+            scoreB += s_b2;
+
+            const b2StudentSummary = `A: <span class="font-mono">${b2Area || 'Tiada'}</span>, F: <span class="font-mono">${b2Force || 'Tiada'}</span><br>Jisim: <strong>${b2MassVal}</strong>`;
+            const b2SchemeSummary = `<span class="font-mono text-xs">A = π(0.25)² = <strong>0.1963 m²</strong> [1.5m]; F = P × A = 9500 × 0.19635 = <strong>1,865.32 N</strong> [1.5m]<br>m = F / g = 1,865.32 / 9.81 = <strong>190.14 kg</strong> (190.1 kg) [2m]</span>`;
+
+            document.getElementById('scheme-b2').classList.remove('hidden');
+            document.getElementById('scheme-b2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(ii):</span>
+                    <span>Markah Anda: ${s_b2} / 5</span>
+                </div>
+                <div class="text-emerald-800">${b2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(ii)", student: b2StudentSummary, scheme: b2SchemeSummary, mark: `${s_b2} / 5`, full: s_b2 === 5 });
+
+            // --- (c)(i) Thrust exerted on the large piston (4 Markah) ---
+            let s_c1 = 0;
+            const c1Ans = document.querySelector('input[name="c1_thrust"]:checked');
+            const c1Val = c1Ans ? c1Ans.value : "Tiada jawapan dipilih";
+            if (c1Val === '312.5 N') s_c1 = 4;
+            scoreC += s_c1;
+
+            const c1SchemeSummary = `<span class="font-mono text-xs">F₁ / A₁ = F₂ / A₂ → 25 / 4 = F₂ / 50 [2m]<br>F₂ = (25 × 50) / 4 = <strong>312.5 N</strong> [2m]</span>`;
+            document.getElementById('scheme-c1').classList.remove('hidden');
+            document.getElementById('scheme-c1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(i):</span>
+                    <span>Markah Anda: ${s_c1} / 4</span>
+                </div>
+                <div class="text-emerald-800">${c1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(c)(i)", student: `<span class="font-mono">${c1Val}</span>`, scheme: c1SchemeSummary, mark: `${s_c1} / 4`, full: s_c1 === 4 });
+
+            // --- (c)(ii) Distance of large piston moves upward in cm (4 Markah) ---
+            let s_c2 = 0;
+            const c2Ans = document.querySelector('input[name="c2_dist"]:checked');
+            const c2Val = c2Ans ? c2Ans.value : "Tiada jawapan dipilih";
+            if (c2Val === '0.8 cm') s_c2 = 4;
+            scoreC += s_c2;
+
+            const c2SchemeSummary = `<span class="font-mono text-xs">Isipadu bendalir tersesar sama: A₁h₁ = A₂h₂ [1m]<br>4 × 10 = 50 × h₂ → h₂ = 40 / 50 [2m]<br>h₂ = <strong>0.8 cm</strong> [1m]</span>`;
+            document.getElementById('scheme-c2').classList.remove('hidden');
+            document.getElementById('scheme-c2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(ii):</span>
+                    <span>Markah Anda: ${s_c2} / 4</span>
+                </div>
+                <div class="text-emerald-800">${c2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(c)(ii)", student: `<span class="font-mono">${c2Val}</span>`, scheme: c2SchemeSummary, mark: `${s_c2} / 4`, full: s_c2 === 4 });
+
+            // --- KEMASKINI SKOR & HELAIAN KEPUTUSAN RASMI ---
+            const totalScore = scoreA + scoreB + scoreC;
+            const percentage = Math.round((totalScore / 25) * 100);
+            const gradeLabel = getGrade(percentage);
+
+            const studentName = document.getElementById('student-name').value.trim() || "Pelajar (Tidak Dinyatakan)";
+            const studentId = document.getElementById('student-id').value.trim() || "-";
+            const studentClass = document.getElementById('student-class').value.trim() || "-";
+            const nowStr = new Date().toLocaleString('ms-MY', { dateStyle: 'long', timeStyle: 'short' });
+
+            document.getElementById('header-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-timestamp').textContent = `Tarikh & Masa Penilaian: ${nowStr}`;
+            document.getElementById('slip-name').textContent = studentName;
+            document.getElementById('slip-id').textContent = studentId;
+            document.getElementById('slip-class').textContent = studentClass;
+
+            document.getElementById('slip-total-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-grade-percent').textContent = `${percentage}% • ${gradeLabel}`;
+            document.getElementById('slip-part-a').textContent = `${scoreA} / 8`;
+            document.getElementById('slip-part-b').textContent = `${scoreB} / 9`;
+            document.getElementById('slip-part-c').textContent = `${scoreC} / 8`;
+
+            const tbody = document.getElementById('slip-table-body');
+            tbody.innerHTML = rowsData.map(row => `
+                <tr class="${row.full ? 'bg-emerald-50/40' : 'bg-white'}">
+                    <td class="p-3 font-bold text-slate-900 align-top">${row.q}</td>
+                    <td class="p-3 text-slate-700 align-top">${row.student}</td>
+                    <td class="p-3 text-emerald-900 bg-emerald-50/30 align-top">${row.scheme}</td>
+                    <td class="p-3 font-extrabold text-center align-top ${row.full ? 'text-emerald-700' : 'text-amber-700'}">${row.mark}</td>
+                </tr>
+            `).join('');
+
+            const sheetWrapper = document.getElementById('result-sheet-wrapper');
+            sheetWrapper.classList.remove('hidden');
+            sheetWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            showToast(`Penilaian Set 2 (Solid and Fluid) selesai! Markah: ${totalScore} / 25 (${percentage}%)`);
+        }
+
+        // Fungsi Muat Turun 1 Helaian Slip Keputusan terus sebagai PDF (1 muka surat A4)
+        async function downloadResultPDF() {
+            const slipEl = document.getElementById('official-slip');
+            const btn = document.getElementById('btn-download-pdf');
+            const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
+            const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+            if (typeof html2pdf === 'undefined') {
+                showToast("Pustaka PDF sedang dimuatkan. Sila cuba sebentar lagi.");
+                return;
+            }
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Menjana PDF 1 Halaman...</span>';
+
+            slipEl.classList.add('pdf-compact-mode');
+
+            const opt = {
+                margin:       [6, 6, 6, 6],
+                filename:     `Slip_Keputusan_SolidFluid_Set2_${safeName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all'] }
+            };
+
+            try {
+                await html2pdf().set(opt).from(slipEl).save();
+                showToast("Fail PDF Set 2 (Solid and Fluid) berjaya dimuat turun dalam 1 halaman!");
+            } catch (err) {
+                showToast("Gagal menjana PDF secara automatik. Sila cuba semula.");
+            } finally {
+                slipEl.classList.remove('pdf-compact-mode');
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHTML;
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.scheme-box').forEach(el => el.classList.add('hidden'));
+            document.getElementById('result-sheet-wrapper').classList.add('hidden');
+            document.getElementById('header-score').textContent = '0 / 25';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Kuiz Set 2 (Solid and Fluid) telah ditetapkan semula.");
+        }
+    </script>
+</body>
+</html>
