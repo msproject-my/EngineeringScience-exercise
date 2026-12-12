@@ -202,7 +202,7 @@
                   <span class="text-xs font-extrabold tracking-wider text-blue-600 uppercase">TOPIK 01</span>
                   <span class="text-[11px] font-semibold text-slate-400">• Physical Quantities & Measurement</span>
                 </div>
-                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Physical Quantities</h3>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Physical Quantities & Measurement</h3>
                 <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
                   Kuantiti fizik, kuantiti asas dan terbitan, pertukaran unit serta kemahiran mengambil bacaan menggunakan alat pengukuran.
                 </p>
@@ -314,33 +314,88 @@
         </div>
       </article>
 
-      <!-- TOPIK 2: LINEAR MOTION (Maskot Pita Pengukur Kuning dalam Poster) -->
-      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col opacity-95 md:min-h-[235px]">
-        <div class="h-1.5 w-full bg-amber-400/50 shrink-0"></div>
+      <!-- TOPIK 2: LINEAR MOTION (AKTIF - 3 SET LATIHAN) -->
+      <article id="card-topic-2" class="bg-white rounded-2xl border-2 border-cyan-500/40 shadow-md hover:shadow-lg transition overflow-hidden flex flex-col relative md:min-h-[235px]">
+        <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 shrink-0"></div>
         <div class="p-5 sm:p-6 flex-1 flex flex-col">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3.5">
-              <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl shrink-0">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 border border-amber-200 flex items-center justify-center text-3xl shadow-inner shrink-0">
                 📐
               </div>
               <div>
-                <span class="text-xs font-extrabold tracking-wider text-amber-600 uppercase">TOPIK 02</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold tracking-wider text-amber-600 uppercase">TOPIK 02</span>
+                  <span class="text-[11px] font-semibold text-slate-400">• Linear Motion</span>
+                </div>
                 <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Linear Motion</h3>
                 <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
                   Gerakan linear melibatkan sesaran, halaju, pecutan, graf gerakan dan persamaan kinematik.
                 </p>
               </div>
             </div>
-            <span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
-              AKAN DATANG
+            <span class="bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full shrink-0 tracking-wide">
+              ✓ TERSEDIA
             </span>
           </div>
 
+          <!-- Butang Toggle Set Latihan Topik 2 -->
           <div class="mt-auto pt-5">
-            <button type="button" onclick="showComingSoon('Topik 2: Measurement Tools')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-amber-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
-              <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
-              <span class="text-xs text-amber-600 font-semibold">Info</span>
+            <button 
+              id="btn-topic2"
+              type="button" 
+              aria-expanded="false" 
+              aria-controls="topic2-list" 
+              onclick="toggleTopic(this, 'topic2-list')"
+              class="w-full bg-gradient-to-r from-engNavy to-engBlue hover:from-blue-800 hover:to-blue-700 text-white font-bold text-sm px-4 py-3.5 rounded-xl shadow-sm flex items-center justify-between transition cursor-pointer">
+              <span class="flex items-center gap-2">
+                <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-md">3 SET</span>
+                <span>Lihat Senarai Latihan Topik 2</span>
+              </span>
+              <span class="toggle-symbol text-lg font-bold bg-white/15 w-7 h-7 rounded-lg flex items-center justify-center">＋</span>
             </button>
+
+            <!-- Senarai Pautan 3 Set Latihan -->
+            <div id="topic2-list" class="hidden pt-3 space-y-2">
+              <a href="LinearMotion-1.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">01</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 1</strong>
+                    <span class="text-xs text-slate-500">Linear Motion – Set 1</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="LinearMotion-2.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">02</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 2</strong>
+                    <span class="text-xs text-slate-500">Linear Motion – Set 2</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="LinearMotion-3.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">03</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 3</strong>
+                    <span class="text-xs text-slate-500">Linear Motion – Set 3</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -368,7 +423,7 @@
           </div>
 
           <div class="mt-auto pt-5">
-            <button type="button" onclick="showComingSoon('Topik 3: Linear Motion')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-rose-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <button type="button" onclick="showComingSoon('Topik 3: Force')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-rose-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
               <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
               <span class="text-xs text-rose-600 font-semibold">Info</span>
             </button>
@@ -399,7 +454,7 @@
           </div>
 
           <div class="mt-auto pt-5">
-            <button type="button" onclick="showComingSoon('Topik 4: Force')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-indigo-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <button type="button" onclick="showComingSoon('Topik 4: Work, Energy & Power')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-indigo-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
               <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
               <span class="text-xs text-indigo-600 font-semibold">Info</span>
             </button>
@@ -430,7 +485,7 @@
           </div>
 
           <div class="mt-auto pt-5">
-            <button type="button" onclick="showComingSoon('Topik 5: Moment of Force')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-purple-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <button type="button" onclick="showComingSoon('Topik 5: Solid & Fluid')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-purple-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
               <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
               <span class="text-xs text-purple-600 font-semibold">Info</span>
             </button>
@@ -461,7 +516,7 @@
           </div>
 
           <div class="mt-auto pt-5">
-            <button type="button" onclick="showComingSoon('Topik 6: Work, Energy and Power')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-teal-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <button type="button" onclick="showComingSoon('Topik 6: Temperature & Heat')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-teal-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
               <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
               <span class="text-xs text-teal-600 font-semibold">Info</span>
             </button>
