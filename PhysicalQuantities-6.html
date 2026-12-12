@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuiz Interaktif Fizik Set 6 - CLO1</title>
+    <title>Set 6 | Latihan Interaktif - CLO1</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf.js untuk muat turun PDF terus dalam 1 halaman A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -23,28 +25,51 @@
             border-color: #e11d48;
             background-color: #fff1f2;
         }
-        /* Tetapan cetakan agar hanya 1 helaian slip keputusan dicetak dengan kemas */
-        @media print {
-            body {
-                background-color: #ffffff !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            #result-sheet-wrapper {
-                display: block !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-            #official-slip {
-                border: 2px solid #1e293b !important;
-                box-shadow: none !important;
-                page-break-inside: avoid;
-            }
+        /* Mod kompak apabila dijana menjadi PDF supaya muat dalam 1 muka surat A4 */
+        .pdf-compact-mode {
+            width: 760px !important;
+            max-width: 760px !important;
+            padding: 18px 22px !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+        }
+        .pdf-compact-mode .slip-header {
+            padding-bottom: 10px !important;
+            margin-bottom: 0 !important;
+        }
+        .pdf-compact-mode .slip-title {
+            font-size: 17px !important;
+            line-height: 1.2 !important;
+        }
+        .pdf-compact-mode .slip-score-box {
+            padding: 6px 12px !important;
+        }
+        .pdf-compact-mode .slip-score-val {
+            font-size: 20px !important;
+        }
+        .pdf-compact-mode .slip-meta-box {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode .slip-parts-grid {
+            gap: 6px !important;
+        }
+        .pdf-compact-mode .slip-part-card {
+            padding: 6px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode table {
+            font-size: 10.5px !important;
+            line-height: 1.3 !important;
+        }
+        .pdf-compact-mode th,
+        .pdf-compact-mode td {
+            padding: 5px 7px !important;
+        }
+        .pdf-compact-mode .slip-footer {
+            padding-top: 6px !important;
+            font-size: 9.5px !important;
         }
     </style>
 </head>
@@ -54,8 +79,8 @@
     <header class="no-print bg-gradient-to-r from-rose-900 to-pink-800 text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div class="text-center sm:text-left">
-                <span class="bg-rose-700 text-rose-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SET 6 • CLO1 • Physics / Sains Kejuruteraan</span>
-                <h1 class="text-lg sm:text-2xl font-bold mt-1">Ujian Interaktif: Kuantiti Terbitan, Pengukuran & Kinematik</h1>
+                <span class="bg-rose-700 text-rose-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SET 6 • CLO1 • Engineering Science / Sains Kejuruteraan</span>
+                <h1 class="text-lg sm:text-2xl font-bold mt-1">Latihan Interaktif: Kuantiti Terbitan, Pengukuran & Kinematik</h1>
             </div>
             <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shrink-0">
                 <div class="text-center sm:text-right">
@@ -272,7 +297,6 @@
                             <text x="295" y="112" font-size="14" font-weight="bold" fill="#0f172a">cm</text>
 
                             <!-- Senggatan Skala Utama: 7 cm hingga 8 cm -->
-                            <!-- 7 cm pada x = 115; 8 cm pada x = 265 -> setiap 0.1 cm = 15 px -->
                             <line x1="115" y1="55" x2="115" y2="95" stroke="#0f172a" stroke-width="2"/>
                             <text x="115" y="48" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">7</text>
 
@@ -291,8 +315,7 @@
                             <line x1="265" y1="55" x2="265" y2="95" stroke="#0f172a" stroke-width="2"/>
                             <text x="265" y="48" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">8</text>
 
-                            <!-- Senggatan Skala Vernier: 0 berada sedikit selepas 7.0 cm (x = 122.5) -->
-                            <!-- Senggatan ke-5 selari tepat dengan garis 7.5 cm pada x = 190 (jarak = 13.5 px) -->
+                            <!-- Senggatan Skala Vernier: 0 berada sedikit selepas 7.0 cm -->
                             <line x1="122.5" y1="95" x2="122.5" y2="126" stroke="#0f172a" stroke-width="1.8"/>
                             <text x="122.5" y="148" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">0</text>
 
@@ -384,16 +407,11 @@
                             <line x1="75" y1="113" x2="200" y2="113" stroke="#0f172a" stroke-width="1.5"/>
 
                             <!-- Senggatan Utama: 0, 0.5, 1.0, 1.5, 2.0 mm -->
-                            <!-- 0 mm pada x = 100; setiap 1 mm = 42 px -->
                             <line x1="100" y1="88" x2="100" y2="113" stroke="#0f172a" stroke-width="1.6"/>
                             <text x="100" y="81" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">0</text>
-                            <!-- 0.5 mm -->
                             <line x1="121" y1="113" x2="121" y2="128" stroke="#0f172a" stroke-width="1.4"/>
-                            <!-- 1.0 mm -->
                             <line x1="142" y1="98" x2="142" y2="113" stroke="#0f172a" stroke-width="1.4"/>
-                            <!-- 1.5 mm -->
                             <line x1="163" y1="113" x2="163" y2="128" stroke="#0f172a" stroke-width="1.4"/>
-                            <!-- 2.0 mm -->
                             <line x1="184" y1="98" x2="184" y2="113" stroke="#0f172a" stroke-width="1.6"/>
 
                             <!-- Bidal (Thimble) -->
@@ -401,32 +419,27 @@
                             <line x1="200" y1="45" x2="305" y2="32" stroke="#0f172a" stroke-width="1.8"/>
                             <line x1="200" y1="180" x2="305" y2="195" stroke="#0f172a" stroke-width="1.8"/>
 
-                            <!-- Senggatan Bidal: 30 pada y = 65; 25 pada y = 95; 22 selari dengan y = 113; 20 pada y = 125; 15 pada y = 155 -->
-                            <!-- Jarak setiap senggatan = 6 px -->
+                            <!-- Senggatan Bidal -->
                             <line x1="200" y1="53" x2="222" y2="53" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="59" x2="222" y2="59" stroke="#0f172a" stroke-width="1.2"/>
-                            <!-- 30 -->
                             <line x1="200" y1="65" x2="235" y2="65" stroke="#0f172a" stroke-width="1.5"/>
                             <text x="248" y="70" font-size="13" font-weight="bold" fill="#0f172a">30</text>
                             <line x1="200" y1="71" x2="222" y2="71" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="77" x2="222" y2="77" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="83" x2="222" y2="83" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="89" x2="222" y2="89" stroke="#0f172a" stroke-width="1.2"/>
-                            <!-- 25 -->
                             <line x1="200" y1="95" x2="235" y2="95" stroke="#0f172a" stroke-width="1.5"/>
                             <line x1="200" y1="101" x2="222" y2="101" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="107" x2="222" y2="107" stroke="#0f172a" stroke-width="1.2"/>
-                            <!-- Garis 22 selari dengan garis rujukan (y = 113) -->
+                            <!-- Garis 22 selari dengan garis rujukan -->
                             <line x1="200" y1="113" x2="228" y2="113" stroke="#dc2626" stroke-width="2"/>
                             <line x1="200" y1="119" x2="222" y2="119" stroke="#0f172a" stroke-width="1.2"/>
-                            <!-- 20 -->
                             <line x1="200" y1="125" x2="235" y2="125" stroke="#0f172a" stroke-width="1.5"/>
                             <text x="248" y="130" font-size="13" font-weight="bold" fill="#0f172a">20</text>
                             <line x1="200" y1="131" x2="222" y2="131" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="137" x2="222" y2="137" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="143" x2="222" y2="143" stroke="#0f172a" stroke-width="1.2"/>
                             <line x1="200" y1="149" x2="222" y2="149" stroke="#0f172a" stroke-width="1.2"/>
-                            <!-- 15 -->
                             <line x1="200" y1="155" x2="235" y2="155" stroke="#0f172a" stroke-width="1.5"/>
                             <text x="248" y="160" font-size="13" font-weight="bold" fill="#0f172a">15</text>
                         </svg>
@@ -541,7 +554,7 @@
                         <span class="text-xs font-semibold text-slate-500">[6 marks / 6 markah]</span>
                     </div>
 
-                    <!-- Lukisan SVG Graf Halaju-Masa (0->4s v=35; 4->10s v=35; 10->16s v=45; 16->20s v=0) -->
+                    <!-- Lukisan SVG Graf Halaju-Masa -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
                         <svg viewBox="0 0 460 250" class="w-full max-w-lg h-auto">
                             <!-- Paksi Y: v (m/s) -->
@@ -554,12 +567,11 @@
                             <polygon points="418,205 407,200 407,210" fill="#0f172a"/>
                             <text x="424" y="209" font-size="13" font-weight="bold" font-style="italic" fill="#0f172a">t (s)</text>
 
-                            <!-- Label Paksi Y: 35 (y = 100), 45 (y = 65) -->
+                            <!-- Label Paksi Y -->
                             <text x="64" y="104" font-size="13" font-weight="bold" text-anchor="end" fill="#0f172a">35</text>
                             <text x="64" y="69" font-size="13" font-weight="bold" text-anchor="end" fill="#0f172a">45</text>
 
-                            <!-- Label Paksi X: 0, 4, 10, 16, 20 -->
-                            <!-- 0 pada x = 75; 1 s = 15 px -> 4s = 135; 10s = 225; 16s = 315; 20s = 375 -->
+                            <!-- Label Paksi X -->
                             <text x="72" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">0</text>
                             <text x="135" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">4</text>
                             <text x="225" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">10</text>
@@ -643,70 +655,70 @@
         </div>
 
         <!-- ===================================================================== -->
-        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (BOLEH MUAT TURUN & CETAK PDF)         -->
+        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (MUAT TURUN PDF 1 MUKA SURAT)           -->
         <!-- ===================================================================== -->
         <section id="result-sheet-wrapper" class="hidden space-y-4 pt-4">
             
-            <!-- Bar Kawalan Muat Turun & Cetak -->
-            <div class="no-print bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+            <!-- Bar Kawalan Muat Turun PDF Sahaja -->
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div class="text-center sm:text-left">
                     <h3 class="font-bold text-sm sm:text-base">Helaian Keputusan Set 6 Telah Dijana!</h3>
-                    <p class="text-xs text-slate-300">Simpan slip keputusan lengkap ini sebagai fail HTML atau cetak ke PDF.</p>
+                    <p class="text-xs text-slate-300">Muat turun slip keputusan lengkap ini terus dalam format PDF (muat 1 halaman A4).</p>
                 </div>
-                <div class="flex flex-wrap justify-center gap-2.5">
-                    <button type="button" onclick="downloadResultHTML()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
-                        <span>Muat Turun Helaian (.html)</span>
-                    </button>
-                    <button type="button" onclick="window.print()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
-                        <span>Cetak / Simpan PDF</span>
+                <div class="flex justify-center">
+                    <button type="button" id="btn-download-pdf" onclick="downloadResultPDF()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+                        </svg>
+                        <span>Muat Turun PDF (1 Halaman)</span>
                     </button>
                 </div>
             </div>
 
             <!-- Kertas Slip Keputusan 1 Helaian -->
-            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-6">
+            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-4">
                 
                 <!-- Kepala Slip -->
-                <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="slip-header border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-widest text-rose-700">Slip Keputusan Penilaian Interaktif • Set 6 (CLO1)</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kuantiti Terbitan, Pengukuran & Kinematik</h2>
+                        <h2 class="slip-title text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kuantiti Terbitan, Pengukuran & Kinematik</h2>
                         <p class="text-xs text-slate-500 mt-1" id="slip-timestamp">Tarikh & Masa: -</p>
                     </div>
-                    <div class="bg-rose-50 border-2 border-rose-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
+                    <div class="slip-score-box bg-rose-50 border-2 border-rose-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
                         <span class="text-[11px] font-bold uppercase text-rose-800 tracking-wider">Markah Akhir</span>
-                        <span id="slip-total-score" class="text-2xl sm:text-3xl font-black text-rose-950">0 / 25</span>
+                        <span id="slip-total-score" class="slip-score-val text-2xl sm:text-3xl font-black text-rose-950">0 / 25</span>
                         <span id="slip-grade-percent" class="text-xs font-bold text-rose-700">0% (Gred: -)</span>
                     </div>
                 </div>
 
                 <!-- Butiran Pelajar -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                <div class="slip-meta-box grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
                     <div>
-                        <span class="block text-[11px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
                         <span id="slip-name" class="font-bold text-slate-900 break-words">-</span>
                     </div>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
                         <span id="slip-id" class="font-bold text-slate-900 break-words">-</span>
                     </div>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
                         <span id="slip-class" class="font-bold text-slate-900 break-words">-</span>
                     </div>
                 </div>
 
                 <!-- Ringkasan Pecahan Bahagian -->
-                <div class="grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
-                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                <div class="slip-parts-grid grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <span class="block text-slate-600 font-medium">Bahagian (a)</span>
                         <span id="slip-part-a" class="font-extrabold text-slate-900 text-base">0 / 6</span>
                     </div>
-                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <span class="block text-slate-600 font-medium">Bahagian (b)</span>
                         <span id="slip-part-b" class="font-extrabold text-slate-900 text-base">0 / 10</span>
                     </div>
-                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <span class="block text-slate-600 font-medium">Bahagian (c)</span>
                         <span id="slip-part-c" class="font-extrabold text-slate-900 text-base">0 / 9</span>
                     </div>
@@ -717,10 +729,10 @@
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="bg-slate-800 text-white">
-                                <th class="p-3 rounded-tl-lg w-16">Soalan</th>
+                                <th class="p-3 rounded-tl-lg w-14">Soalan</th>
                                 <th class="p-3">Jawapan Dipilih Pelajar</th>
                                 <th class="p-3">Jawapan Sebenar & Skema Pemarkahan</th>
-                                <th class="p-3 rounded-tr-lg text-center w-20">Markah</th>
+                                <th class="p-3 rounded-tr-lg text-center w-16">Markah</th>
                             </tr>
                         </thead>
                         <tbody id="slip-table-body" class="divide-y divide-slate-200 border border-slate-200">
@@ -730,7 +742,7 @@
                 </div>
 
                 <!-- Nota Kaki Slip -->
-                <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+                <div class="slip-footer pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
                     <span>Dijana secara automatik oleh Sistem Penilaian Interaktif CLO1 (Soalan Set 6)</span>
                     <span>Skema Pemarkahan Standard Peperiksaan (25 Markah Penuh)</span>
                 </div>
@@ -986,44 +998,43 @@
             showToast(`Penilaian Set 6 selesai! Markah: ${totalScore} / 25 (${percentage}%)`);
         }
 
-        // Fungsi Muat Turun 1 Helaian Slip Keputusan sebagai fail HTML mandiri
-        function downloadResultHTML() {
+        // Fungsi Muat Turun 1 Helaian Slip Keputusan terus sebagai PDF (1 muka surat A4)
+        async function downloadResultPDF() {
+            const slipEl = document.getElementById('official-slip');
+            const btn = document.getElementById('btn-download-pdf');
+            const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
+            const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+            if (typeof html2pdf === 'undefined') {
+                showToast("Pustaka PDF sedang dimuatkan. Sila cuba sebentar lagi.");
+                return;
+            }
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Menjana PDF 1 Halaman...</span>';
+
+            // Aktifkan mod susun atur kompak sementara untuk memastikan muat dalam 1 muka surat A4
+            slipEl.classList.add('pdf-compact-mode');
+
+            const opt = {
+                margin:       [6, 6, 6, 6],
+                filename:     `Slip_Keputusan_CLO1_Set6_${safeName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all'] }
+            };
+
             try {
-                const slipContent = document.getElementById('official-slip').outerHTML;
-                const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
-                const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
-
-                const docParts = [
-                    '<!DOCTYPE html>',
-                    '<html lang="ms">',
-                    '<head>',
-                    '<meta charset="UTF-8">',
-                    '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-                    '<title>Slip Keputusan Set 6 - ' + rawName + '</title>',
-                    '<script src="https://cdn.tailwindcss.com"><\/script>',
-                    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">',
-                    '<style>body { font-family: "Inter", sans-serif; background: #f1f5f9; padding: 24px; } @media print { body { background: #fff; padding: 0; } }</style>',
-                    '</head>',
-                    '<body>',
-                    '<div class="max-w-4xl mx-auto">',
-                    slipContent,
-                    '</div>',
-                    '</body>',
-                    '</html>'
-                ];
-
-                const blob = new Blob([docParts.join('\n')], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = `Slip_Keputusan_CLO1_Set6_${safeName}.html`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast("Slip keputusan Set 6 berjaya dimuat turun!");
+                await html2pdf().set(opt).from(slipEl).save();
+                showToast("Fail PDF Set 6 berjaya dimuat turun dalam 1 halaman!");
             } catch (err) {
-                showToast("Sila gunakan butang 'Cetak / Simpan PDF' jika pelayar menyekat muat turun.");
+                showToast("Gagal menjana PDF secara automatik. Sila cuba semula.");
+            } finally {
+                slipEl.classList.remove('pdf-compact-mode');
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHTML;
             }
         }
 
