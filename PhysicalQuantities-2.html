@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuiz Interaktif Fizik Set 2 - CLO1</title>
+    <title>Set 2 | Latihan Interaktif - CLO1</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf.js untuk muat turun PDF terus dalam 1 halaman A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -23,28 +25,51 @@
             border-color: #4f46e5;
             background-color: #eef2ff;
         }
-        /* Tetapan cetakan agar hanya 1 helaian slip keputusan dicetak dengan kemas */
-        @media print {
-            body {
-                background-color: #ffffff !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            #result-sheet-wrapper {
-                display: block !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-            #official-slip {
-                border: 2px solid #1e293b !important;
-                box-shadow: none !important;
-                page-break-inside: avoid;
-            }
+        /* Mod kompak apabila dijana menjadi PDF supaya muat dalam 1 muka surat A4 */
+        .pdf-compact-mode {
+            width: 760px !important;
+            max-width: 760px !important;
+            padding: 18px 22px !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+        }
+        .pdf-compact-mode .slip-header {
+            padding-bottom: 10px !important;
+            margin-bottom: 0 !important;
+        }
+        .pdf-compact-mode .slip-title {
+            font-size: 17px !important;
+            line-height: 1.2 !important;
+        }
+        .pdf-compact-mode .slip-score-box {
+            padding: 6px 12px !important;
+        }
+        .pdf-compact-mode .slip-score-val {
+            font-size: 20px !important;
+        }
+        .pdf-compact-mode .slip-meta-box {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode .slip-parts-grid {
+            gap: 6px !important;
+        }
+        .pdf-compact-mode .slip-part-card {
+            padding: 6px !important;
+            font-size: 11px !important;
+        }
+        .pdf-compact-mode table {
+            font-size: 10.5px !important;
+            line-height: 1.3 !important;
+        }
+        .pdf-compact-mode th,
+        .pdf-compact-mode td {
+            padding: 5px 7px !important;
+        }
+        .pdf-compact-mode .slip-footer {
+            padding-top: 6px !important;
+            font-size: 9.5px !important;
         }
     </style>
 </head>
@@ -54,8 +79,8 @@
     <header class="no-print bg-gradient-to-r from-indigo-900 to-blue-800 text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div class="text-center sm:text-left">
-                <span class="bg-indigo-700 text-indigo-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SET 2 • CLO1 • Physics / Sains Kejuruteraan</span>
-                <h1 class="text-lg sm:text-2xl font-bold mt-1">Ujian Interaktif: Kuantiti Fizik & Pengukuran</h1>
+                <span class="bg-indigo-700 text-indigo-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SET 2 • CLO1 • Engineering Science / Sains Kejuruteraan</span>
+                <h1 class="text-lg sm:text-2xl font-bold mt-1">Latihan Interaktif: Kuantiti Fizik & Pengukuran</h1>
             </div>
             <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shrink-0">
                 <div class="text-center sm:text-right">
@@ -668,68 +693,70 @@
         <!-- ===================================================================== -->
         <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (BOLEH MUAT TURUN & CETAK PDF)         -->
         <!-- ===================================================================== -->
+        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (MUAT TURUN PDF 1 MUKA SURAT)           -->
+        <!-- ===================================================================== -->
         <section id="result-sheet-wrapper" class="hidden space-y-4 pt-4">
             
-            <!-- Bar Kawalan Muat Turun & Cetak -->
-            <div class="no-print bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+            <!-- Bar Kawalan Muat Turun PDF Sahaja -->
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div class="text-center sm:text-left">
                     <h3 class="font-bold text-sm sm:text-base">Helaian Keputusan Set 2 Telah Dijana!</h3>
-                    <p class="text-xs text-slate-300">Simpan slip keputusan lengkap ini sebagai fail HTML atau cetak ke PDF.</p>
+                    <p class="text-xs text-slate-300">Muat turun slip keputusan lengkap ini terus dalam format PDF (muat 1 halaman A4).</p>
                 </div>
-                <div class="flex flex-wrap justify-center gap-2.5">
-                    <button type="button" onclick="downloadResultHTML()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
-                        <span>Muat Turun Helaian (.html)</span>
-                    </button>
-                    <button type="button" onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
-                        <span>Cetak / Simpan PDF</span>
+                <div class="flex justify-center">
+                    <button type="button" id="btn-download-pdf" onclick="downloadResultPDF()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+                        </svg>
+                        <span>Muat Turun PDF (1 Halaman)</span>
                     </button>
                 </div>
             </div>
 
             <!-- Kertas Slip Keputusan 1 Helaian -->
-            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-6">
+            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-4">
                 
                 <!-- Kepala Slip -->
-                <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="slip-header border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-widest text-indigo-700">Slip Keputusan Penilaian Interaktif • Set 2 (CLO1)</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kuantiti Fizik & Pengukuran</h2>
+                        <h2 class="slip-title text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kuantiti Fizik & Pengukuran</h2>
                         <p class="text-xs text-slate-500 mt-1" id="slip-timestamp">Tarikh & Masa: -</p>
                     </div>
-                    <div class="bg-indigo-50 border-2 border-indigo-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
+                    <div class="slip-score-box bg-indigo-50 border-2 border-indigo-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
                         <span class="text-[11px] font-bold uppercase text-indigo-800 tracking-wider">Markah Akhir</span>
-                        <span id="slip-total-score" class="text-2xl sm:text-3xl font-black text-indigo-950">0 / 25</span>
+                        <span id="slip-total-score" class="slip-score-val text-2xl sm:text-3xl font-black text-indigo-950">0 / 25</span>
                         <span id="slip-grade-percent" class="text-xs font-bold text-indigo-700">0% (Gred: -)</span>
                     </div>
                 </div>
 
                 <!-- Butiran Pelajar -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                <div class="slip-meta-box grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
                     <div>
-                        <span class="block text-[11px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
                         <span id="slip-name" class="font-bold text-slate-900 break-words">-</span>
                     </div>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
                         <span id="slip-id" class="font-bold text-slate-900 break-words">-</span>
                     </div>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
                         <span id="slip-class" class="font-bold text-slate-900 break-words">-</span>
                     </div>
                 </div>
 
                 <!-- Ringkasan Pecahan Bahagian -->
-                <div class="grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
-                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                <div class="slip-parts-grid grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <span class="block text-slate-600 font-medium">Bahagian (a)</span>
                         <span id="slip-part-a" class="font-extrabold text-slate-900 text-base">0 / 6</span>
                     </div>
-                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <span class="block text-slate-600 font-medium">Bahagian (b)</span>
                         <span id="slip-part-b" class="font-extrabold text-slate-900 text-base">0 / 9</span>
                     </div>
-                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                    <div class="slip-part-card bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <span class="block text-slate-600 font-medium">Bahagian (c)</span>
                         <span id="slip-part-c" class="font-extrabold text-slate-900 text-base">0 / 10</span>
                     </div>
@@ -740,10 +767,10 @@
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="bg-slate-800 text-white">
-                                <th class="p-3 rounded-tl-lg w-16">Soalan</th>
+                                <th class="p-3 rounded-tl-lg w-14">Soalan</th>
                                 <th class="p-3">Jawapan Dipilih Pelajar</th>
                                 <th class="p-3">Jawapan Sebenar & Skema Pemarkahan</th>
-                                <th class="p-3 rounded-tr-lg text-center w-20">Markah</th>
+                                <th class="p-3 rounded-tr-lg text-center w-16">Markah</th>
                             </tr>
                         </thead>
                         <tbody id="slip-table-body" class="divide-y divide-slate-200 border border-slate-200">
@@ -753,7 +780,7 @@
                 </div>
 
                 <!-- Nota Kaki Slip -->
-                <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+                <div class="slip-footer pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
                     <span>Dijana secara automatik oleh Sistem Penilaian Interaktif CLO1 (Soalan Set 2)</span>
                     <span>Skema Pemarkahan Standard Peperiksaan (25 Markah Penuh)</span>
                 </div>
@@ -766,251 +793,7 @@
     <div id="toast-msg" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
 
     <script>
-        // Hadkan pilihan checkbox maksimum 2 untuk Bahagian (a)
-        function setupCheckboxLimit(selector, warnId) {
-            const checkboxes = document.querySelectorAll(selector);
-            const warnEl = document.getElementById(warnId);
-            checkboxes.forEach(cb => {
-                cb.addEventListener('change', () => {
-                    const checked = document.querySelectorAll(selector + ':checked');
-                    if (checked.length > 2) {
-                        cb.checked = false;
-                        warnEl.classList.remove('hidden');
-                        showToast("Anda hanya dibenarkan memilih DUA (2) contoh sahaja.");
-                    } else {
-                        warnEl.classList.add('hidden');
-                    }
-                });
-            });
-        }
-
-        setupCheckboxLimit('.a1-cb', 'a1-warn');
-        setupCheckboxLimit('.a2-cb', 'a2-warn');
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast-msg');
-            if (!toast) return;
-            toast.textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3200);
-        }
-
-        function getGrade(percent) {
-            if (percent >= 80) return "A (Cemerlang)";
-            if (percent >= 65) return "B (Kepujian)";
-            if (percent >= 50) return "C (Lulus)";
-            if (percent >= 40) return "D (Lulus Lemah)";
-            return "F (Gagal - Perlu Ulangkaji)";
-        }
-
-        function gradeQuiz() {
-            let scoreA = 0;
-            let scoreB = 0;
-            let scoreC = 0;
-            const rowsData = [];
-
-            // --- (a)(i) Base Quantity (3 Markah) ---
-            let s_a1 = 0;
-            const a1Def = document.querySelector('input[name="a1_def"]:checked');
-            let a1DefText = "Tiada jawapan dipilih";
-            if (a1Def) {
-                if (a1Def.value === 'correct') {
-                    s_a1 += 1;
-                    a1DefText = "Tidak boleh diterbitkan daripada kuantiti lain (Betul)";
-                } else if (a1Def.value === 'wrong1') {
-                    a1DefText = "Diperoleh melalui gabungan darab/bahagi (Salah)";
-                } else {
-                    a1DefText = "Magnitud sahaja tanpa arah (Salah)";
-                }
-            }
-            const a1ExChecked = Array.from(document.querySelectorAll('.a1-cb:checked')).map(el => el.value);
-            if (a1ExChecked.includes('Panjang / Length')) s_a1 += 1;
-            if (a1ExChecked.includes('Suhu / Temperature')) s_a1 += 1;
-            scoreA += s_a1;
-
-            const a1StudentSummary = `<strong>Definisi:</strong> ${a1DefText}<br><strong>Contoh:</strong> ${a1ExChecked.length ? a1ExChecked.join(', ') : 'Tiada'}`;
-            const a1SchemeSummary = `<strong>Definisi [1m]:</strong> Kuantiti fizik yang tidak boleh diterbitkan daripada kuantiti fizik lain.<br><strong>Contoh [2m]:</strong> Panjang (Length) [1m], Suhu (Temperature) [1m].`;
-
-            document.getElementById('scheme-a1').classList.remove('hidden');
-            document.getElementById('scheme-a1').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (a)(i):</span>
-                    <span>Markah Anda: ${s_a1} / 3</span>
-                </div>
-                <div class="text-emerald-800 space-y-1">${a1SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(a)(i)", student: a1StudentSummary, scheme: a1SchemeSummary, mark: `${s_a1} / 3`, full: s_a1 === 3 });
-
-            // --- (a)(ii) Vector Quantity (3 Markah) ---
-            let s_a2 = 0;
-            const a2Def = document.querySelector('input[name="a2_def"]:checked');
-            let a2DefText = "Tiada jawapan dipilih";
-            if (a2Def) {
-                if (a2Def.value === 'correct') {
-                    s_a2 += 1;
-                    a2DefText = "Magnitud dan arah (Betul)";
-                } else if (a2Def.value === 'wrong1') {
-                    a2DefText = "Magnitud sahaja (Salah)";
-                } else {
-                    a2DefText = "Tidak mempunyai unit SI (Salah)";
-                }
-            }
-            const a2ExChecked = Array.from(document.querySelectorAll('.a2-cb:checked')).map(el => el.value);
-            if (a2ExChecked.includes('Daya / Force')) s_a2 += 1;
-            if (a2ExChecked.includes('Momentum / Momentum')) s_a2 += 1;
-            scoreA += s_a2;
-
-            const a2StudentSummary = `<strong>Definisi:</strong> ${a2DefText}<br><strong>Contoh:</strong> ${a2ExChecked.length ? a2ExChecked.join(', ') : 'Tiada'}`;
-            const a2SchemeSummary = `<strong>Definisi [1m]:</strong> Kuantiti fizik yang mempunyai magnitud dan arah.<br><strong>Contoh [2m]:</strong> Daya (Force) [1m], Momentum [1m].`;
-
-            document.getElementById('scheme-a2').classList.remove('hidden');
-            document.getElementById('scheme-a2').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (a)(ii):</span>
-                    <span>Markah Anda: ${s_a2} / 3</span>
-                </div>
-                <div class="text-emerald-800 space-y-1">${a2SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(a)(ii)", student: a2StudentSummary, scheme: a2SchemeSummary, mark: `${s_a2} / 3`, full: s_a2 === 3 });
-
-            // --- (b)(i) 1.97 km/min to m/s (3 Markah) ---
-            let s_b1 = 0;
-            const b1Ans = document.querySelector('input[name="b1"]:checked');
-            const b1Val = b1Ans ? b1Ans.value : "Tiada jawapan dipilih";
-            if (b1Val === '32.83 m/s') s_b1 = 3;
-            scoreB += s_b1;
-
-            const b1SchemeSummary = `<span class="font-mono text-xs">= (1.97 × 1000 m) / (1 × 60 s) [2m]<br>= <strong>32.83 m/s</strong> [1m]</span>`;
-            document.getElementById('scheme-b1').classList.remove('hidden');
-            document.getElementById('scheme-b1').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (b)(i):</span>
-                    <span>Markah Anda: ${s_b1} / 3</span>
-                </div>
-                <div class="text-emerald-800">${b1SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(b)(i)", student: `<span class="font-mono">${b1Val}</span>`, scheme: b1SchemeSummary, mark: `${s_b1} / 3`, full: s_b1 === 3 });
-
-            // --- (b)(ii) 0.975 g/cm³ to kg/m³ (3 Markah) ---
-            let s_b2 = 0;
-            const b2Ans = document.querySelector('input[name="b2"]:checked');
-            const b2Val = b2Ans ? b2Ans.value : "Tiada jawapan dipilih";
-            if (b2Val === '975 kgm⁻³') s_b2 = 3;
-            scoreB += s_b2;
-
-            const b2SchemeSummary = `<span class="font-mono text-xs">= (0.975 ÷ 1000 kg) / (10⁻² m)³ [2m]<br>= <strong>975 kgm⁻³</strong> [1m]</span>`;
-            document.getElementById('scheme-b2').classList.remove('hidden');
-            document.getElementById('scheme-b2').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (b)(ii):</span>
-                    <span>Markah Anda: ${s_b2} / 3</span>
-                </div>
-                <div class="text-emerald-800">${b2SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(b)(ii)", student: `<span class="font-mono">${b2Val}</span>`, scheme: b2SchemeSummary, mark: `${s_b2} / 3`, full: s_b2 === 3 });
-
-            // --- (b)(iii) 0.3048 m/s² to km/hr² (3 Markah) ---
-            let s_b3 = 0;
-            const b3Ans = document.querySelector('input[name="b3"]:checked');
-            const b3Val = b3Ans ? b3Ans.value : "Tiada jawapan dipilih";
-            if (b3Val === '3950.21 km/hr²') s_b3 = 3;
-            scoreB += s_b3;
-
-            const b3SchemeSummary = `<span class="font-mono text-xs">= (0.3048 ÷ 1000 km) / (1 ÷ 3600 hr)² [2m]<br>= <strong>3950.21 km/hr²</strong> [1m]</span>`;
-            document.getElementById('scheme-b3').classList.remove('hidden');
-            document.getElementById('scheme-b3').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (b)(iii):</span>
-                    <span>Markah Anda: ${s_b3} / 3</span>
-                </div>
-                <div class="text-emerald-800">${b3SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(b)(iii)", student: `<span class="font-mono">${b3Val}</span>`, scheme: b3SchemeSummary, mark: `${s_b3} / 3`, full: s_b3 === 3 });
-
-            // --- (c)(i) Vernier Caliper dengan Ralat Sifar -0.03 cm (5 Markah) ---
-            let s_c1 = 0;
-            const c1Main = document.getElementById('c1_main').value;
-            const c1Vernier = document.getElementById('c1_vernier').value;
-            const c1Final = document.querySelector('input[name="c1_final"]:checked');
-            const c1FinalVal = c1Final ? c1Final.value : "Tiada";
-
-            if (c1Main === '3.6 cm') s_c1 += 1;
-            if (c1Vernier === '0.06 cm') s_c1 += 1;
-            if (c1FinalVal === '3.69 cm') s_c1 += 3;
-            scoreC += s_c1;
-
-            const c1StudentSummary = `Skala Utama: ${c1Main || 'Tiada'}<br>Skala Vernier: ${c1Vernier || 'Tiada'}<br>Bacaan Sebenar: <strong>${c1FinalVal}</strong>`;
-            const c1SchemeSummary = `<span class="font-mono text-xs">Main = 3.6 cm [1m], Vernier = 0.06 cm [1m]<br>Observed = 3.66 cm [1m]<br>Actual = 3.66 - (-0.03) = <strong>3.69 cm</strong> [2m]</span>`;
-
-            document.getElementById('scheme-c1').classList.remove('hidden');
-            document.getElementById('scheme-c1').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (c)(i):</span>
-                    <span>Markah Anda: ${s_c1} / 5</span>
-                </div>
-                <div class="text-emerald-800">${c1SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(c)(i)", student: c1StudentSummary, scheme: c1SchemeSummary, mark: `${s_c1} / 5`, full: s_c1 === 5 });
-
-            // --- (c)(ii) Micrometer Screw Gauge dengan Ralat Sifar +0.05 mm (5 Markah) ---
-            let s_c2 = 0;
-            const c2Main = document.getElementById('c2_main').value;
-            const c2Thimble = document.getElementById('c2_thimble').value;
-            const c2Final = document.querySelector('input[name="c2_final"]:checked');
-            const c2FinalVal = c2Final ? c2Final.value : "Tiada";
-
-            if (c2Main === '11.5 mm') s_c2 += 1;
-            if (c2Thimble === '0.07 mm') s_c2 += 1;
-            if (c2FinalVal === '11.52 mm') s_c2 += 3;
-            scoreC += s_c2;
-
-            const c2StudentSummary = `Skala Utama: ${c2Main || 'Tiada'}<br>Skala Bidal: ${c2Thimble || 'Tiada'}<br>Bacaan Sebenar: <strong>${c2FinalVal}</strong>`;
-            const c2SchemeSummary = `<span class="font-mono text-xs">Main = 11.5 mm [1m], Thimble = 0.07 mm [1m]<br>Observed = 11.57 mm [1m]<br>Actual = 11.57 - (+0.05) = <strong>11.52 mm</strong> [2m]</span>`;
-
-            document.getElementById('scheme-c2').classList.remove('hidden');
-            document.getElementById('scheme-c2').innerHTML = `
-                <div class="flex justify-between font-bold text-emerald-900 mb-1">
-                    <span>Skema Pemarkahan (c)(ii):</span>
-                    <span>Markah Anda: ${s_c2} / 5</span>
-                </div>
-                <div class="text-emerald-800">${c2SchemeSummary}</div>
-            `;
-            rowsData.push({ q: "(c)(ii)", student: c2StudentSummary, scheme: c2SchemeSummary, mark: `${s_c2} / 5`, full: s_c2 === 5 });
-
-            // --- KEMASKINI SKOR & HELAIAN KEPUTUSAN RASMI ---
-            const totalScore = scoreA + scoreB + scoreC;
-            const percentage = Math.round((totalScore / 25) * 100);
-            const gradeLabel = getGrade(percentage);
-
-            const studentName = document.getElementById('student-name').value.trim() || "Pelajar (Tidak Dinyatakan)";
-            const studentId = document.getElementById('student-id').value.trim() || "-";
-            const studentClass = document.getElementById('student-class').value.trim() || "-";
-            const nowStr = new Date().toLocaleString('ms-MY', { dateStyle: 'long', timeStyle: 'short' });
-
-            document.getElementById('header-score').textContent = `${totalScore} / 25`;
-            document.getElementById('slip-timestamp').textContent = `Tarikh & Masa Penilaian: ${nowStr}`;
-            document.getElementById('slip-name').textContent = studentName;
-            document.getElementById('slip-id').textContent = studentId;
-            document.getElementById('slip-class').textContent = studentClass;
-
-            document.getElementById('slip-total-score').textContent = `${totalScore} / 25`;
-            document.getElementById('slip-grade-percent').textContent = `${percentage}% • ${gradeLabel}`;
-            document.getElementById('slip-part-a').textContent = `${scoreA} / 6`;
-            document.getElementById('slip-part-b').textContent = `${scoreB} / 9`;
-            document.getElementById('slip-part-c').textContent = `${scoreC} / 10`;
-
-            const tbody = document.getElementById('slip-table-body');
-            tbody.innerHTML = rowsData.map(row => `
-                <tr class="${row.full ? 'bg-emerald-50/40' : 'bg-white'}">
-                    <td class="p-3 font-bold text-slate-900 align-top">${row.q}</td>
-                    <td class="p-3 text-slate-700 align-top">${row.student}</td>
-                    <td class="p-3 text-emerald-900 bg-emerald-50/30 align-top">${row.scheme}</td>
-                    <td class="p-3 font-extrabold text-center align-top ${row.full ? 'text-emerald-700' : 'text-amber-700'}">${row.mark}</td>
-                </tr>
-            `).join('');
-
+// ... existing code ... -->
             const sheetWrapper = document.getElementById('result-sheet-wrapper');
             sheetWrapper.classList.remove('hidden');
             sheetWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1018,44 +801,43 @@
             showToast(`Penilaian Set 2 selesai! Markah: ${totalScore} / 25 (${percentage}%)`);
         }
 
-        // Fungsi Muat Turun 1 Helaian Slip Keputusan sebagai fail HTML mandiri
-        function downloadResultHTML() {
+        // Fungsi Muat Turun 1 Helaian Slip Keputusan terus sebagai PDF (1 muka surat A4)
+        async function downloadResultPDF() {
+            const slipEl = document.getElementById('official-slip');
+            const btn = document.getElementById('btn-download-pdf');
+            const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
+            const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+            if (typeof html2pdf === 'undefined') {
+                showToast("Pustaka PDF sedang dimuatkan. Sila cuba sebentar lagi.");
+                return;
+            }
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Menjana PDF 1 Halaman...</span>';
+
+            // Aktifkan mod susun atur kompak sementara untuk memastikan muat dalam 1 muka surat A4
+            slipEl.classList.add('pdf-compact-mode');
+
+            const opt = {
+                margin:       [6, 6, 6, 6],
+                filename:     `Slip_Keputusan_CLO1_Set2_${safeName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all'] }
+            };
+
             try {
-                const slipContent = document.getElementById('official-slip').outerHTML;
-                const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
-                const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
-
-                const docParts = [
-                    '<!DOCTYPE html>',
-                    '<html lang="ms">',
-                    '<head>',
-                    '<meta charset="UTF-8">',
-                    '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-                    '<title>Slip Keputusan Set 2 - ' + rawName + '</title>',
-                    '<script src="https://cdn.tailwindcss.com"><\/script>',
-                    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">',
-                    '<style>body { font-family: "Inter", sans-serif; background: #f1f5f9; padding: 24px; } @media print { body { background: #fff; padding: 0; } }</style>',
-                    '</head>',
-                    '<body>',
-                    '<div class="max-w-4xl mx-auto">',
-                    slipContent,
-                    '</div>',
-                    '</body>',
-                    '</html>'
-                ];
-
-                const blob = new Blob([docParts.join('\n')], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = `Slip_Keputusan_CLO1_Set2_${safeName}.html`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast("Slip keputusan Set 2 berjaya dimuat turun!");
+                await html2pdf().set(opt).from(slipEl).save();
+                showToast("Fail PDF Set 2 berjaya dimuat turun dalam 1 halaman!");
             } catch (err) {
-                showToast("Sila gunakan butang 'Cetak / Simpan PDF' jika pelayar menyekat muat turun.");
+                showToast("Gagal menjana PDF secara automatik. Sila cuba semula.");
+            } finally {
+                slipEl.classList.remove('pdf-compact-mode');
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHTML;
             }
         }
 
