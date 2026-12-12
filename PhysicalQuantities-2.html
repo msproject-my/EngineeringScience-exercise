@@ -793,7 +793,251 @@
     <div id="toast-msg" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
 
     <script>
-// ... existing code ... -->
+        // Hadkan pilihan checkbox maksimum 2 untuk Bahagian (a)
+        function setupCheckboxLimit(selector, warnId) {
+            const checkboxes = document.querySelectorAll(selector);
+            const warnEl = document.getElementById(warnId);
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checked = document.querySelectorAll(selector + ':checked');
+                    if (checked.length > 2) {
+                        cb.checked = false;
+                        warnEl.classList.remove('hidden');
+                        showToast("Anda hanya dibenarkan memilih DUA (2) contoh sahaja.");
+                    } else {
+                        warnEl.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        setupCheckboxLimit('.a1-cb', 'a1-warn');
+        setupCheckboxLimit('.a2-cb', 'a2-warn');
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function getGrade(percent) {
+            if (percent >= 80) return "A (Cemerlang)";
+            if (percent >= 65) return "B (Kepujian)";
+            if (percent >= 50) return "C (Lulus)";
+            if (percent >= 40) return "D (Lulus Lemah)";
+            return "F (Gagal - Perlu Ulangkaji)";
+        }
+
+        function gradeQuiz() {
+            let scoreA = 0;
+            let scoreB = 0;
+            let scoreC = 0;
+            const rowsData = [];
+
+            // --- (a)(i) Base Quantity (3 Markah) ---
+            let s_a1 = 0;
+            const a1Def = document.querySelector('input[name="a1_def"]:checked');
+            let a1DefText = "Tiada jawapan dipilih";
+            if (a1Def) {
+                if (a1Def.value === 'correct') {
+                    s_a1 += 1;
+                    a1DefText = "Tidak boleh diterbitkan daripada kuantiti lain (Betul)";
+                } else if (a1Def.value === 'wrong1') {
+                    a1DefText = "Diperoleh melalui gabungan darab/bahagi (Salah)";
+                } else {
+                    a1DefText = "Magnitud sahaja tanpa arah (Salah)";
+                }
+            }
+            const a1ExChecked = Array.from(document.querySelectorAll('.a1-cb:checked')).map(el => el.value);
+            if (a1ExChecked.includes('Panjang / Length')) s_a1 += 1;
+            if (a1ExChecked.includes('Suhu / Temperature')) s_a1 += 1;
+            scoreA += s_a1;
+
+            const a1StudentSummary = `<strong>Definisi:</strong> ${a1DefText}<br><strong>Contoh:</strong> ${a1ExChecked.length ? a1ExChecked.join(', ') : 'Tiada'}`;
+            const a1SchemeSummary = `<strong>Definisi [1m]:</strong> Kuantiti fizik yang tidak boleh diterbitkan daripada kuantiti fizik lain.<br><strong>Contoh [2m]:</strong> Panjang (Length) [1m], Suhu (Temperature) [1m].`;
+
+            document.getElementById('scheme-a1').classList.remove('hidden');
+            document.getElementById('scheme-a1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(i):</span>
+                    <span>Markah Anda: ${s_a1} / 3</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(i)", student: a1StudentSummary, scheme: a1SchemeSummary, mark: `${s_a1} / 3`, full: s_a1 === 3 });
+
+            // --- (a)(ii) Vector Quantity (3 Markah) ---
+            let s_a2 = 0;
+            const a2Def = document.querySelector('input[name="a2_def"]:checked');
+            let a2DefText = "Tiada jawapan dipilih";
+            if (a2Def) {
+                if (a2Def.value === 'correct') {
+                    s_a2 += 1;
+                    a2DefText = "Magnitud dan arah (Betul)";
+                } else if (a2Def.value === 'wrong1') {
+                    a2DefText = "Magnitud sahaja (Salah)";
+                } else {
+                    a2DefText = "Tidak mempunyai unit SI (Salah)";
+                }
+            }
+            const a2ExChecked = Array.from(document.querySelectorAll('.a2-cb:checked')).map(el => el.value);
+            if (a2ExChecked.includes('Daya / Force')) s_a2 += 1;
+            if (a2ExChecked.includes('Momentum / Momentum')) s_a2 += 1;
+            scoreA += s_a2;
+
+            const a2StudentSummary = `<strong>Definisi:</strong> ${a2DefText}<br><strong>Contoh:</strong> ${a2ExChecked.length ? a2ExChecked.join(', ') : 'Tiada'}`;
+            const a2SchemeSummary = `<strong>Definisi [1m]:</strong> Kuantiti fizik yang mempunyai magnitud dan arah.<br><strong>Contoh [2m]:</strong> Daya (Force) [1m], Momentum [1m].`;
+
+            document.getElementById('scheme-a2').classList.remove('hidden');
+            document.getElementById('scheme-a2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(ii):</span>
+                    <span>Markah Anda: ${s_a2} / 3</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(a)(ii)", student: a2StudentSummary, scheme: a2SchemeSummary, mark: `${s_a2} / 3`, full: s_a2 === 3 });
+
+            // --- (b)(i) 1.97 km/min to m/s (3 Markah) ---
+            let s_b1 = 0;
+            const b1Ans = document.querySelector('input[name="b1"]:checked');
+            const b1Val = b1Ans ? b1Ans.value : "Tiada jawapan dipilih";
+            if (b1Val === '32.83 m/s') s_b1 = 3;
+            scoreB += s_b1;
+
+            const b1SchemeSummary = `<span class="font-mono text-xs">= (1.97 × 1000 m) / (1 × 60 s) [2m]<br>= <strong>32.83 m/s</strong> [1m]</span>`;
+            document.getElementById('scheme-b1').classList.remove('hidden');
+            document.getElementById('scheme-b1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(i):</span>
+                    <span>Markah Anda: ${s_b1} / 3</span>
+                </div>
+                <div class="text-emerald-800">${b1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(i)", student: `<span class="font-mono">${b1Val}</span>`, scheme: b1SchemeSummary, mark: `${s_b1} / 3`, full: s_b1 === 3 });
+
+            // --- (b)(ii) 0.975 g/cm³ to kg/m³ (3 Markah) ---
+            let s_b2 = 0;
+            const b2Ans = document.querySelector('input[name="b2"]:checked');
+            const b2Val = b2Ans ? b2Ans.value : "Tiada jawapan dipilih";
+            if (b2Val === '975 kgm⁻³') s_b2 = 3;
+            scoreB += s_b2;
+
+            const b2SchemeSummary = `<span class="font-mono text-xs">= (0.975 ÷ 1000 kg) / (10⁻² m)³ [2m]<br>= <strong>975 kgm⁻³</strong> [1m]</span>`;
+            document.getElementById('scheme-b2').classList.remove('hidden');
+            document.getElementById('scheme-b2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(ii):</span>
+                    <span>Markah Anda: ${s_b2} / 3</span>
+                </div>
+                <div class="text-emerald-800">${b2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(ii)", student: `<span class="font-mono">${b2Val}</span>`, scheme: b2SchemeSummary, mark: `${s_b2} / 3`, full: s_b2 === 3 });
+
+            // --- (b)(iii) 0.3048 m/s² to km/hr² (3 Markah) ---
+            let s_b3 = 0;
+            const b3Ans = document.querySelector('input[name="b3"]:checked');
+            const b3Val = b3Ans ? b3Ans.value : "Tiada jawapan dipilih";
+            if (b3Val === '3950.21 km/hr²') s_b3 = 3;
+            scoreB += s_b3;
+
+            const b3SchemeSummary = `<span class="font-mono text-xs">= (0.3048 ÷ 1000 km) / (1 ÷ 3600 hr)² [2m]<br>= <strong>3950.21 km/hr²</strong> [1m]</span>`;
+            document.getElementById('scheme-b3').classList.remove('hidden');
+            document.getElementById('scheme-b3').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(iii):</span>
+                    <span>Markah Anda: ${s_b3} / 3</span>
+                </div>
+                <div class="text-emerald-800">${b3SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(b)(iii)", student: `<span class="font-mono">${b3Val}</span>`, scheme: b3SchemeSummary, mark: `${s_b3} / 3`, full: s_b3 === 3 });
+
+            // --- (c)(i) Vernier Caliper dengan Ralat Sifar -0.03 cm (5 Markah) ---
+            let s_c1 = 0;
+            const c1Main = document.getElementById('c1_main').value;
+            const c1Vernier = document.getElementById('c1_vernier').value;
+            const c1Final = document.querySelector('input[name="c1_final"]:checked');
+            const c1FinalVal = c1Final ? c1Final.value : "Tiada";
+
+            if (c1Main === '3.6 cm') s_c1 += 1;
+            if (c1Vernier === '0.06 cm') s_c1 += 1;
+            if (c1FinalVal === '3.69 cm') s_c1 += 3;
+            scoreC += s_c1;
+
+            const c1StudentSummary = `Skala Utama: ${c1Main || 'Tiada'}<br>Skala Vernier: ${c1Vernier || 'Tiada'}<br>Bacaan Sebenar: <strong>${c1FinalVal}</strong>`;
+            const c1SchemeSummary = `<span class="font-mono text-xs">Main = 3.6 cm [1m], Vernier = 0.06 cm [1m]<br>Observed = 3.66 cm [1m]<br>Actual = 3.66 - (-0.03) = <strong>3.69 cm</strong> [2m]</span>`;
+
+            document.getElementById('scheme-c1').classList.remove('hidden');
+            document.getElementById('scheme-c1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(i):</span>
+                    <span>Markah Anda: ${s_c1} / 5</span>
+                </div>
+                <div class="text-emerald-800">${c1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(c)(i)", student: c1StudentSummary, scheme: c1SchemeSummary, mark: `${s_c1} / 5`, full: s_c1 === 5 });
+
+            // --- (c)(ii) Micrometer Screw Gauge dengan Ralat Sifar +0.05 mm (5 Markah) ---
+            let s_c2 = 0;
+            const c2Main = document.getElementById('c2_main').value;
+            const c2Thimble = document.getElementById('c2_thimble').value;
+            const c2Final = document.querySelector('input[name="c2_final"]:checked');
+            const c2FinalVal = c2Final ? c2Final.value : "Tiada";
+
+            if (c2Main === '11.5 mm') s_c2 += 1;
+            if (c2Thimble === '0.07 mm') s_c2 += 1;
+            if (c2FinalVal === '11.52 mm') s_c2 += 3;
+            scoreC += s_c2;
+
+            const c2StudentSummary = `Skala Utama: ${c2Main || 'Tiada'}<br>Skala Bidal: ${c2Thimble || 'Tiada'}<br>Bacaan Sebenar: <strong>${c2FinalVal}</strong>`;
+            const c2SchemeSummary = `<span class="font-mono text-xs">Main = 11.5 mm [1m], Thimble = 0.07 mm [1m]<br>Observed = 11.57 mm [1m]<br>Actual = 11.57 - (+0.05) = <strong>11.52 mm</strong> [2m]</span>`;
+
+            document.getElementById('scheme-c2').classList.remove('hidden');
+            document.getElementById('scheme-c2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(ii):</span>
+                    <span>Markah Anda: ${s_c2} / 5</span>
+                </div>
+                <div class="text-emerald-800">${c2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "(c)(ii)", student: c2StudentSummary, scheme: c2SchemeSummary, mark: `${s_c2} / 5`, full: s_c2 === 5 });
+
+            // --- KEMASKINI SKOR & HELAIAN KEPUTUSAN RASMI ---
+            const totalScore = scoreA + scoreB + scoreC;
+            const percentage = Math.round((totalScore / 25) * 100);
+            const gradeLabel = getGrade(percentage);
+
+            const studentName = document.getElementById('student-name').value.trim() || "Pelajar (Tidak Dinyatakan)";
+            const studentId = document.getElementById('student-id').value.trim() || "-";
+            const studentClass = document.getElementById('student-class').value.trim() || "-";
+            const nowStr = new Date().toLocaleString('ms-MY', { dateStyle: 'long', timeStyle: 'short' });
+
+            document.getElementById('header-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-timestamp').textContent = `Tarikh & Masa Penilaian: ${nowStr}`;
+            document.getElementById('slip-name').textContent = studentName;
+            document.getElementById('slip-id').textContent = studentId;
+            document.getElementById('slip-class').textContent = studentClass;
+
+            document.getElementById('slip-total-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-grade-percent').textContent = `${percentage}% • ${gradeLabel}`;
+            document.getElementById('slip-part-a').textContent = `${scoreA} / 6`;
+            document.getElementById('slip-part-b').textContent = `${scoreB} / 9`;
+            document.getElementById('slip-part-c').textContent = `${scoreC} / 10`;
+
+            const tbody = document.getElementById('slip-table-body');
+            tbody.innerHTML = rowsData.map(row => `
+                <tr class="${row.full ? 'bg-emerald-50/40' : 'bg-white'}">
+                    <td class="p-3 font-bold text-slate-900 align-top">${row.q}</td>
+                    <td class="p-3 text-slate-700 align-top">${row.student}</td>
+                    <td class="p-3 text-emerald-900 bg-emerald-50/30 align-top">${row.scheme}</td>
+                    <td class="p-3 font-extrabold text-center align-top ${row.full ? 'text-emerald-700' : 'text-amber-700'}">${row.mark}</td>
+                </tr>
+            `).join('');
+
             const sheetWrapper = document.getElementById('result-sheet-wrapper');
             sheetWrapper.classList.remove('hidden');
             sheetWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
