@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pusat latihan interaktif DBS10012 dan DBS10042 Engineering Science.">
+<title>DBS10012 / DBS10042 | Pusat Latihan</title>
+<style>
+:root{
+  --navy:#142d4e; --blue:#2878b9; --pale:#eaf4ff; --ink:#243449;
+  --muted:#68788c; --line:#e3eaf2; --bg:#f4f7fb; --white:#fff;
+  --green:#16845b; --gold:#d49a25;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{
+  background:linear-gradient(130deg,#142d4e,#205b86 68%,#438db6);
+  color:#fff;padding:28px 20px;position:relative;overflow:hidden
+}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:250px;height:250px}
+.hero:before{left:-100px;top:-145px}.hero:after{right:-100px;bottom:-180px;width:330px;height:330px}
+.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 290px;align-items:center;gap:28px}
+.hero-copy{text-align:left;padding:12px 0}
+.hero-art{width:100%;max-height:430px;object-fit:contain;display:block;border-radius:18px;box-shadow:0 14px 35px #071b3560;border:2px solid #ffffff55}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c8e5f8;font-weight:700}
+h1{font-size:clamp(25px,5vw,39px);margin:12px 0 9px;line-height:1.15}
+.hero p{margin:0;color:#dcecf7;font-size:15px;line-height:1.6}
+.container{max-width:1100px;margin:28px auto;padding:0 18px 40px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+.intro h2{margin:0;font-size:22px;color:var(--navy)}
+.intro p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.counter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.counter strong{color:var(--navy);font-size:17px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.topic-card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #1d355710}
+.topic-head{display:flex;gap:14px;align-items:center;padding:20px}
+.topic-icon{width:54px;height:54px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:27px;flex:none}
+.topic-title{flex:1;min-width:0}
+.topic-title small{display:block;color:var(--blue);font-weight:700;font-size:11px;letter-spacing:1px;margin-bottom:5px}
+.topic-title h3{font-size:18px;margin:0 0 5px;color:var(--navy)}
+.topic-title p{font-size:13px;color:var(--muted);margin:0;line-height:1.4}
+.status{font-size:10px;font-weight:700;letter-spacing:.5px;padding:6px 8px;border-radius:20px;white-space:nowrap;background:#e7f6ef;color:var(--green)}
+.status.soon{background:#f2f4f7;color:#788596}
+.topic-actions{padding:0 20px 18px}
+.toggle{width:100%;border:0;border-radius:9px;padding:12px 14px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.toggle:hover{background:#204c76}
+.exercise-list{display:none;padding:12px 0 0}
+.exercise-list.open{display:block}
+.exercise-link{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);background:#f7faff;border:1px solid #e5edf6;border-radius:9px;padding:12px;margin-top:8px;font-size:13px;transition:.15s}
+.exercise-link:hover{background:#eaf4ff;border-color:#b8d8f1;transform:translateY(-1px)}
+.exercise-link strong{display:block;color:var(--navy);margin-bottom:3px}
+.exercise-link span{font-size:11px;color:var(--muted)}
+.exercise-link .arrow{font-size:18px;color:var(--blue)}
+.locked{display:flex;align-items:center;gap:9px;padding:12px;margin-top:8px;border:1px dashed #d8e0e9;border-radius:9px;color:#8b97a5;font-size:13px;background:#fafbfd}
+.note{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:15px 17px;border-radius:10px;color:var(--muted);font-size:13px;line-height:1.6}
+footer{background:#102640;color:#d6e3ee;text-align:center;padding:22px 15px;font-size:12px;line-height:1.8}
+footer strong{color:#fff}
+@media(max-width:700px){
+  .hero{padding:25px 17px 30px}
+  .hero-inner{grid-template-columns:1fr;gap:18px;text-align:center}
+  .hero-copy{text-align:center;padding:4px 0}
+  .hero-art{width:min(100%,330px);max-height:none;margin:0 auto}
+  .topic-grid{grid-template-columns:1fr}.intro{align-items:flex-start}.counter{width:100%}.topic-head{padding:17px}.topic-actions{padding:0 17px 17px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Pusat Pembelajaran dan Latihan</div>
+      <h1>HUB LATIHAN<br>ENGINEERING SCIENCE</h1>
+      <p>DBS10012 / DBS10042<br>Latihan kendiri mengikut topik</p>
+    </div>
+    <img class="hero-art" src="hub-latihan-banner.png" alt="Ilustrasi pelajar Malaysia bersama peralatan sains dan kejuruteraan">
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <div>
+      <h2>Pilih Topik Latihan</h2>
+      <p>Pilih topik untuk melihat set latihan yang tersedia.</p>
+    </div>
+    <div class="counter"><strong>01</strong> topik tersedia &nbsp;|&nbsp; <strong>06</strong> set latihan</div>
+  </section>
+
+  <section class="topic-grid" aria-label="Senarai topik">
+    <article class="topic-card">
+      <div class="topic-head">
+        <div class="topic-icon">📏</div>
+        <div class="topic-title">
+          <small>TOPIK 1</small>
+          <h3>Physical Quantities</h3>
+          <p>Kuantiti fizik, kuantiti asas dan kuantiti terbitan.</p>
+        </div>
+        <span class="status">TERSEDIA</span>
+      </div>
+      <div class="topic-actions">
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="topic1-list" onclick="toggleTopic(this,'topic1-list')">
+          <span>Lihat set latihan</span><span class="toggle-symbol">＋</span>
+        </button>
+        <div class="exercise-list" id="topic1-list">
+          <a class="exercise-link" href="PhysicalQuantities-1.html">
+            <span><strong>Latihan 1</strong><span>Physical Quantities – Set 1</span></span><b class="arrow">›</b>
+          </a>
+          <a class="exercise-link" href="PhysicalQuantities-2.html">
+            <span><strong>Latihan 2</strong><span>Physical Quantities – Set 2</span></span><b class="arrow">›</b>
+          </a>
+          <a class="exercise-link" href="PhysicalQuantities-3.html">
+            <span><strong>Latihan 3</strong><span>Physical Quantities – Set 3</span></span><b class="arrow">›</b>
+          </a>
+          <a class="exercise-link" href="PhysicalQuantities-4.html">
+            <span><strong>Latihan 4</strong><span>Physical Quantities – Set 4</span></span><b class="arrow">›</b>
+          </a>
+          <a class="exercise-link" href="PhysicalQuantities-5.html">
+            <span><strong>Latihan 5</strong><span>Physical Quantities – Set 5</span></span><b class="arrow">›</b>
+          </a>
+          <a class="exercise-link" href="PhysicalQuantities-6.html">
+            <span><strong>Latihan 6</strong><span>Physical Quantities – Set 6</span></span><b class="arrow">›</b>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="topic-card">
+      <div class="topic-head">
+        <div class="topic-icon">📐</div>
+        <div class="topic-title">
+          <small>TOPIK 2</small><h3>Measurement Tools</h3>
+          <p>Alat pengukuran dan kemahiran mengambil bacaan.</p>
+        </div>
+        <span class="status soon">AKAN DATANG</span>
+      </div>
+      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
+    </article>
+
+    <article class="topic-card">
+      <div class="topic-head">
+        <div class="topic-icon">🚗</div>
+        <div class="topic-title">
+          <small>TOPIK 3</small><h3>Linear Motion</h3>
+          <p>Gerakan linear dan persamaan gerakan.</p>
+        </div>
+        <span class="status soon">AKAN DATANG</span>
+      </div>
+      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
+    </article>
+
+    <article class="topic-card">
+      <div class="topic-head">
+        <div class="topic-icon">⚙️</div>
+        <div class="topic-title">
+          <small>TOPIK 4</small><h3>Force</h3>
+          <p>Daya dan konsep asas yang berkaitan.</p>
+        </div>
+        <span class="status soon">AKAN DATANG</span>
+      </div>
+      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
+    </article>
+
+    <article class="topic-card">
+      <div class="topic-head">
+        <div class="topic-icon">⚖️</div>
+        <div class="topic-title">
+          <small>TOPIK 5</small><h3>Moment of Force</h3>
+          <p>Momen daya dan keseimbangan.</p>
+        </div>
+        <span class="status soon">AKAN DATANG</span>
+      </div>
+      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
+    </article>
+
+    <article class="topic-card">
+      <div class="topic-head">
+        <div class="topic-icon">🔋</div>
+        <div class="topic-title">
+          <small>TOPIK 6</small><h3>Work, Energy and Power</h3>
+          <p>Kerja, tenaga dan kuasa.</p>
+        </div>
+        <span class="status soon">AKAN DATANG</span>
+      </div>
+      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
+    </article>
+  </section>
+
+  <aside class="note">
+    <strong>Makluman:</strong> Set latihan bagi Topik 1 dipautkan kepada enam fail HTML yang telah disediakan dalam repositori. Topik lain boleh diaktifkan apabila fail latihan masing-masing dimuat naik.
+  </aside>
+</main>
+
+<footer>
+  <strong>DBS10012 / DBS10042 – ENGINEERING SCIENCE</strong><br>
+  Pusat Latihan dan Pembelajaran Kendiri<br>
+  © Jabatan Matematik, Sains dan Komputer
+</footer>
+
+<script>
+function toggleTopic(button, panelId) {
+  const panel = document.getElementById(panelId);
+  const isOpen = panel.classList.toggle('open');
+  button.setAttribute('aria-expanded', String(isOpen));
+  button.querySelector('.toggle-symbol').textContent = isOpen ? '−' : '＋';
+}
+</script>
+</body>
+</html>
