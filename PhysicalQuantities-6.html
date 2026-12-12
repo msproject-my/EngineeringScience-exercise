@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuiz Interaktif Fizik Set 6 - CLO1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .scheme-box {
+            transition: all 0.3s ease-in-out;
+        }
+        .option-card {
+            transition: all 0.2s ease;
+        }
+        .option-card:hover {
+            border-color: #e11d48;
+            background-color: #fff1f2;
+        }
+        /* Tetapan cetakan agar hanya 1 helaian slip keputusan dicetak dengan kemas */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #result-sheet-wrapper {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            #official-slip {
+                border: 2px solid #1e293b !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- Header / Banner -->
+    <header class="no-print bg-gradient-to-r from-rose-900 to-pink-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                <span class="bg-rose-700 text-rose-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SET 6 • CLO1 • Physics / Sains Kejuruteraan</span>
+                <h1 class="text-lg sm:text-2xl font-bold mt-1">Ujian Interaktif: Kuantiti Terbitan, Pengukuran & Kinematik</h1>
+            </div>
+            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shrink-0">
+                <div class="text-center sm:text-right">
+                    <div class="text-xs text-rose-200">Markah Semasa</div>
+                    <div id="header-score" class="text-xl font-extrabold text-amber-300">0 / 25</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6" id="quiz-container">
+
+        <!-- Maklumat Pelajar (Nama, No. Matrik & Kelas) -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                <h2 class="font-bold text-slate-900 text-base">Maklumat Pelajar (Untuk Helaian Slip Keputusan)</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Penuh Pelajar</label>
+                    <input type="text" id="student-name" placeholder="Contoh: Nurul Ain binti Zulkifli" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">No. Matrik / ID Pelajar</label>
+                    <input type="text" id="student-id" placeholder="Contoh: 10DEE25F1006" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kelas / Seksyen</label>
+                    <input type="text" id="student-class" placeholder="Contoh: DEE1F / Kumpulan 6" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Arahan Pelajar -->
+        <div class="no-print bg-rose-50 border-l-4 border-rose-600 p-4 rounded-r-xl shadow-sm">
+            <h2 class="font-bold text-rose-900 text-sm">Arahan kepada Pelajar (Soalan Set 6 - Question 1):</h2>
+            <p class="text-xs sm:text-sm text-rose-800 mt-1 leading-relaxed">
+                Sila lengkapkan maklumat diri di atas dan pilih jawapan yang paling tepat bagi setiap bahagian. Klik butang <strong>"Semak & Jana Helaian Keputusan"</strong> di bahagian bawah untuk menyemak markah mengikut <strong>Skema Pemarkahan</strong> (25 Markah Penuh) serta memuat turun slip keputusan anda.
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (a): KUANTITI TERBITAN & PERBEZAAN LAJU / HALAJU (6 MARKAH)  -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-rose-700 mr-1.5">a)</span>
+                    <span class="font-semibold text-slate-800">Derived Quantity & Differences Between Speed and Velocity</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Kuantiti Terbitan & Perbezaan antara Laju dan Halaju</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">6 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (a)(i) Define derived quantity and state ONE (1) example (2 marks) -->
+                <div id="q-a1" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. Define derived quantity and state ONE (1) example of derived quantity.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Takrifkan kuantiti terbitan dan nyatakan SATU (1) contoh kuantiti terbitan.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[2 marks / 2 markah]</span>
+                    </div>
+
+                    <!-- Pilih Definisi (1 markah) -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">1. Pilih takrifan yang tepat bagi kuantiti terbitan (1 markah):</label>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_def" value="correct" class="mt-1 mr-3 text-rose-600 focus:ring-rose-500 shrink-0">
+                                <span class="text-sm leading-snug">Kuantiti fizik yang <strong>diterbitkan daripada gabungan kuantiti asas</strong> melalui operasi darab atau bahagi. <br><span class="text-xs text-slate-500 italic">(Physical quantity derived from combinations of base quantities through multiplication or division.)</span></span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_def" value="wrong1" class="mt-1 mr-3 text-rose-600 focus:ring-rose-500 shrink-0">
+                                <span class="text-sm leading-snug">Kuantiti fizik yang tidak boleh ditakrifkan dalam sebutan kuantiti fizik yang lain. <br><span class="text-xs text-slate-500 italic">(Physical quantity that cannot be defined in terms of other physical quantities.)</span></span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_def" value="wrong2" class="mt-1 mr-3 text-rose-600 focus:ring-rose-500 shrink-0">
+                                <span class="text-sm leading-snug">Kuantiti fizik yang mempunyai magnitud sahaja tanpa arah. <br><span class="text-xs text-slate-500 italic">(Physical quantity that has magnitude only without direction.)</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pilih SATU (1) Contoh (1 markah) -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">2. Pilih <strong>SATU (1)</strong> contoh kuantiti terbitan (1 markah):</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_ex" value="Panjang / Length" class="mr-2.5 text-rose-600 shrink-0">
+                                <span class="text-sm">Panjang / Length</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_ex" value="Daya / Force" class="mr-2.5 text-rose-600 shrink-0">
+                                <span class="text-sm">Daya / Force</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_ex" value="Jisim / Mass" class="mr-2.5 text-rose-600 shrink-0">
+                                <span class="text-sm">Jisim / Mass</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="a1_ex" value="Masa / Time" class="mr-2.5 text-rose-600 shrink-0">
+                                <span class="text-sm">Masa / Time</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="scheme-a1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (a)(ii) Describe TWO (2) differences between speed and velocity (4 marks) -->
+                <div id="q-a2" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. Describe TWO (2) differences between speed and velocity.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Huraikan DUA (2) perbezaan di antara laju dan halaju.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">Pilih <strong>DUA (2)</strong> pernyataan perbezaan yang tepat antara Laju (Speed) dan Halaju (Velocity) [4 markah - 2 markah setiap satu]:</label>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="checkbox" name="a2_diff" value="Laju ialah kuantiti skalar, manakala halaju ialah kuantiti vektor" class="mt-1 mr-3 rounded text-rose-600 a2-cb shrink-0">
+                                <span class="text-sm leading-snug"><strong>Perbezaan Kuantiti:</strong> Laju ialah <strong>kuantiti skalar</strong> (magnitud sahaja), manakala halaju ialah <strong>kuantiti vektor</strong> (magnitud dan arah).</span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="checkbox" name="a2_diff" value="Laju ialah kadar perubahan jarak, manakala halaju ialah kadar perubahan sesaran" class="mt-1 mr-3 rounded text-rose-600 a2-cb shrink-0">
+                                <span class="text-sm leading-snug"><strong>Perbezaan Formula / Takrifan:</strong> Laju ialah <strong>kadar perubahan jarak</strong>, manakala halaju ialah <strong>kadar perubahan sesaran</strong>.</span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="checkbox" name="a2_diff" value="Unit SI bagi laju ialah km/j, manakala unit SI bagi halaju ialah m/s" class="mt-1 mr-3 rounded text-rose-600 a2-cb shrink-0">
+                                <span class="text-sm leading-snug"><strong>Perbezaan Unit SI:</strong> Unit SI bagi laju ialah km/j, manakala unit SI bagi halaju ialah m/s.</span>
+                            </label>
+                            <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="checkbox" name="a2_diff" value="Laju ialah kuantiti asas, manakala halaju ialah kuantiti terbitan" class="mt-1 mr-3 rounded text-rose-600 a2-cb shrink-0">
+                                <span class="text-sm leading-snug"><strong>Perbezaan Kategori:</strong> Laju ialah kuantiti asas, manakala halaju ialah kuantiti terbitan.</span>
+                            </label>
+                        </div>
+                        <p class="text-xs text-amber-600 font-medium hidden" id="a2-warn">* Anda hanya boleh memilih maksimum 2 perbezaan sahaja.</p>
+                    </div>
+
+                    <div id="scheme-a2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (b): PENUKARAN UNIT & BACAAN ALAT PENGUKUR (10 MARKAH)       -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-rose-700 mr-1.5">b)</span>
+                    <span class="font-semibold text-slate-800">Unit Conversion, Vernier Caliper & Micrometer Screw Gauge</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Penukaran Unit, Angkup Vernier & Tolok Skru Mikrometer</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">10 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-8">
+                <!-- Soalan (b)(i) Change 25 m/s to mm/min (3 marks) -->
+                <div id="q-b1" class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. Change 25 m/s to mm/min.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Tukarkan 25 m/s kepada mm/min.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[3 marks / 3 markah]</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="1,500,000 mm/min" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">1,500,000 mm/min (1.5 × 10⁶)</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="25,000 mm/min" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">25,000 mm/min</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="416.67 mm/min" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">416.67 mm/min</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="b1" value="150,000 mm/min" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">150,000 mm/min</span>
+                        </label>
+                    </div>
+                    <div id="scheme-b1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (b)(ii) Calculate observed reading of Vernier Caliper (3 marks) -->
+                <div id="q-b2" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. Calculate the observed reading of Vernier Calliper.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Kirakan bacaan yang diukur pada Vernier Calliper.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[3 marks / 3 markah]</span>
+                    </div>
+
+                    <!-- Lukisan SVG Angkup Vernier (Skala Utama 7.0 cm, Skala Vernier 5 -> 7.05 cm) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+                        <svg viewBox="0 0 420 185" class="w-full max-w-md h-auto">
+                            <!-- Garis Rujukan Utama Melintang -->
+                            <line x1="85" y1="95" x2="345" y2="95" stroke="#0f172a" stroke-width="2"/>
+                            <text x="295" y="112" font-size="14" font-weight="bold" fill="#0f172a">cm</text>
+
+                            <!-- Senggatan Skala Utama: 7 cm hingga 8 cm -->
+                            <!-- 7 cm pada x = 115; 8 cm pada x = 265 -> setiap 0.1 cm = 15 px -->
+                            <line x1="115" y1="55" x2="115" y2="95" stroke="#0f172a" stroke-width="2"/>
+                            <text x="115" y="48" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">7</text>
+
+                            <line x1="130" y1="74" x2="130" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="145" y1="74" x2="145" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="160" y1="74" x2="160" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="175" y1="74" x2="175" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <!-- 7.5 cm (selari dengan senggatan 5 vernier) -->
+                            <line x1="190" y1="64" x2="190" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="205" y1="74" x2="205" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="220" y1="74" x2="220" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="235" y1="74" x2="235" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="250" y1="74" x2="250" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+
+                            <!-- 8 cm -->
+                            <line x1="265" y1="55" x2="265" y2="95" stroke="#0f172a" stroke-width="2"/>
+                            <text x="265" y="48" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">8</text>
+
+                            <!-- Senggatan Skala Vernier: 0 berada sedikit selepas 7.0 cm (x = 122.5) -->
+                            <!-- Senggatan ke-5 selari tepat dengan garis 7.5 cm pada x = 190 (jarak = 13.5 px) -->
+                            <line x1="122.5" y1="95" x2="122.5" y2="126" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="122.5" y="148" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">0</text>
+
+                            <line x1="136" y1="95" x2="136" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="149.5" y1="95" x2="149.5" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="163" y1="95" x2="163" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="176.5" y1="95" x2="176.5" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+
+                            <!-- Garis 5 selari tepat dengan garis atas 7.5 cm -->
+                            <line x1="190" y1="95" x2="190" y2="126" stroke="#dc2626" stroke-width="2.2"/>
+                            <text x="190" y="148" font-size="15" font-weight="bold" text-anchor="middle" fill="#dc2626">5</text>
+
+                            <line x1="203.5" y1="95" x2="203.5" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="217" y1="95" x2="217" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="230.5" y1="95" x2="230.5" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+                            <line x1="244" y1="95" x2="244" y2="116" stroke="#0f172a" stroke-width="1.4"/>
+
+                            <line x1="257.5" y1="95" x2="257.5" y2="126" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="257.5" y="148" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">10</text>
+                        </svg>
+                        <p class="text-xs font-semibold text-slate-600 mt-1">Figure 1(b) ii / <span class="italic">Rajah 1(b) ii</span></p>
+                    </div>
+
+                    <!-- Langkah Kerja Angkup Vernier (3 Markah: 1m Main, 1m Vernier, 1m Observed) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <label for="b2_main" class="block text-xs font-bold text-slate-700 mb-1.5">1. Bacaan Skala Utama (Main Scale) [1m]:</label>
+                            <select id="b2_main" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500">
+                                <option value="">-- Pilih Bacaan Skala Utama --</option>
+                                <option value="7.0 cm">7.0 cm</option>
+                                <option value="7.1 cm">7.1 cm</option>
+                                <option value="7.5 cm">7.5 cm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="b2_vernier" class="block text-xs font-bold text-slate-700 mb-1.5">2. Bacaan Skala Vernier (Vernier Scale) [1m]:</label>
+                            <select id="b2_vernier" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500">
+                                <option value="">-- Pilih Bacaan Skala Vernier --</option>
+                                <option value="0.04 cm">4 × 0.01 = 0.04 cm</option>
+                                <option value="0.05 cm">5 × 0.01 = 0.05 cm</option>
+                                <option value="0.06 cm">6 × 0.01 = 0.06 cm</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bacaan Diukur (Observed Reading) [1m] -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">3. Pilih Bacaan Diukur (Observed Reading) pada Angkup Vernier [1m]:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_final" value="7.05 cm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">7.05 cm</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_final" value="7.50 cm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">7.50 cm</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_final" value="7.15 cm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">7.15 cm</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b2_final" value="7.005 cm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">7.005 cm</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="scheme-b2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (b)(iii) Micrometer Screw Gauge dengan Ralat Sifar -0.02 mm (4 marks) -->
+                <div id="q-b3" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">iii. Calculate the actual reading of Micrometer Screw Gauge if the zero-error occurred is -0.02 mm.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Kirakan bacaan sebenar pada Micrometer Screw Gauge jika ralat sifar yang wujud ialah -0.02 mm.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[4 marks / 4 markah]</span>
+                    </div>
+
+                    <!-- Lukisan SVG Tolok Skru Mikrometer (Skala Utama 2.0 mm, Bidal 22 -> 2.22 mm) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+                        <svg viewBox="0 0 400 220" class="w-full max-w-sm h-auto">
+                            <!-- Lengan (Sleeve) -->
+                            <rect x="75" y="45" width="125" height="135" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="75" y1="113" x2="200" y2="113" stroke="#0f172a" stroke-width="1.5"/>
+
+                            <!-- Senggatan Utama: 0, 0.5, 1.0, 1.5, 2.0 mm -->
+                            <!-- 0 mm pada x = 100; setiap 1 mm = 42 px -->
+                            <line x1="100" y1="88" x2="100" y2="113" stroke="#0f172a" stroke-width="1.6"/>
+                            <text x="100" y="81" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">0</text>
+                            <!-- 0.5 mm -->
+                            <line x1="121" y1="113" x2="121" y2="128" stroke="#0f172a" stroke-width="1.4"/>
+                            <!-- 1.0 mm -->
+                            <line x1="142" y1="98" x2="142" y2="113" stroke="#0f172a" stroke-width="1.4"/>
+                            <!-- 1.5 mm -->
+                            <line x1="163" y1="113" x2="163" y2="128" stroke="#0f172a" stroke-width="1.4"/>
+                            <!-- 2.0 mm -->
+                            <line x1="184" y1="98" x2="184" y2="113" stroke="#0f172a" stroke-width="1.6"/>
+
+                            <!-- Bidal (Thimble) -->
+                            <line x1="200" y1="45" x2="200" y2="180" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="200" y1="45" x2="305" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="200" y1="180" x2="305" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+
+                            <!-- Senggatan Bidal: 30 pada y = 65; 25 pada y = 95; 22 selari dengan y = 113; 20 pada y = 125; 15 pada y = 155 -->
+                            <!-- Jarak setiap senggatan = 6 px -->
+                            <line x1="200" y1="53" x2="222" y2="53" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="59" x2="222" y2="59" stroke="#0f172a" stroke-width="1.2"/>
+                            <!-- 30 -->
+                            <line x1="200" y1="65" x2="235" y2="65" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="248" y="70" font-size="13" font-weight="bold" fill="#0f172a">30</text>
+                            <line x1="200" y1="71" x2="222" y2="71" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="77" x2="222" y2="77" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="83" x2="222" y2="83" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="89" x2="222" y2="89" stroke="#0f172a" stroke-width="1.2"/>
+                            <!-- 25 -->
+                            <line x1="200" y1="95" x2="235" y2="95" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="200" y1="101" x2="222" y2="101" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="107" x2="222" y2="107" stroke="#0f172a" stroke-width="1.2"/>
+                            <!-- Garis 22 selari dengan garis rujukan (y = 113) -->
+                            <line x1="200" y1="113" x2="228" y2="113" stroke="#dc2626" stroke-width="2"/>
+                            <line x1="200" y1="119" x2="222" y2="119" stroke="#0f172a" stroke-width="1.2"/>
+                            <!-- 20 -->
+                            <line x1="200" y1="125" x2="235" y2="125" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="248" y="130" font-size="13" font-weight="bold" fill="#0f172a">20</text>
+                            <line x1="200" y1="131" x2="222" y2="131" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="137" x2="222" y2="137" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="143" x2="222" y2="143" stroke="#0f172a" stroke-width="1.2"/>
+                            <line x1="200" y1="149" x2="222" y2="149" stroke="#0f172a" stroke-width="1.2"/>
+                            <!-- 15 -->
+                            <line x1="200" y1="155" x2="235" y2="155" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="248" y="160" font-size="13" font-weight="bold" fill="#0f172a">15</text>
+                        </svg>
+                        <p class="text-xs font-semibold text-slate-600 mt-1">Figure 1(b) iii / <span class="italic">Rajah 1(b) iii</span></p>
+                    </div>
+
+                    <!-- Langkah Kerja Tolok Skru Mikrometer -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <label for="b3_main" class="block text-xs font-bold text-slate-700 mb-1.5">1. Bacaan Skala Utama (Main Scale) [1m]:</label>
+                            <select id="b3_main" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500">
+                                <option value="">-- Pilih Bacaan Skala Utama --</option>
+                                <option value="1.5 mm">1.5 mm</option>
+                                <option value="2.0 mm">2.0 mm</option>
+                                <option value="2.5 mm">2.5 mm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="b3_thimble" class="block text-xs font-bold text-slate-700 mb-1.5">2. Bacaan Skala Bidal (Thimble Scale) [1m]:</label>
+                            <select id="b3_thimble" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500">
+                                <option value="">-- Pilih Bacaan Skala Bidal --</option>
+                                <option value="0.21 mm">21 × 0.01 = 0.21 mm</option>
+                                <option value="0.22 mm">22 × 0.01 = 0.22 mm</option>
+                                <option value="0.23 mm">23 × 0.01 = 0.23 mm</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bacaan Sebenar selepas Ralat Sifar -0.02 mm -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">3. Pilih Bacaan Sebenar (Actual Reading) jika ralat sifar = -0.02 mm [2m]:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b3_final" value="2.24 mm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">2.24 mm</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b3_final" value="2.20 mm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">2.20 mm</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b3_final" value="2.22 mm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">2.22 mm</span>
+                            </label>
+                            <label class="option-card flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="b3_final" value="2.74 mm" class="mr-2 text-rose-600 shrink-0">
+                                <span class="font-mono text-sm">2.74 mm</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="scheme-b3" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAHAGIAN (c): KINEMATIK & GRAF HALAJU-MASA (9 MARKAH)                 -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="font-bold text-rose-700 mr-1.5">c)</span>
+                    <span class="font-semibold text-slate-800">Linear Motion & Velocity-Time Graph</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 sm:ml-6 mt-0.5">Gerakan Linear & Graf Halaju-Masa</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">9 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-10">
+                <!-- Soalan (c)(i) Calculate acceleration (3 marks) -->
+                <div id="q-c1" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">i. A car moves with a constant acceleration from rest to 16 ms⁻¹ in 10 s. Calculate the acceleration of the car.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Sebuah kereta bergerak dengan pecutan yang seragam daripada keadaan pegun sehingga 16 ms⁻¹ dalam masa 10 s. Kirakan pecutan bagi kereta tersebut.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[3 marks / 3 markah]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1" value="1.6 ms⁻²" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">1.6 ms⁻²</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1" value="160 ms⁻²" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">160 ms⁻²</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1" value="0.625 ms⁻²" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">0.625 ms⁻²</span>
+                        </label>
+                        <label class="option-card flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                            <input type="radio" name="c1" value="2.6 ms⁻²" class="mr-3 text-rose-600 shrink-0">
+                            <span class="font-mono text-sm">2.6 ms⁻²</span>
+                        </label>
+                    </div>
+
+                    <div id="scheme-c1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Soalan (c)(ii) Velocity-Time Graph: Deceleration & Total Distance (6 marks) -->
+                <div id="q-c2" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">ii. Figure 1(c) ii shows the velocity-time graph for the motion of an object. Calculate deceleration of the object before it stops and the total distance travelled by the object.</h3>
+                            <p class="text-xs sm:text-sm italic text-slate-600 mt-0.5">Rajah 1(c) ii menunjukkan graf halaju - masa bagi pergerakan sebuah objek. Kirakan nyahpecutan objek tersebut sebelum berhenti dan jumlah perjalanan yang dilalui oleh objek tersebut.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">[6 marks / 6 markah]</span>
+                    </div>
+
+                    <!-- Lukisan SVG Graf Halaju-Masa (0->4s v=35; 4->10s v=35; 10->16s v=45; 16->20s v=0) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+                        <svg viewBox="0 0 460 250" class="w-full max-w-lg h-auto">
+                            <!-- Paksi Y: v (m/s) -->
+                            <line x1="75" y1="205" x2="75" y2="30" stroke="#0f172a" stroke-width="2"/>
+                            <polygon points="75,22 70,33 80,33" fill="#0f172a"/>
+                            <text x="55" y="18" font-size="13" font-weight="bold" font-style="italic" fill="#0f172a">v (m/s)</text>
+
+                            <!-- Paksi X: t (s) -->
+                            <line x1="75" y1="205" x2="410" y2="205" stroke="#0f172a" stroke-width="2"/>
+                            <polygon points="418,205 407,200 407,210" fill="#0f172a"/>
+                            <text x="424" y="209" font-size="13" font-weight="bold" font-style="italic" fill="#0f172a">t (s)</text>
+
+                            <!-- Label Paksi Y: 35 (y = 100), 45 (y = 65) -->
+                            <text x="64" y="104" font-size="13" font-weight="bold" text-anchor="end" fill="#0f172a">35</text>
+                            <text x="64" y="69" font-size="13" font-weight="bold" text-anchor="end" fill="#0f172a">45</text>
+
+                            <!-- Label Paksi X: 0, 4, 10, 16, 20 -->
+                            <!-- 0 pada x = 75; 1 s = 15 px -> 4s = 135; 10s = 225; 16s = 315; 20s = 375 -->
+                            <text x="72" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">0</text>
+                            <text x="135" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">4</text>
+                            <text x="225" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">10</text>
+                            <text x="315" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">16</text>
+                            <text x="375" y="222" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">20</text>
+
+                            <!-- Garis Putus-putus Panduan -->
+                            <line x1="75" y1="100" x2="225" y2="100" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,4"/>
+                            <line x1="75" y1="65" x2="315" y2="65" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,4"/>
+                            <line x1="135" y1="100" x2="135" y2="205" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,4"/>
+                            <line x1="225" y1="100" x2="225" y2="205" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,4"/>
+                            <line x1="315" y1="65" x2="315" y2="205" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,4"/>
+
+                            <!-- Kawasan Lorekan Halus di Bawah Graf -->
+                            <polygon points="75,205 135,100 225,100 315,65 375,205" fill="#ffe4e6" opacity="0.6"/>
+
+                            <!-- Garis Graf Halaju-Masa -->
+                            <polyline points="75,205 135,100 225,100 315,65 375,205" fill="none" stroke="#be123c" stroke-width="2.5"/>
+
+                            <!-- Titik Bucu -->
+                            <circle cx="135" cy="100" r="3.5" fill="#be123c"/>
+                            <circle cx="225" cy="100" r="3.5" fill="#be123c"/>
+                            <circle cx="315" cy="65" r="3.5" fill="#be123c"/>
+                            <circle cx="375" cy="205" r="3.5" fill="#be123c"/>
+                        </svg>
+                        <p class="text-xs font-semibold text-slate-600 mt-1">Figure 1 (c) ii / <span class="italic">Rajah 1 (c) ii</span></p>
+                    </div>
+
+                    <!-- Bahagian Nyahpecutan (2m) & Jumlah Perjalanan (4m) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">1. Nyahpecutan (Deceleration, t = 16s → 20s) [2m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="c2_dec" value="11.25 m/s² (atau -11.25 m/s²)" class="mr-2.5 text-rose-600 shrink-0">
+                                    <span class="font-mono text-sm">11.25 m/s² (atau -11.25 m/s²)</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="c2_dec" value="2.25 m/s²" class="mr-2.5 text-rose-600 shrink-0">
+                                    <span class="font-mono text-sm">2.25 m/s²</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="c2_dec" value="8.75 m/s²" class="mr-2.5 text-rose-600 shrink-0">
+                                    <span class="font-mono text-sm">8.75 m/s²</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-800 uppercase">2. Jumlah Perjalanan (Total Distance, Luas Bawah Graf) [4m]:</label>
+                            <div class="space-y-2">
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="c2_dist" value="610 m" class="mr-2.5 text-rose-600 shrink-0">
+                                    <span class="font-mono text-sm">610 m</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="c2_dist" value="580 m" class="mr-2.5 text-rose-600 shrink-0">
+                                    <span class="font-mono text-sm">580 m</span>
+                                </label>
+                                <label class="option-card flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                    <input type="radio" name="c2_dist" value="640 m" class="mr-2.5 text-rose-600 shrink-0">
+                                    <span class="font-mono text-sm">640 m</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheme-c2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Butang Tindakan Utama -->
+        <div class="no-print flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button type="button" onclick="gradeQuiz()" class="bg-rose-700 hover:bg-rose-800 text-white font-bold py-3.5 px-8 rounded-xl shadow-md transition transform active:scale-95 text-base cursor-pointer">
+                Semak & Jana Helaian Keputusan
+            </button>
+            <button type="button" onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3.5 px-6 rounded-xl transition text-base cursor-pointer">
+                Set Semula Kuiz
+            </button>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (BOLEH MUAT TURUN & CETAK PDF)         -->
+        <!-- ===================================================================== -->
+        <section id="result-sheet-wrapper" class="hidden space-y-4 pt-4">
+            
+            <!-- Bar Kawalan Muat Turun & Cetak -->
+            <div class="no-print bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="text-center sm:text-left">
+                    <h3 class="font-bold text-sm sm:text-base">Helaian Keputusan Set 6 Telah Dijana!</h3>
+                    <p class="text-xs text-slate-300">Simpan slip keputusan lengkap ini sebagai fail HTML atau cetak ke PDF.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button type="button" onclick="downloadResultHTML()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <span>Muat Turun Helaian (.html)</span>
+                    </button>
+                    <button type="button" onclick="window.print()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <span>Cetak / Simpan PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kertas Slip Keputusan 1 Helaian -->
+            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-6">
+                
+                <!-- Kepala Slip -->
+                <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-rose-700">Slip Keputusan Penilaian Interaktif • Set 6 (CLO1)</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kuantiti Terbitan, Pengukuran & Kinematik</h2>
+                        <p class="text-xs text-slate-500 mt-1" id="slip-timestamp">Tarikh & Masa: -</p>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
+                        <span class="text-[11px] font-bold uppercase text-rose-800 tracking-wider">Markah Akhir</span>
+                        <span id="slip-total-score" class="text-2xl sm:text-3xl font-black text-rose-950">0 / 25</span>
+                        <span id="slip-grade-percent" class="text-xs font-bold text-rose-700">0% (Gred: -)</span>
+                    </div>
+                </div>
+
+                <!-- Butiran Pelajar -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                    <div>
+                        <span class="block text-[11px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
+                        <span id="slip-name" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
+                        <span id="slip-id" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
+                        <span id="slip-class" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Pecahan Bahagian -->
+                <div class="grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (a)</span>
+                        <span id="slip-part-a" class="font-extrabold text-slate-900 text-base">0 / 6</span>
+                    </div>
+                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (b)</span>
+                        <span id="slip-part-b" class="font-extrabold text-slate-900 text-base">0 / 10</span>
+                    </div>
+                    <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Bahagian (c)</span>
+                        <span id="slip-part-c" class="font-extrabold text-slate-900 text-base">0 / 9</span>
+                    </div>
+                </div>
+
+                <!-- Jadual Perbandingan Jawapan Pelajar vs Skema Jawapan Sebenar -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-3 rounded-tl-lg w-16">Soalan</th>
+                                <th class="p-3">Jawapan Dipilih Pelajar</th>
+                                <th class="p-3">Jawapan Sebenar & Skema Pemarkahan</th>
+                                <th class="p-3 rounded-tr-lg text-center w-20">Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="slip-table-body" class="divide-y divide-slate-200 border border-slate-200">
+                            <!-- Diisi secara dinamik oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Nota Kaki Slip -->
+                <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+                    <span>Dijana secara automatik oleh Sistem Penilaian Interaktif CLO1 (Soalan Set 6)</span>
+                    <span>Skema Pemarkahan Standard Peperiksaan (25 Markah Penuh)</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mesej Notifikasi Custom -->
+    <div id="toast-msg" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
+
+    <script>
+        // Hadkan pilihan checkbox maksimum 2 untuk Bahagian (a)(ii)
+        function setupCheckboxLimit(selector, warnId) {
+            const checkboxes = document.querySelectorAll(selector);
+            const warnEl = document.getElementById(warnId);
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checked = document.querySelectorAll(selector + ':checked');
+                    if (checked.length > 2) {
+                        cb.checked = false;
+                        warnEl.classList.remove('hidden');
+                        showToast("Anda hanya dibenarkan memilih DUA (2) perbezaan sahaja.");
+                    } else {
+                        warnEl.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        setupCheckboxLimit('.a2-cb', 'a2-warn');
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function getGrade(percent) {
+            if (percent >= 80) return "A (Cemerlang)";
+            if (percent >= 65) return "B (Kepujian)";
+            if (percent >= 50) return "C (Lulus)";
+            if (percent >= 40) return "D (Lulus Lemah)";
+            return "F (Gagal - Perlu Ulangkaji)";
+        }
+
+        function gradeQuiz() {
+            let scoreA = 0;
+            let scoreB = 0;
+            let scoreC = 0;
+            const rowsData = [];
+
+            // --- (a)(i) Define derived quantity & 1 example (2 Markah) ---
+            let s_a1 = 0;
+            const a1Def = document.querySelector('input[name="a1_def"]:checked');
+            let a1DefText = "Tiada jawapan dipilih";
+            if (a1Def) {
+                if (a1Def.value === 'correct') {
+                    s_a1 += 1;
+                    a1DefText = "Diterbitkan daripada gabungan kuantiti asas (Betul)";
+                } else {
+                    a1DefText = "Salah";
+                }
+            }
+            const a1Ex = document.querySelector('input[name="a1_ex"]:checked');
+            const a1ExVal = a1Ex ? a1Ex.value : "Tiada";
+            if (a1ExVal === 'Daya / Force') s_a1 += 1;
+            scoreA += s_a1;
+
+            const a1StudentSummary = `<strong>Takrifan:</strong> ${a1DefText}<br><strong>Contoh:</strong> ${a1ExVal}`;
+            const a1SchemeSummary = `<strong>Takrifan [1m]:</strong> Kuantiti fizik yang diterbitkan daripada gabungan kuantiti asas melalui operasi darab/bahagi.<br><strong>Contoh [1m]:</strong> Daya (Force).`;
+
+            document.getElementById('scheme-a1').classList.remove('hidden');
+            document.getElementById('scheme-a1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(i):</span>
+                    <span>Markah Anda: ${s_a1} / 2</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "a) i.", student: a1StudentSummary, scheme: a1SchemeSummary, mark: `${s_a1} / 2`, full: s_a1 === 2 });
+
+            // --- (a)(ii) TWO differences between speed & velocity (4 Markah) ---
+            let s_a2 = 0;
+            const a2DiffChecked = Array.from(document.querySelectorAll('.a2-cb:checked')).map(el => el.value);
+            if (a2DiffChecked.includes('Laju ialah kuantiti skalar, manakala halaju ialah kuantiti vektor')) s_a2 += 2;
+            if (a2DiffChecked.includes('Laju ialah kadar perubahan jarak, manakala halaju ialah kadar perubahan sesaran')) s_a2 += 2;
+            scoreA += s_a2;
+
+            const a2StudentSummary = a2DiffChecked.length ? a2DiffChecked.join('<br>• ') : 'Tiada jawapan dipilih';
+            const a2SchemeSummary = `1. Laju ialah <strong>kuantiti skalar</strong>, manakala halaju ialah <strong>kuantiti vektor</strong> [2m].<br>2. Laju ialah <strong>kadar perubahan jarak</strong>, manakala halaju ialah <strong>kadar perubahan sesaran</strong> [2m].`;
+
+            document.getElementById('scheme-a2').classList.remove('hidden');
+            document.getElementById('scheme-a2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (a)(ii):</span>
+                    <span>Markah Anda: ${s_a2} / 4</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${a2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "a) ii.", student: a2StudentSummary, scheme: a2SchemeSummary, mark: `${s_a2} / 4`, full: s_a2 === 4 });
+
+            // --- (b)(i) Change 25 m/s to mm/min (3 Markah) ---
+            let s_b1 = 0;
+            const b1Ans = document.querySelector('input[name="b1"]:checked');
+            const b1Val = b1Ans ? b1Ans.value : "Tiada jawapan dipilih";
+            if (b1Val === '1,500,000 mm/min') s_b1 = 3;
+            scoreB += s_b1;
+
+            const b1SchemeSummary = `<span class="font-mono text-xs">= (25 × 1000 mm) / (1 ÷ 60 min) = 25,000 × 60 [2m]<br>= <strong>1,500,000 mm/min</strong> (1.5 × 10⁶ mm/min) [1m]</span>`;
+            document.getElementById('scheme-b1').classList.remove('hidden');
+            document.getElementById('scheme-b1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(i):</span>
+                    <span>Markah Anda: ${s_b1} / 3</span>
+                </div>
+                <div class="text-emerald-800">${b1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "b) i.", student: `<span class="font-mono">${b1Val}</span>`, scheme: b1SchemeSummary, mark: `${s_b1} / 3`, full: s_b1 === 3 });
+
+            // --- (b)(ii) Vernier Caliper observed reading (3 Markah) ---
+            let s_b2 = 0;
+            const b2Main = document.getElementById('b2_main').value;
+            const b2Vernier = document.getElementById('b2_vernier').value;
+            const b2Final = document.querySelector('input[name="b2_final"]:checked');
+            const b2FinalVal = b2Final ? b2Final.value : "Tiada";
+
+            if (b2Main === '7.0 cm') s_b2 += 1;
+            if (b2Vernier === '0.05 cm') s_b2 += 1;
+            if (b2FinalVal === '7.05 cm') s_b2 += 1;
+            scoreB += s_b2;
+
+            const b2StudentSummary = `Skala Utama: ${b2Main || 'Tiada'}<br>Skala Vernier: ${b2Vernier || 'Tiada'}<br>Bacaan Diukur: <strong>${b2FinalVal}</strong>`;
+            const b2SchemeSummary = `<span class="font-mono text-xs">Main = 7.0 cm [1m], Vernier = 0.05 cm [1m]<br>Observed = 7.0 + 0.05 = <strong>7.05 cm</strong> [1m]</span>`;
+
+            document.getElementById('scheme-b2').classList.remove('hidden');
+            document.getElementById('scheme-b2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(ii):</span>
+                    <span>Markah Anda: ${s_b2} / 3</span>
+                </div>
+                <div class="text-emerald-800">${b2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "b) ii.", student: b2StudentSummary, scheme: b2SchemeSummary, mark: `${s_b2} / 3`, full: s_b2 === 3 });
+
+            // --- (b)(iii) Micrometer Screw Gauge dengan Ralat Sifar -0.02 mm (4 Markah) ---
+            let s_b3 = 0;
+            const b3Main = document.getElementById('b3_main').value;
+            const b3Thimble = document.getElementById('b3_thimble').value;
+            const b3Final = document.querySelector('input[name="b3_final"]:checked');
+            const b3FinalVal = b3Final ? b3Final.value : "Tiada";
+
+            if (b3Main === '2.0 mm') s_b3 += 1;
+            if (b3Thimble === '0.22 mm') s_b3 += 1;
+            if (b3FinalVal === '2.24 mm') s_b3 += 2;
+            scoreB += s_b3;
+
+            const b3StudentSummary = `Skala Utama: ${b3Main || 'Tiada'}<br>Skala Bidal: ${b3Thimble || 'Tiada'}<br>Bacaan Sebenar: <strong>${b3FinalVal}</strong>`;
+            const b3SchemeSummary = `<span class="font-mono text-xs">Main = 2.0 mm [1m], Thimble = 0.22 mm [1m]<br>Observed = 2.22 mm; Actual = 2.22 - (-0.02) = <strong>2.24 mm</strong> [2m]</span>`;
+
+            document.getElementById('scheme-b3').classList.remove('hidden');
+            document.getElementById('scheme-b3').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (b)(iii):</span>
+                    <span>Markah Anda: ${s_b3} / 4</span>
+                </div>
+                <div class="text-emerald-800">${b3SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "b) iii.", student: b3StudentSummary, scheme: b3SchemeSummary, mark: `${s_b3} / 4`, full: s_b3 === 4 });
+
+            // --- (c)(i) Calculate acceleration (3 Markah) ---
+            let s_c1 = 0;
+            const c1Ans = document.querySelector('input[name="c1"]:checked');
+            const c1Val = c1Ans ? c1Ans.value : "Tiada jawapan dipilih";
+            if (c1Val === '1.6 ms⁻²') s_c1 = 3;
+            scoreC += s_c1;
+
+            const c1SchemeSummary = `<span class="font-mono text-xs">a = (v - u) / t = (16 - 0) / 10 [2m]<br>a = <strong>1.6 ms⁻²</strong> [1m]</span>`;
+            document.getElementById('scheme-c1').classList.remove('hidden');
+            document.getElementById('scheme-c1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(i):</span>
+                    <span>Markah Anda: ${s_c1} / 3</span>
+                </div>
+                <div class="text-emerald-800">${c1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "c) i.", student: `<span class="font-mono">${c1Val}</span>`, scheme: c1SchemeSummary, mark: `${s_c1} / 3`, full: s_c1 === 3 });
+
+            // --- (c)(ii) Velocity-Time Graph: Deceleration (2m) & Total Distance (4m) (6 Markah) ---
+            let s_c2 = 0;
+            const c2Dec = document.querySelector('input[name="c2_dec"]:checked');
+            const c2DecVal = c2Dec ? c2Dec.value : "Tiada";
+            if (c2DecVal === '11.25 m/s² (atau -11.25 m/s²)') s_c2 += 2;
+
+            const c2Dist = document.querySelector('input[name="c2_dist"]:checked');
+            const c2DistVal = c2Dist ? c2Dist.value : "Tiada";
+            if (c2DistVal === '610 m') s_c2 += 4;
+            scoreC += s_c2;
+
+            const c2StudentSummary = `Nyahpecutan: <span class="font-mono">${c2DecVal}</span><br>Jumlah Perjalanan: <span class="font-mono">${c2DistVal}</span>`;
+            const c2SchemeSummary = `<span class="font-mono text-xs">Nyahpecutan: a = (0 - 45) / (20 - 16) = <strong>-11.25 m/s²</strong> (11.25 m/s²) [2m]<br>Jarak: [½(4)(35)] + [(6)(35)] + [½(35+45)(6)] + [½(4)(45)]<br>= 70 + 210 + 240 + 90 = <strong>610 m</strong> [4m]</span>`;
+
+            document.getElementById('scheme-c2').classList.remove('hidden');
+            document.getElementById('scheme-c2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan (c)(ii):</span>
+                    <span>Markah Anda: ${s_c2} / 6</span>
+                </div>
+                <div class="text-emerald-800">${c2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "c) ii.", student: c2StudentSummary, scheme: c2SchemeSummary, mark: `${s_c2} / 6`, full: s_c2 === 6 });
+
+            // --- KEMASKINI SKOR & HELAIAN KEPUTUSAN RASMI ---
+            const totalScore = scoreA + scoreB + scoreC;
+            const percentage = Math.round((totalScore / 25) * 100);
+            const gradeLabel = getGrade(percentage);
+
+            const studentName = document.getElementById('student-name').value.trim() || "Pelajar (Tidak Dinyatakan)";
+            const studentId = document.getElementById('student-id').value.trim() || "-";
+            const studentClass = document.getElementById('student-class').value.trim() || "-";
+            const nowStr = new Date().toLocaleString('ms-MY', { dateStyle: 'long', timeStyle: 'short' });
+
+            document.getElementById('header-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-timestamp').textContent = `Tarikh & Masa Penilaian: ${nowStr}`;
+            document.getElementById('slip-name').textContent = studentName;
+            document.getElementById('slip-id').textContent = studentId;
+            document.getElementById('slip-class').textContent = studentClass;
+
+            document.getElementById('slip-total-score').textContent = `${totalScore} / 25`;
+            document.getElementById('slip-grade-percent').textContent = `${percentage}% • ${gradeLabel}`;
+            document.getElementById('slip-part-a').textContent = `${scoreA} / 6`;
+            document.getElementById('slip-part-b').textContent = `${scoreB} / 10`;
+            document.getElementById('slip-part-c').textContent = `${scoreC} / 9`;
+
+            const tbody = document.getElementById('slip-table-body');
+            tbody.innerHTML = rowsData.map(row => `
+                <tr class="${row.full ? 'bg-emerald-50/40' : 'bg-white'}">
+                    <td class="p-3 font-bold text-slate-900 align-top">${row.q}</td>
+                    <td class="p-3 text-slate-700 align-top">${row.student}</td>
+                    <td class="p-3 text-emerald-900 bg-emerald-50/30 align-top">${row.scheme}</td>
+                    <td class="p-3 font-extrabold text-center align-top ${row.full ? 'text-emerald-700' : 'text-amber-700'}">${row.mark}</td>
+                </tr>
+            `).join('');
+
+            const sheetWrapper = document.getElementById('result-sheet-wrapper');
+            sheetWrapper.classList.remove('hidden');
+            sheetWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            showToast(`Penilaian Set 6 selesai! Markah: ${totalScore} / 25 (${percentage}%)`);
+        }
+
+        // Fungsi Muat Turun 1 Helaian Slip Keputusan sebagai fail HTML mandiri
+        function downloadResultHTML() {
+            try {
+                const slipContent = document.getElementById('official-slip').outerHTML;
+                const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
+                const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+                const docParts = [
+                    '<!DOCTYPE html>',
+                    '<html lang="ms">',
+                    '<head>',
+                    '<meta charset="UTF-8">',
+                    '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                    '<title>Slip Keputusan Set 6 - ' + rawName + '</title>',
+                    '<script src="https://cdn.tailwindcss.com"><\/script>',
+                    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">',
+                    '<style>body { font-family: "Inter", sans-serif; background: #f1f5f9; padding: 24px; } @media print { body { background: #fff; padding: 0; } }</style>',
+                    '</head>',
+                    '<body>',
+                    '<div class="max-w-4xl mx-auto">',
+                    slipContent,
+                    '</div>',
+                    '</body>',
+                    '</html>'
+                ];
+
+                const blob = new Blob([docParts.join('\n')], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `Slip_Keputusan_CLO1_Set6_${safeName}.html`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast("Slip keputusan Set 6 berjaya dimuat turun!");
+            } catch (err) {
+                showToast("Sila gunakan butang 'Cetak / Simpan PDF' jika pelayar menyekat muat turun.");
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.scheme-box').forEach(el => el.classList.add('hidden'));
+            document.getElementById('result-sheet-wrapper').classList.add('hidden');
+            document.getElementById('header-score').textContent = '0 / 25';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Kuiz Set 6 telah ditetapkan semula.");
+        }
+    </script>
+</body>
+</html>
