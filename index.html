@@ -1,207 +1,583 @@
+<!-- 
+  HAK CIPTA TERPELIHARA © 2026 Mohd Saiful bin Pahrudin | Unit Sains JMSK, Politeknik Port Dickson
+  All right reserved • For Educational Use Only
+  Amaran: Kod sumber, reka bentuk antaramuka, dan bahan latihan ini adalah hak milik terpelihara.
+  Dilarang menyalin, mengedar, atau menerbitkan semula tanpa kebenaran bertulis.
+-->
 <!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Pusat latihan interaktif DBS10012 dan DBS10042 Engineering Science.">
-<title>DBS10012 / DBS10042 | Pusat Latihan</title>
+<title>DBS10012 / DBS10042 | Hub Latihan Engineering Science</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          display: ['Fredoka', 'sans-serif'],
+        },
+        colors: {
+          engNavy: '#0f2544',
+          engBlue: '#184e8a',
+          engCyan: '#00d2ff',
+          engGold: '#ffbe0b',
+          engPurple: '#7b2cbf',
+          engRed: '#ef233c',
+        }
+      }
+    }
+  }
+</script>
 <style>
-:root{
-  --navy:#142d4e; --blue:#2878b9; --pale:#eaf4ff; --ink:#243449;
-  --muted:#68788c; --line:#e3eaf2; --bg:#f4f7fb; --white:#fff;
-  --green:#16845b; --gold:#d49a25;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-.hero{
-  background:linear-gradient(130deg,#142d4e,#205b86 68%,#438db6);
-  color:#fff;padding:28px 20px;position:relative;overflow:hidden
-}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:250px;height:250px}
-.hero:before{left:-100px;top:-145px}.hero:after{right:-100px;bottom:-180px;width:330px;height:330px}
-.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 290px;align-items:center;gap:28px}
-.hero-copy{text-align:left;padding:12px 0}
-.hero-art{width:100%;max-height:430px;object-fit:contain;display:block;border-radius:18px;box-shadow:0 14px 35px #071b3560;border:2px solid #ffffff55}
-.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c8e5f8;font-weight:700}
-h1{font-size:clamp(25px,5vw,39px);margin:12px 0 9px;line-height:1.15}
-.hero p{margin:0;color:#dcecf7;font-size:15px;line-height:1.6}
-.container{max-width:1100px;margin:28px auto;padding:0 18px 40px}
-.intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px;flex-wrap:wrap}
-.intro h2{margin:0;font-size:22px;color:var(--navy)}
-.intro p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.counter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
-.counter strong{color:var(--navy);font-size:17px}
-.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.topic-card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #1d355710}
-.topic-head{display:flex;gap:14px;align-items:center;padding:20px}
-.topic-icon{width:54px;height:54px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:27px;flex:none}
-.topic-title{flex:1;min-width:0}
-.topic-title small{display:block;color:var(--blue);font-weight:700;font-size:11px;letter-spacing:1px;margin-bottom:5px}
-.topic-title h3{font-size:18px;margin:0 0 5px;color:var(--navy)}
-.topic-title p{font-size:13px;color:var(--muted);margin:0;line-height:1.4}
-.status{font-size:10px;font-weight:700;letter-spacing:.5px;padding:6px 8px;border-radius:20px;white-space:nowrap;background:#e7f6ef;color:var(--green)}
-.status.soon{background:#f2f4f7;color:#788596}
-.topic-actions{padding:0 20px 18px}
-.toggle{width:100%;border:0;border-radius:9px;padding:12px 14px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center}
-.toggle:hover{background:#204c76}
-.exercise-list{display:none;padding:12px 0 0}
-.exercise-list.open{display:block}
-.exercise-link{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);background:#f7faff;border:1px solid #e5edf6;border-radius:9px;padding:12px;margin-top:8px;font-size:13px;transition:.15s}
-.exercise-link:hover{background:#eaf4ff;border-color:#b8d8f1;transform:translateY(-1px)}
-.exercise-link strong{display:block;color:var(--navy);margin-bottom:3px}
-.exercise-link span{font-size:11px;color:var(--muted)}
-.exercise-link .arrow{font-size:18px;color:var(--blue)}
-.locked{display:flex;align-items:center;gap:9px;padding:12px;margin-top:8px;border:1px dashed #d8e0e9;border-radius:9px;color:#8b97a5;font-size:13px;background:#fafbfd}
-.note{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:15px 17px;border-radius:10px;color:var(--muted);font-size:13px;line-height:1.6}
-footer{background:#102640;color:#d6e3ee;text-align:center;padding:22px 15px;font-size:12px;line-height:1.8}
-footer strong{color:#fff}
-@media(max-width:700px){
-  .hero{padding:25px 17px 30px}
-  .hero-inner{grid-template-columns:1fr;gap:18px;text-align:center}
-  .hero-copy{text-align:center;padding:4px 0}
-  .hero-art{width:min(100%,330px);max-height:none;margin:0 auto}
-  .topic-grid{grid-template-columns:1fr}.intro{align-items:flex-start}.counter{width:100%}.topic-head{padding:17px}.topic-actions{padding:0 17px 17px}
-}
+  /* Latar Belakang Corak Blueprint Kejuruteraan seperti dalam poster */
+  .blueprint-bg {
+    background-color: #0e2442;
+    background-image: 
+      radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(123, 44, 191, 0.25) 0%, transparent 45%),
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  }
+
+  /* Gaya Tajuk Lencana 3D ala Poster */
+  .poster-badge-purple {
+    background: linear-gradient(180deg, #9d4edd 0%, #5a189a 100%);
+    box-shadow: 0 4px 0 #3c096c, 0 8px 18px rgba(0, 0, 0, 0.35);
+    border: 2px solid #e0aaff;
+  }
+
+  .poster-title-3d {
+    background: linear-gradient(180deg, #ffe169 0%, #ffaa00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #0a1930) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  }
+
+  .poster-subtitle-3d {
+    background: linear-gradient(180deg, #ffffff 0%, #90e0ef 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #0a1930) drop-shadow(0 5px 10px rgba(0, 210, 255, 0.35));
+  }
+
+  .poster-pill-gold {
+    background: linear-gradient(180deg, #ffd166 0%, #f7b801 100%);
+    box-shadow: 0 4px 0 #b87d00, 0 8px 16px rgba(0, 0, 0, 0.3);
+    border: 2px solid #fff3b0;
+  }
+
+  /* Animasi terapung lembut untuk elemen maskot & gear */
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-float {
+    animation: floatSlow 4s ease-in-out infinite;
+  }
+  .animate-float-delay {
+    animation: floatSlow 4.5s ease-in-out 1.2s infinite;
+  }
+  .animate-gear {
+    animation: spinSlow 18s linear infinite;
+  }
+
+  /* Transisi lancar untuk senarai latihan */
+  .exercise-panel {
+    transition: all 0.25s ease-in-out;
+  }
+
+  /* Perlindungan Anti-Pilih Teks & Anti-Seret */
+  body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
 </style>
 </head>
-<body>
-<header class="hero">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="eyebrow">Pusat Pembelajaran dan Latihan</div>
-      <h1>HUB LATIHAN<br>ENGINEERING SCIENCE</h1>
-      <p>DBS10012 / DBS10042<br>Latihan kendiri mengikut topik</p>
+<body class="bg-slate-100 text-slate-800 antialiased" oncontextmenu="return false;" ondragstart="return false;">
+
+  <!-- BAHAGIAN HERO (DIINSPIRASIKAN DARIPADA POSTER HUB LATIHAN) -->
+  <header class="blueprint-bg relative overflow-hidden text-white border-b-4 border-cyan-400 shadow-xl">
+    
+    <!-- Lakaran Blueprint Latar Belakang (SVG Dekoratif) -->
+    <svg class="absolute right-0 bottom-0 w-96 h-96 text-cyan-300/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <circle cx="150" cy="150" r="90" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="150" cy="150" r="60" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M20 170 L180 170 M40 170 L80 110 L130 110 L170 170" stroke="currentColor" stroke-width="2"/>
+      <rect x="25" y="40" width="50" height="35" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-11 relative z-10">
+      <div class="w-full text-center lg:text-left space-y-4">
+        
+        <!-- Reben Ungu Atas: HUB LATIHAN -->
+        <div class="inline-flex items-center gap-2 poster-badge-purple px-5 py-1.5 rounded-full transform -rotate-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse"></span>
+          <span class="font-display font-bold tracking-wider text-sm sm:text-base uppercase text-white">
+            HUB LATIHAN INTERAKTIF
+          </span>
+        </div>
+
+        <!-- Tajuk Utama 3D Sebaris: ENGINEERING SCIENCE -->
+        <div class="relative">
+          <!-- Ikon Gear Berputar ala Poster -->
+          <svg class="w-12 h-12 text-cyan-400 animate-gear hidden xl:inline-block absolute -left-14 top-1 opacity-80" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+          </svg>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-6xl leading-tight tracking-tight uppercase">
+            <span class="poster-title-3d inline-block">ENGINEERING</span>
+            <span class="poster-subtitle-3d inline-block sm:ml-2">SCIENCE</span>
+          </h1>
+        </div>
+
+        <!-- Kapsul Kod Kursus Emas: DBS10012 / DBS10042 -->
+        <div class="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <div class="poster-pill-gold px-5 py-1.5 rounded-full inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+            <span class="font-display font-bold text-slate-900 text-base sm:text-lg tracking-wide">
+              DBS10012 / DBS10042
+            </span>
+            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-cyan-200 bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+            🇲🇾 Politeknik Malaysia • Pembelajaran Kendiri
+          </span>
+        </div>
+
+        <!-- Ayat Penerangan Sepanjang Header -->
+        <p class="text-slate-200 text-sm sm:text-base w-full leading-relaxed pt-1">
+          Platform latihan interaktif mengikut silibus topik.
+        </p>
+
+      </div>
     </div>
-    <img class="hero-art" src="hub-latihan-banner.png" alt="Ilustrasi pelajar Malaysia bersama peralatan sains dan kejuruteraan">
+  </header>
+
+  <!-- KANDUNGAN UTAMA -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- Bar Pengenalan -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 mb-7">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-engNavy">Pilih Topik Latihan</h2>
+        </div>
+        <p class="text-slate-500 text-sm mt-1">Klik pada topik yang aktif untuk membuka senarai set latihan interaktif.</p>
+      </div>
+    </section>
+
+    <!-- GRID TOPIK LATIHAN (Dengan Tema Maskot Alatan Poster) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 items-start gap-5 sm:gap-6" aria-label="Senarai topik latihan">
+
+      <!-- TOPIK 1: AKTIF (Maskot Angkup Vernier & Pembaris) -->
+      <article id="card-topic-1" class="bg-white rounded-2xl border-2 border-cyan-500/40 shadow-md hover:shadow-lg transition overflow-hidden flex flex-col relative md:min-h-[235px]">
+        <!-- Jalur Warna Atas -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-cyan-400 via-blue-600 to-indigo-600 shrink-0"></div>
+        
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <!-- Ikon Maskot Topik 1 -->
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-50 to-blue-100 border border-cyan-200 flex items-center justify-center text-3xl shadow-inner shrink-0">
+                📏
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold tracking-wider text-blue-600 uppercase">TOPIK 01</span>
+                  <span class="text-[11px] font-semibold text-slate-400">• Asas Pengukuran</span>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Physical Quantities & Measurement Tools</h3>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
+                  Kuantiti fizik, kuantiti asas, kuantiti terbitan, kuantiti skalar, kuantiti vektor, alatan pengukuran serta pertukaran unit.
+                </p>
+              </div>
+            </div>
+
+            <span class="bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full shrink-0 tracking-wide">
+              ✓ TERSEDIA
+            </span>
+          </div>
+
+          <!-- Butang Toggle Set Latihan -->
+          <div class="mt-auto pt-5">
+            <button 
+              id="btn-topic1"
+              type="button" 
+              aria-expanded="false" 
+              aria-controls="topic1-list" 
+              onclick="toggleTopic(this, 'topic1-list')"
+              class="w-full bg-gradient-to-r from-engNavy to-engBlue hover:from-blue-800 hover:to-blue-700 text-white font-bold text-sm px-4 py-3.5 rounded-xl shadow-sm flex items-center justify-between transition cursor-pointer">
+              <span class="flex items-center gap-2">
+                <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-md">6 SET</span>
+                <span>Lihat Senarai Latihan Topik 1</span>
+              </span>
+              <span class="toggle-symbol text-lg font-bold bg-white/15 w-7 h-7 rounded-lg flex items-center justify-center">＋</span>
+            </button>
+
+            <!-- Senarai Pautan 6 Set Latihan -->
+            <div id="topic1-list" class="hidden pt-3 space-y-2">
+              <a href="PhysicalQuantities-1.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">01</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 1</strong>
+                    <span class="text-xs text-slate-500">Physical Quantities – Set 1</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="PhysicalQuantities-2.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">02</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 2</strong>
+                    <span class="text-xs text-slate-500">Physical Quantities – Set 2</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="PhysicalQuantities-3.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">03</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 3</strong>
+                    <span class="text-xs text-slate-500">Physical Quantities – Set 3</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="PhysicalQuantities-4.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">04</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 4</strong>
+                    <span class="text-xs text-slate-500">Physical Quantities – Set 4</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="PhysicalQuantities-5.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">05</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 5</strong>
+                    <span class="text-xs text-slate-500">Physical Quantities – Set 5</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+
+              <a href="PhysicalQuantities-6.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-cyan-400 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-900 transition">06</span>
+                  <div>
+                    <strong class="block text-sm font-bold text-engNavy group-hover:text-blue-700">Latihan 6</strong>
+                    <span class="text-xs text-slate-500">Physical Quantities – Set 6</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">
+                  Mula <span class="text-base">›</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOPIK 2: LINEAR MOTION (Maskot Pita Pengukur Kuning dalam Poster) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col opacity-95 md:min-h-[235px]">
+        <div class="h-1.5 w-full bg-amber-400/50 shrink-0"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl shrink-0">
+                📐
+              </div>
+              <div>
+                <span class="text-xs font-extrabold tracking-wider text-amber-600 uppercase">TOPIK 02</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Measurement Tools</h3>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
+                  Gerakan linear melibatkan sesaran, halaju, pecutan, graf gerakan dan persamaan kinematik.
+                </p>
+              </div>
+            </div>
+            <span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+              AKAN DATANG
+            </span>
+          </div>
+
+          <div class="mt-auto pt-5">
+            <button type="button" onclick="showComingSoon('Topik 2: Measurement Tools')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-amber-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+              <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
+              <span class="text-xs text-amber-600 font-semibold">Info</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOPIK 3: FORCE (Maskot Jam Randik Merah dalam Poster) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col opacity-95 md:min-h-[220px]">
+        <div class="h-1.5 w-full bg-rose-400/50 shrink-0"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-3xl shrink-0">
+                ⏱️
+              </div>
+              <div>
+                <span class="text-xs font-extrabold tracking-wider text-rose-600 uppercase">TOPIK 03</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Linear Motion</h3>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
+                  Konsep daya, Hukum Gerakan Newton, daya paduan, leraian daya serta momen dan keseimbangan daya.
+                </p>
+              </div>
+            </div>
+            <span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+              AKAN DATANG
+            </span>
+          </div>
+
+          <div class="mt-auto pt-5">
+            <button type="button" onclick="showComingSoon('Topik 3: Linear Motion')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-rose-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+              <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
+              <span class="text-xs text-rose-600 font-semibold">Info</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOPIK 4: WORK, ENERGY & POWER (Maskot Gear Keluli dalam Poster) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col opacity-95 md:min-h-[220px]">
+        <div class="h-1.5 w-full bg-indigo-400/50 shrink-0"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-3xl shrink-0">
+                ⚙️
+              </div>
+              <div>
+                <span class="text-xs font-extrabold tracking-wider text-indigo-600 uppercase">TOPIK 04</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Force</h3>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
+                  Pengiraan kerja mekanikal, tenaga kinetik, tenaga keupayaan, kecekapan serta kuasa dan tenaga boleh baharu.
+                </p>
+              </div>
+            </div>
+            <span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+              AKAN DATANG
+            </span>
+          </div>
+
+          <div class="mt-auto pt-5">
+            <button type="button" onclick="showComingSoon('Topik 4: Force')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-indigo-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+              <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
+              <span class="text-xs text-indigo-600 font-semibold">Info</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOPIK 5: SOLID & FLUID -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col opacity-95 md:min-h-[220px]">
+        <div class="h-1.5 w-full bg-purple-400/50 shrink-0"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-3xl shrink-0">
+                ⚖️
+              </div>
+              <div>
+                <span class="text-xs font-extrabold tracking-wider text-purple-600 uppercase">TOPIK 05</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Moment of Force</h3>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
+                  Sifat pepejal dan bendalir merangkumi ketumpatan, tekanan, Prinsip Pascal dan Prinsip Archimedes.
+                </p>
+              </div>
+            </div>
+            <span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+              AKAN DATANG
+            </span>
+          </div>
+
+          <div class="mt-auto pt-5">
+            <button type="button" onclick="showComingSoon('Topik 5: Moment of Force')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-purple-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+              <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
+              <span class="text-xs text-purple-600 font-semibold">Info</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOPIK 6: TEMPERATURE & HEAT (Maskot Kalkulator Saintifik dalam Poster) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col opacity-95 md:min-h-[220px]">
+        <div class="h-1.5 w-full bg-teal-400/50 shrink-0"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-center text-3xl shrink-0">
+                🧮
+              </div>
+              <div>
+                <span class="text-xs font-extrabold tracking-wider text-teal-600 uppercase">TOPIK 06</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-engNavy mt-0.5">Work, Energy and Power</h3>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed">
+                  Konsep suhu, haba, muatan haba tentu, haba pendam serta keseimbangan terma.
+                </p>
+              </div>
+            </div>
+            <span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+              AKAN DATANG
+            </span>
+          </div>
+
+          <div class="mt-auto pt-5">
+            <button type="button" onclick="showComingSoon('Topik 6: Work, Energy and Power')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-teal-50/60 text-slate-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+              <span class="flex items-center gap-2"><span>🔒</span> Set latihan sedang disediakan</span>
+              <span class="text-xs text-teal-600 font-semibold">Info</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Kotak Kredit & Makluman Sumber -->
+    <aside class="mt-8 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 border-l-4 border-l-amber-400 shadow-sm flex items-start gap-3.5">
+      <div class="text-2xl shrink-0">📚</div>
+      <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
+        <strong class="text-engNavy block font-bold text-sm sm:text-base">Penghargaan & Sumber Rujukan:</strong>
+        <p>
+          Himpunan latihan ini diadaptasi daripada arkib <strong>Soalan Peperiksaan Akhir (DBS10012 & DBS10042)</strong> bagi mengekalkan piawaian silibus semasa. Setiap item telah distrukturkan semula ke dalam format objektif interaktif untuk menyokong pembelajaran kendiri dan pengukuhan pemahaman pelajar secara efektif.
+        </p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- KOTAK MESEJ PEMBERITAHUAN (Pengganti alert() yang mesra pengguna) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-engNavy text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-cyan-400/50 flex items-center gap-3 transition-all">
+    <span class="text-2xl">🛠️</span>
+    <div class="text-xs sm:text-sm">
+      <strong id="toast-title" class="block text-amber-300 font-bold">Dalam Pembangunan</strong>
+      <span id="toast-desc" class="text-slate-200">Set latihan untuk topik ini akan dimuat naik tidak lama lagi.</span>
+    </div>
+    <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold text-lg px-1 cursor-pointer">×</button>
   </div>
-</header>
 
-<main class="container">
-  <section class="intro">
-    <div>
-      <h2>Pilih Topik Latihan</h2>
-      <p>Pilih topik untuk melihat set latihan yang tersedia.</p>
+  <!-- FOOTER -->
+  <footer class="blueprint-bg text-slate-300 border-t-4 border-amber-400 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-7 text-center text-xs sm:text-sm space-y-1.5">
+      <div class="font-display font-bold text-base sm:text-lg text-white tracking-wide">
+        DBS10012 / DBS10042 – <span class="text-amber-300">ENGINEERING SCIENCE</span>
+      </div>
+      <p class="text-cyan-200 font-medium">© 2026 Mohd Saiful bin Pahrudin <span class="text-white/40 mx-1">|</span> Unit Sains JMSK, Politeknik Port Dickson</p>
+      <p class="text-slate-400 text-xs pt-0.5">All right reserved • For Educational Use Only</p>
     </div>
-    <div class="counter"><strong>01</strong> topik tersedia &nbsp;|&nbsp; <strong>06</strong> set latihan</div>
-  </section>
-
-  <section class="topic-grid" aria-label="Senarai topik">
-    <article class="topic-card">
-      <div class="topic-head">
-        <div class="topic-icon">📏</div>
-        <div class="topic-title">
-          <small>TOPIK 1</small>
-          <h3>Physical Quantities</h3>
-          <p>Kuantiti fizik, kuantiti asas dan kuantiti terbitan.</p>
-        </div>
-        <span class="status">TERSEDIA</span>
-      </div>
-      <div class="topic-actions">
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="topic1-list" onclick="toggleTopic(this,'topic1-list')">
-          <span>Lihat set latihan</span><span class="toggle-symbol">＋</span>
-        </button>
-        <div class="exercise-list" id="topic1-list">
-          <a class="exercise-link" href="PhysicalQuantities-1.html">
-            <span><strong>Latihan 1</strong><span>Physical Quantities – Set 1</span></span><b class="arrow">›</b>
-          </a>
-          <a class="exercise-link" href="PhysicalQuantities-2.html">
-            <span><strong>Latihan 2</strong><span>Physical Quantities – Set 2</span></span><b class="arrow">›</b>
-          </a>
-          <a class="exercise-link" href="PhysicalQuantities-3.html">
-            <span><strong>Latihan 3</strong><span>Physical Quantities – Set 3</span></span><b class="arrow">›</b>
-          </a>
-          <a class="exercise-link" href="PhysicalQuantities-4.html">
-            <span><strong>Latihan 4</strong><span>Physical Quantities – Set 4</span></span><b class="arrow">›</b>
-          </a>
-          <a class="exercise-link" href="PhysicalQuantities-5.html">
-            <span><strong>Latihan 5</strong><span>Physical Quantities – Set 5</span></span><b class="arrow">›</b>
-          </a>
-          <a class="exercise-link" href="PhysicalQuantities-6.html">
-            <span><strong>Latihan 6</strong><span>Physical Quantities – Set 6</span></span><b class="arrow">›</b>
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <article class="topic-card">
-      <div class="topic-head">
-        <div class="topic-icon">📐</div>
-        <div class="topic-title">
-          <small>TOPIK 2</small><h3>Measurement Tools</h3>
-          <p>Alat pengukuran dan kemahiran mengambil bacaan.</p>
-        </div>
-        <span class="status soon">AKAN DATANG</span>
-      </div>
-      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
-    </article>
-
-    <article class="topic-card">
-      <div class="topic-head">
-        <div class="topic-icon">🚗</div>
-        <div class="topic-title">
-          <small>TOPIK 3</small><h3>Linear Motion</h3>
-          <p>Gerakan linear dan persamaan gerakan.</p>
-        </div>
-        <span class="status soon">AKAN DATANG</span>
-      </div>
-      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
-    </article>
-
-    <article class="topic-card">
-      <div class="topic-head">
-        <div class="topic-icon">⚙️</div>
-        <div class="topic-title">
-          <small>TOPIK 4</small><h3>Force</h3>
-          <p>Daya dan konsep asas yang berkaitan.</p>
-        </div>
-        <span class="status soon">AKAN DATANG</span>
-      </div>
-      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
-    </article>
-
-    <article class="topic-card">
-      <div class="topic-head">
-        <div class="topic-icon">⚖️</div>
-        <div class="topic-title">
-          <small>TOPIK 5</small><h3>Moment of Force</h3>
-          <p>Momen daya dan keseimbangan.</p>
-        </div>
-        <span class="status soon">AKAN DATANG</span>
-      </div>
-      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
-    </article>
-
-    <article class="topic-card">
-      <div class="topic-head">
-        <div class="topic-icon">🔋</div>
-        <div class="topic-title">
-          <small>TOPIK 6</small><h3>Work, Energy and Power</h3>
-          <p>Kerja, tenaga dan kuasa.</p>
-        </div>
-        <span class="status soon">AKAN DATANG</span>
-      </div>
-      <div class="topic-actions"><div class="locked">🔒 Set latihan belum ditambah</div></div>
-    </article>
-  </section>
-
-  <aside class="note">
-    <strong>Makluman:</strong> Set latihan bagi Topik 1 dipautkan kepada enam fail HTML yang telah disediakan dalam repositori. Topik lain boleh diaktifkan apabila fail latihan masing-masing dimuat naik.
-  </aside>
-</main>
-
-<footer>
-  <strong>DBS10012 / DBS10042 – ENGINEERING SCIENCE</strong><br>
-  Pusat Latihan dan Pembelajaran Kendiri<br>
-  © Jabatan Matematik, Sains dan Komputer
-</footer>
+  </footer>
 
 <script>
-function toggleTopic(button, panelId) {
-  const panel = document.getElementById(panelId);
-  const isOpen = panel.classList.toggle('open');
-  button.setAttribute('aria-expanded', String(isOpen));
-  button.querySelector('.toggle-symbol').textContent = isOpen ? '−' : '＋';
-}
+  /**
+   * Membuka atau menutup senarai set latihan bagi topik tertentu
+   */
+  function toggleTopic(button, panelId) {
+    const panel = document.getElementById(panelId);
+    const isHidden = panel.classList.contains('hidden');
+    
+    if (isHidden) {
+      panel.classList.remove('hidden');
+      button.setAttribute('aria-expanded', 'true');
+      button.querySelector('.toggle-symbol').textContent = '−';
+    } else {
+      panel.classList.add('hidden');
+      button.setAttribute('aria-expanded', 'false');
+      button.querySelector('.toggle-symbol').textContent = '＋';
+    }
+  }
+
+  /**
+   * Membuka terus senarai Topik 1 dan menatal (scroll) ke kad tersebut
+   */
+  function quickOpenTopic1() {
+    const panel = document.getElementById('topic1-list');
+    const btn = document.getElementById('btn-topic1');
+    const card = document.getElementById('card-topic-1');
+
+    if (panel.classList.contains('hidden')) {
+      toggleTopic(btn, 'topic1-list');
+    }
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /**
+   * Memaparkan notifikasi mesra apabila pengguna klik topik yang belum dibuka
+   */
+  let toastTimer;
+  function showComingSoon(topicName) {
+    const toast = document.getElementById('toast-box');
+    document.getElementById('toast-title').textContent = topicName;
+    document.getElementById('toast-desc').textContent = 'Set latihan interaktif sedang disiapkan oleh pensyarah kursus.';
+    toast.classList.remove('hidden');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      hideToast();
+    }, 3500);
+  }
+
+  function hideToast() {
+    document.getElementById('toast-box').classList.add('hidden');
+  }
+
+  /**
+   * Lapisan Keselamatan: Menyekat pintasan papan kekunci (Inspect, View Source, Save, Copy)
+   */
+  document.addEventListener('keydown', function (e) {
+    // Sekat F12
+    if (e.key === 'F12' || e.keyCode === 123) {
+      e.preventDefault();
+      return false;
+    }
+    // Sekat Ctrl+Shift+I / J / C (DevTools)
+    if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+      e.preventDefault();
+      return false;
+    }
+    // Sekat Ctrl+U (View Source), Ctrl+S (Save), Ctrl+C (Copy), Ctrl+P (Print)
+    if (e.ctrlKey && ['u', 'U', 's', 'S', 'c', 'C', 'p', 'P'].includes(e.key)) {
+      e.preventDefault();
+      return false;
+    }
+  });
 </script>
 </body>
 </html>
