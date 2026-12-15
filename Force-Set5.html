@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuiz Interaktif Fizik: Set 1 - Force in Equilibrium (CLO1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf.js untuk muat turun PDF terus dalam 1 halaman A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .scheme-box {
+            transition: all 0.3s ease-in-out;
+        }
+        .option-card {
+            transition: all 0.2s ease;
+        }
+        .option-card:hover {
+            border-color: #b45309;
+            background-color: #fffbeb;
+        }
+        /* Mod kompak apabila dijana menjadi PDF supaya muat dalam 1 muka surat A4 */
+        .pdf-compact-mode {
+            width: 760px !important;
+            max-width: 760px !important;
+            padding: 16px 20px !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+        }
+        .pdf-compact-mode .slip-header {
+            padding-bottom: 8px !important;
+            margin-bottom: 0 !important;
+        }
+        .pdf-compact-mode .slip-title {
+            font-size: 16px !important;
+            line-height: 1.2 !important;
+        }
+        .pdf-compact-mode .slip-score-box {
+            padding: 5px 10px !important;
+        }
+        .pdf-compact-mode .slip-score-val {
+            font-size: 19px !important;
+        }
+        .pdf-compact-mode .slip-meta-box {
+            padding: 6px 10px !important;
+            font-size: 10.5px !important;
+        }
+        .pdf-compact-mode .slip-parts-grid {
+            gap: 5px !important;
+        }
+        .pdf-compact-mode .slip-part-card {
+            padding: 5px !important;
+            font-size: 10.5px !important;
+        }
+        .pdf-compact-mode table {
+            font-size: 10px !important;
+            line-height: 1.25 !important;
+        }
+        .pdf-compact-mode th,
+        .pdf-compact-mode td {
+            padding: 4px 6px !important;
+        }
+        .pdf-compact-mode .slip-footer {
+            padding-top: 5px !important;
+            font-size: 9px !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- Header / Banner -->
+    <header class="no-print bg-gradient-to-r from-amber-900 to-orange-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                <span class="bg-amber-950/60 text-amber-100 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-amber-400/30">SET 1 • FORCE IN EQUILIBRIUM • CLO1 (C1 – C3)</span>
+                <h1 class="text-lg sm:text-2xl font-bold mt-1">Ujian Interaktif: Daya & Keseimbangan Daya</h1>
+            </div>
+            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shrink-0">
+                <div class="text-center sm:text-right">
+                    <div class="text-xs text-amber-100">Markah Semasa</div>
+                    <div id="header-score" class="text-xl font-extrabold text-amber-300">0 / 30</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6" id="quiz-container">
+
+        <!-- Maklumat Pelajar (Nama, No. Matrik & Kelas) -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                <h2 class="font-bold text-slate-900 text-base">Maklumat Pelajar (Untuk Helaian Slip Keputusan)</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Penuh Pelajar</label>
+                    <input type="text" id="student-name" placeholder="Contoh: Muhammad Syakir bin Zulkifli" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">No. Matrik / ID Pelajar</label>
+                    <input type="text" id="student-id" placeholder="Contoh: 10DEE25F1101" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kelas / Seksyen</label>
+                    <input type="text" id="student-class" placeholder="Contoh: DEE1A / Kumpulan 1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Arahan Pelajar -->
+        <div class="no-print bg-amber-50 border-l-4 border-amber-600 p-4 rounded-r-xl shadow-sm">
+            <h2 class="font-bold text-amber-900 text-sm">Arahan kepada Pelajar (Set 1 - Force in Equilibrium, Soalan 1 – 6):</h2>
+            <p class="text-xs sm:text-sm text-amber-800 mt-1 leading-relaxed">
+                Sila lengkapkan maklumat diri di atas dan pilih jawapan yang paling tepat bagi kesemua <strong>6 soalan</strong>. Klik butang <strong>"Semak & Jana Helaian Keputusan"</strong> di bahagian bawah untuk menyemak markah mengikut <strong>Skema Pemarkahan</strong> (30 Markah Penuh) serta memuat turun slip keputusan anda dalam format PDF (1 halaman).
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- SOALAN 1 (CLO 1 / C1): JENIS DAYA & KATEGORI (4 MARKAH)               -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-300 mr-2">CLO1 • C1</span>
+                    <span class="font-bold text-slate-900">1. Identify FOUR (4) types of forces and categorize them as a contact or non-contact forces.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mt-1">Kenal pasti EMPAT (4) jenis daya dan kategorikan daya tersebut sebagai daya sentuhan atau bukan daya sentuhan.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">4 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-700">Kategorikan setiap jenis daya berikut sama ada <strong>Daya Sentuhan (Contact Force)</strong> atau <strong>Bukan Daya Sentuhan (Non-Contact Force)</strong> [1 markah setiap satu]:</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label for="q1_f1" class="block text-xs font-bold text-slate-800 mb-1.5">1. Daya Geseran (Frictional Force) [1m]:</label>
+                        <select id="q1_f1" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Contact Force">Daya Sentuhan (Contact Force)</option>
+                            <option value="Non-Contact Force">Bukan Daya Sentuhan (Non-Contact Force)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q1_f2" class="block text-xs font-bold text-slate-800 mb-1.5">2. Daya Graviti (Gravitational Force) [1m]:</label>
+                        <select id="q1_f2" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Contact Force">Daya Sentuhan (Contact Force)</option>
+                            <option value="Non-Contact Force">Bukan Daya Sentuhan (Non-Contact Force)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q1_f3" class="block text-xs font-bold text-slate-800 mb-1.5">3. Daya Tegangan Tali / Normal (Tension / Normal Force) [1m]:</label>
+                        <select id="q1_f3" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Contact Force">Daya Sentuhan (Contact Force)</option>
+                            <option value="Non-Contact Force">Bukan Daya Sentuhan (Non-Contact Force)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q1_f4" class="block text-xs font-bold text-slate-800 mb-1.5">4. Daya Magnet / Elektrostatik (Magnetic / Electrostatic Force) [1m]:</label>
+                        <select id="q1_f4" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Contact Force">Daya Sentuhan (Contact Force)</option>
+                            <option value="Non-Contact Force">Bukan Daya Sentuhan (Non-Contact Force)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="scheme-q1" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SOALAN 2 (CLO 1 / C1): DUA (2) KESAN DAYA KE ATAS OBJEK (2 MARKAH)    -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-300 mr-2">CLO1 • C1</span>
+                    <span class="font-bold text-slate-900">2. State TWO (2) effects of force on an object.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mt-1">Nyatakan DUA (2) kesan daya ke atas sesuatu objek.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">2 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <label class="block text-sm font-medium text-slate-700">Pilih <strong>DUA (2)</strong> kesan daya ke atas sesuatu objek (2 markah - 1 markah setiap satu):</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                        <input type="checkbox" name="q2_eff" value="Mengubah bentuk atau saiz objek" class="mt-1 mr-3 rounded text-amber-600 q2-cb shrink-0">
+                        <span class="text-sm">Mengubah <strong>bentuk atau saiz</strong> sesuatu objek (Change the shape or size of an object).</span>
+                    </label>
+                    <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                        <input type="checkbox" name="q2_eff" value="Mengubah halaju atau arah gerakan objek" class="mt-1 mr-3 rounded text-amber-600 q2-cb shrink-0">
+                        <span class="text-sm">Mengubah <strong>kelajuan atau arah gerakan</strong> objek (Change the speed or direction of motion).</span>
+                    </label>
+                    <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                        <input type="checkbox" name="q2_eff" value="Mengubah jisim jirim objek" class="mt-1 mr-3 rounded text-amber-600 q2-cb shrink-0">
+                        <span class="text-sm">Mengubah jumlah jisim jirim sesuatu objek (Change the mass of the object).</span>
+                    </label>
+                    <label class="option-card flex items-start p-3.5 border border-slate-200 rounded-xl cursor-pointer">
+                        <input type="checkbox" name="q2_eff" value="Menukarkan unsur kimia objek secara kekal" class="mt-1 mr-3 rounded text-amber-600 q2-cb shrink-0">
+                        <span class="text-sm">Menukarkan jenis bahan kimia objek secara kekal.</span>
+                    </label>
+                </div>
+                <p class="text-xs text-amber-600 font-medium hidden" id="q2-warn">* Anda hanya boleh memilih maksimum 2 kesan daya sahaja.</p>
+
+                <div id="scheme-q2" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SOALAN 3 (CLO 1 / C2): BANDINGKAN BERAT DAN JISIM (6 MARKAH)          -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-300 mr-2">CLO1 • C2</span>
+                    <span class="font-bold text-slate-900">3. Compare weight and mass in terms of: (i) Unit, (ii) Type of quantity, (iii) Variations under different condition.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mt-1">Bandingkan berat dan jisim dari segi: (i) Unit, (ii) Jenis kuantiti, (iii) Perubahan ketika berada pada keadaan yang berbeza.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">6 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+                <!-- (i) Unit [2m] -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <h4 class="font-bold text-sm text-slate-900">i. Unit / <span class="italic font-normal">Unit</span> [2 markah]</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="q3_w_unit" class="block text-xs font-bold text-slate-700 mb-1">Unit SI bagi Berat (Weight) [1m]:</label>
+                            <select id="q3_w_unit" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                                <option value="">-- Pilih Unit Berat --</option>
+                                <option value="Newton (N)">Newton (N)</option>
+                                <option value="Kilogram (kg)">Kilogram (kg)</option>
+                                <option value="Joule (J)">Joule (J)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="q3_m_unit" class="block text-xs font-bold text-slate-700 mb-1">Unit SI bagi Jisim (Mass) [1m]:</label>
+                            <select id="q3_m_unit" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                                <option value="">-- Pilih Unit Jisim --</option>
+                                <option value="Newton (N)">Newton (N)</option>
+                                <option value="Kilogram (kg)">Kilogram (kg)</option>
+                                <option value="Gram (g)">Gram (g)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- (ii) Type of quantity [2m] -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <h4 class="font-bold text-sm text-slate-900">ii. Type of quantity / <span class="italic font-normal">Jenis kuantiti</span> [2 markah]</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="q3_w_type" class="block text-xs font-bold text-slate-700 mb-1">Jenis Kuantiti bagi Berat (Weight) [1m]:</label>
+                            <select id="q3_w_type" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                                <option value="">-- Pilih Jenis Kuantiti Berat --</option>
+                                <option value="Kuantiti Vektor & Terbitan">Kuantiti Vektor (atau Kuantiti Terbitan)</option>
+                                <option value="Kuantiti Skalar & Asas">Kuantiti Skalar (atau Kuantiti Asas)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="q3_m_type" class="block text-xs font-bold text-slate-700 mb-1">Jenis Kuantiti bagi Jisim (Mass) [1m]:</label>
+                            <select id="q3_m_type" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                                <option value="">-- Pilih Jenis Kuantiti Jisim --</option>
+                                <option value="Kuantiti Vektor & Terbitan">Kuantiti Vektor (atau Kuantiti Terbitan)</option>
+                                <option value="Kuantiti Skalar & Asas">Kuantiti Skalar (atau Kuantiti Asas)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- (iii) Variations under different condition [2m] -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <h4 class="font-bold text-sm text-slate-900">iii. Variations under different condition / <span class="italic font-normal">Perubahan ketika berada pada keadaan yang berbeza</span> [2 markah]</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="q3_w_var" class="block text-xs font-bold text-slate-700 mb-1">Perubahan Berat (Weight) di tempat berbeza [1m]:</label>
+                            <select id="q3_w_var" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                                <option value="">-- Pilih Sifat Perubahan Berat --</option>
+                                <option value="Berubah bergantung kepada tarikan graviti (g)">Berubah bergantung kepada kekuatan medan graviti (g)</option>
+                                <option value="Sentiasa tetap / malar di mana-mana tempat">Sentiasa tetap / malar di mana-mana tempat</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="q3_m_var" class="block text-xs font-bold text-slate-700 mb-1">Perubahan Jisim (Mass) di tempat berbeza [1m]:</label>
+                            <select id="q3_m_var" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                                <option value="">-- Pilih Sifat Perubahan Jisim --</option>
+                                <option value="Berubah bergantung kepada tarikan graviti (g)">Berubah bergantung kepada kekuatan medan graviti (g)</option>
+                                <option value="Sentiasa tetap / malar di mana-mana tempat">Sentiasa tetap / malar di mana-mana tempat</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scheme-q3" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SOALAN 4 (CLO 1 / C2): KESEIMBANGAN DAYA & KESAN PADA GERAKAN (4M)    -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-300 mr-2">CLO1 • C2</span>
+                    <span class="font-bold text-slate-900">4. Explain equilibrium of forces and state its effects on an object's motion.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mt-1">Terangkan keseimbangan daya dan nyatakan kesannya terhadap objek yang bergerak.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">4 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <!-- Penerangan Keseimbangan Daya [2m] -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-800 uppercase">1. Penerangan Keseimbangan Daya (Equilibrium of Forces) [2m]:</label>
+                        <div class="space-y-2">
+                            <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="q4_exp" value="correct" class="mt-1 mr-2.5 text-amber-600 shrink-0">
+                                <span class="text-xs sm:text-sm">Keadaan apabila <strong>daya paduan (jumlah vektor semua daya) yang bertindak ke atas objek adalah sifar</strong> (ΣF = 0 N).</span>
+                            </label>
+                            <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="q4_exp" value="wrong1" class="mt-1 mr-2.5 text-amber-600 shrink-0">
+                                <span class="text-xs sm:text-sm">Keadaan apabila daya paduan bertindak ke atas objek menghasilkan pecutan yang seragam.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Kesan terhadap objek yang bergerak [2m] -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-800 uppercase">2. Kesannya terhadap objek yang bergerak [2m]:</label>
+                        <div class="space-y-2">
+                            <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="q4_eff" value="correct" class="mt-1 mr-2.5 text-amber-600 shrink-0">
+                                <span class="text-xs sm:text-sm">Objek yang sedang bergerak akan <strong>terus bergerak dengan halaju malar (seragam)</strong> pada arah yang sama (pecutan, a = 0).</span>
+                            </label>
+                            <label class="option-card flex items-start p-3 bg-white border border-slate-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="q4_eff" value="wrong1" class="mt-1 mr-2.5 text-amber-600 shrink-0">
+                                <span class="text-xs sm:text-sm">Objek yang sedang bergerak akan serta-merta memecut dengan laju yang bertambah.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scheme-q4" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SOALAN 5 (CLO 1 / C3): MAGNITUD DAN ARAH DAYA PADUAN (9 MARKAH)        -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-300 mr-2">CLO1 • C3</span>
+                    <span class="font-bold text-slate-900">5. Calculate the magnitude and direction of the resultant force.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mt-1">Kirakan magnitud dan arah daya paduan daya.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">9 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+                <!-- Lukisan SVG Rajah 1: 8N ke kanan (menuju asalan), 10N pada 45° atas paksi +x, 15N pada 10° kiri dari paksi -y -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+                    <svg viewBox="0 0 420 270" class="w-full max-w-md h-auto">
+                        <!-- Paksi Rujukan Putus-putus -->
+                        <line x1="210" y1="25" x2="210" y2="245" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4"/>
+                        <line x1="80" y1="135" x2="340" y2="135" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+                        <!-- Daya 8 N (Mendatar ke kanan menuju titik tengah) -->
+                        <line x1="100" y1="135" x2="206" y2="135" stroke="#1e40af" stroke-width="2.4"/>
+                        <polyline points="196,129 207,135 196,141" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+                        <text x="82" y="139" font-size="14" font-weight="bold" text-anchor="end" fill="#0f172a">8 N</text>
+
+                        <!-- Daya 10 N (Suku pertama: 45° dari paksi +x) -->
+                        <line x1="210" y1="135" x2="285" y2="60" stroke="#1e40af" stroke-width="2.4"/>
+                        <polyline points="274,61 286,59 284,71" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+                        <text x="292" y="54" font-size="14" font-weight="bold" fill="#0f172a">10 N</text>
+                        <!-- Lengkok Sudut 45° -->
+                        <path d="M 235,135 A 25,25 0 0,0 227.7,117.3" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                        <text x="242" y="128" font-size="13" font-weight="bold" fill="#0f172a">45°</text>
+
+                        <!-- Daya 15 N (Suku ketiga: 10° ke kiri dari paksi -y) -->
+                        <line x1="210" y1="135" x2="188" y2="232" stroke="#1e40af" stroke-width="2.4"/>
+                        <polyline points="184,221 188,233 197,224" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+                        <text x="178" y="246" font-size="14" font-weight="bold" text-anchor="end" fill="#0f172a">15 N</text>
+                        <!-- Lengkok Sudut 10° -->
+                        <path d="M 204,162 A 28,28 0 0,0 210,163" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                        <text x="197" y="177" font-size="12" font-weight="bold" text-anchor="end" fill="#0f172a">10°</text>
+                    </svg>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Figure 1 / <span class="italic">Rajah 1</span></p>
+                </div>
+
+                <!-- Langkah Kerja Skema (9 Markah: 2.5m ΣFx, 2.5m ΣFy, 2m Magnitud FR, 2m Arah θ) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label for="q5_fx" class="block text-xs font-bold text-slate-700 mb-1.5">1. Jumlah Komponen Daya Mengufuk (ΣFₓ) [2.5m]:</label>
+                        <select id="q5_fx" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Nilai ΣFₓ --</option>
+                            <option value="12.47 N">12.47 N (8 + 10 cos 45° - 15 sin 10°)</option>
+                            <option value="17.68 N">17.68 N</option>
+                            <option value="-3.53 N">-3.53 N</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q5_fy" class="block text-xs font-bold text-slate-700 mb-1.5">2. Jumlah Komponen Daya Menegak (ΣFᵧ) [2.5m]:</label>
+                        <select id="q5_fy" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Nilai ΣFᵧ --</option>
+                            <option value="-7.70 N">-7.70 N (10 sin 45° - 15 cos 10°)</option>
+                            <option value="21.84 N">21.84 N</option>
+                            <option value="4.47 N">4.47 N</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q5_mag" class="block text-xs font-bold text-slate-700 mb-1.5">3. Magnitud Daya Paduan (F_R = √(ΣFₓ² + ΣFᵧ²)) [2m]:</label>
+                        <select id="q5_mag" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Magnitud Daya Paduan --</option>
+                            <option value="14.66 N">14.66 N</option>
+                            <option value="20.17 N">20.17 N</option>
+                            <option value="4.77 N">4.77 N</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q5_dir" class="block text-xs font-bold text-slate-700 mb-1.5">4. Arah Daya Paduan (θ dari paksi +x) [2m]:</label>
+                        <select id="q5_dir" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Arah Sudut θ --</option>
+                            <option value="31.70° di bawah paksi +x (328.30°)">31.70° di bawah paksi +x (atau 328.30°)</option>
+                            <option value="58.30° di atas paksi +x">58.30° di atas paksi +x</option>
+                            <option value="31.70° di atas paksi -x">31.70° di atas paksi -x</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="scheme-q5" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SOALAN 6 (CLO 1 / C3): PUSAT GRAVITI DARI TITIK A (5 MARKAH)          -->
+        <!-- ===================================================================== -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-300 mr-2">CLO1 • C3</span>
+                    <span class="font-bold text-slate-900">6. Calculate the center of gravity from point A to keep the beam in equilibrium.</span>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mt-1">Kirakan pusat graviti dari titik A untuk memastikan rasuk berada dalam keseimbangan.</p>
+                </div>
+                <span class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full shrink-0">5 Markah</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+                <!-- Lukisan SVG Rajah 2: Rasuk dengan pangsi A di kiri, daya 10N pada 1m dari A, daya 5N pada sudut 40° di hujung kanan (3.5m dari A) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+                    <svg viewBox="0 0 480 215" class="w-full max-w-lg h-auto">
+                        <!-- Rasuk Mendatar -->
+                        <line x1="95" y1="145" x2="365" y2="145" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+
+                        <!-- Titik Pangsi A -->
+                        <circle cx="95" cy="145" r="4.5" fill="#d97706" stroke="#0f172a" stroke-width="1.5"/>
+                        <text x="80" y="150" font-size="15" font-weight="bold" text-anchor="end" fill="#0f172a">A</text>
+
+                        <!-- Daya 10 N menegak ke bawah pada 1 m dari A (x = 172) -->
+                        <line x1="172" y1="65" x2="172" y2="138" stroke="#1e40af" stroke-width="2.4"/>
+                        <polyline points="166,128 172,139 178,128" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+                        <text x="172" y="55" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">10 N</text>
+
+                        <!-- Garis Rujukan Putus-putus di Hujung Kanan (x = 365) -->
+                        <line x1="365" y1="55" x2="365" y2="195" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+                        <line x1="365" y1="145" x2="435" y2="145" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+                        <!-- Daya 5 N condong 40° menuju hujung kanan rasuk (x = 365, y = 145) -->
+                        <line x1="422" y1="88" x2="369" y2="141" stroke="#1e40af" stroke-width="2.4"/>
+                        <polyline points="370,130 368,142 380,140" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+                        <text x="426" y="80" font-size="14" font-weight="bold" fill="#0f172a">5 N</text>
+                        <!-- Lengkok Sudut 40° -->
+                        <path d="M 392,145 A 27,27 0 0,0 385.6,127.6" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                        <text x="398" y="138" font-size="13" font-weight="bold" fill="#0f172a">40°</text>
+
+                        <!-- Anak Panah Dimensi 1 m dan 2.5 m -->
+                        <line x1="95" y1="163" x2="172" y2="163" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/>
+                        <polyline points="101,159 95,163 101,167" fill="none" stroke="#334155" stroke-width="1.3"/>
+                        <polyline points="166,159 172,163 166,167" fill="none" stroke="#334155" stroke-width="1.3"/>
+                        <text x="133.5" y="182" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">1 m</text>
+
+                        <line x1="172" y1="163" x2="365" y2="163" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/>
+                        <polyline points="178,159 172,163 178,167" fill="none" stroke="#334155" stroke-width="1.3"/>
+                        <polyline points="359,159 365,163 359,167" fill="none" stroke="#334155" stroke-width="1.3"/>
+                        <text x="268.5" y="182" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">2.5 m</text>
+                    </svg>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Figure 2 / <span class="italic">Rajah 2</span></p>
+                </div>
+
+                <!-- Langkah Kerja Skema (5 Markah: 2m Komponen menegak 5 sin 40°, 3m Pusat Graviti x̄) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label for="q6_fy" class="block text-xs font-bold text-slate-700 mb-1.5">1. Komponen Menegak Daya 5 N (F₂ᵧ = 5 sin 40°) [2m]:</label>
+                        <select id="q6_fy" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Komponen Menegak --</option>
+                            <option value="3.21 N">3.21 N (3.214 N)</option>
+                            <option value="3.83 N">3.83 N</option>
+                            <option value="5.00 N">5.00 N</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q6_cg" class="block text-xs font-bold text-slate-700 mb-1.5">2. Jarak Pusat Graviti dari Titik A (x̄) [3m]:</label>
+                        <select id="q6_cg" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- Pilih Pusat Graviti dari A --</option>
+                            <option value="1.61 m">1.61 m (atau 1.608 m)</option>
+                            <option value="1.75 m">1.75 m</option>
+                            <option value="1.83 m">1.83 m</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="scheme-q6" class="hidden scheme-box bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- Butang Tindakan Utama -->
+        <div class="no-print flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button type="button" onclick="gradeQuiz()" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-3.5 px-8 rounded-xl shadow-md transition transform active:scale-95 text-base cursor-pointer">
+                Semak & Jana Helaian Keputusan
+            </button>
+            <button type="button" onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3.5 px-6 rounded-xl transition text-base cursor-pointer">
+                Set Semula Kuiz
+            </button>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 1 HELAIAN SLIP KEPUTUSAN RASMI (MUAT TURUN PDF 1 MUKA SURAT)           -->
+        <!-- ===================================================================== -->
+        <section id="result-sheet-wrapper" class="hidden space-y-4 pt-4">
+            
+            <!-- Bar Kawalan Muat Turun PDF Sahaja -->
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="text-center sm:text-left">
+                    <h3 class="font-bold text-sm sm:text-base">Helaian Keputusan Set 1 (Force in Equilibrium) Telah Dijana!</h3>
+                    <p class="text-xs text-slate-300">Muat turun slip keputusan lengkap ini terus dalam format PDF (muat 1 halaman A4).</p>
+                </div>
+                <div class="flex justify-center">
+                    <button type="button" id="btn-download-pdf" onclick="downloadResultPDF()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+                        </svg>
+                        <span>Muat Turun PDF (1 Halaman)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kertas Slip Keputusan 1 Helaian -->
+            <div id="official-slip" class="bg-white rounded-2xl shadow-lg border-2 border-slate-800 p-6 sm:p-8 space-y-3.5">
+                
+                <!-- Kepala Slip -->
+                <div class="slip-header border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-amber-700">Slip Keputusan Penilaian Interaktif • Set 1 (CLO1)</p>
+                        <h2 class="slip-title text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Daya & Keseimbangan Daya (Force in Equilibrium)</h2>
+                        <p class="text-xs text-slate-500 mt-1" id="slip-timestamp">Tarikh & Masa: -</p>
+                    </div>
+                    <div class="slip-score-box bg-amber-50 border-2 border-amber-700 px-5 py-3 rounded-xl text-center min-w-[140px] self-stretch sm:self-auto flex flex-col justify-center">
+                        <span class="text-[11px] font-bold uppercase text-amber-800 tracking-wider">Markah Akhir</span>
+                        <span id="slip-total-score" class="slip-score-val text-2xl sm:text-3xl font-black text-amber-950">0 / 30</span>
+                        <span id="slip-grade-percent" class="text-xs font-bold text-amber-700">0% (Gred: -)</span>
+                    </div>
+                </div>
+
+                <!-- Butiran Pelajar -->
+                <div class="slip-meta-box grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Nama Penuh Pelajar</span>
+                        <span id="slip-name" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">No. Matrik / ID</span>
+                        <span id="slip-id" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Kelas / Seksyen</span>
+                        <span id="slip-class" class="font-bold text-slate-900 break-words">-</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Pecahan Aras CLO1 (C1, C2, C3) -->
+                <div class="slip-parts-grid grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                    <div class="slip-part-card bg-slate-100 p-2 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Soalan 1–2 (C1)</span>
+                        <span id="slip-part-c1" class="font-extrabold text-slate-900 text-base">0 / 6</span>
+                    </div>
+                    <div class="slip-part-card bg-slate-100 p-2 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Soalan 3–4 (C2)</span>
+                        <span id="slip-part-c2" class="font-extrabold text-slate-900 text-base">0 / 10</span>
+                    </div>
+                    <div class="slip-part-card bg-slate-100 p-2 rounded-xl border border-slate-200">
+                        <span class="block text-slate-600 font-medium">Soalan 5–6 (C3)</span>
+                        <span id="slip-part-c3" class="font-extrabold text-slate-900 text-base">0 / 14</span>
+                    </div>
+                </div>
+
+                <!-- Jadual Perbandingan Jawapan Pelajar vs Skema Jawapan Sebenar -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-2.5 rounded-tl-lg w-14">Soalan</th>
+                                <th class="p-2.5">Jawapan Dipilih Pelajar</th>
+                                <th class="p-2.5">Jawapan Sebenar & Skema Pemarkahan</th>
+                                <th class="p-2.5 rounded-tr-lg text-center w-16">Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="slip-table-body" class="divide-y divide-slate-200 border border-slate-200">
+                            <!-- Diisi secara dinamik oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Nota Kaki Slip -->
+                <div class="slip-footer pt-2 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+                    <span>Dijana secara automatik oleh Sistem Penilaian Interaktif CLO1 (Set 1 - Force in Equilibrium)</span>
+                    <span>Skema Pemarkahan Standard Peperiksaan (30 Markah Penuh)</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mesej Notifikasi Custom -->
+    <div id="toast-msg" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
+
+    <script>
+        // Hadkan pilihan checkbox maksimum 2 untuk Soalan 2
+        function setupCheckboxLimit(selector, warnId, maxLimit) {
+            const checkboxes = document.querySelectorAll(selector);
+            const warnEl = document.getElementById(warnId);
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checked = document.querySelectorAll(selector + ':checked');
+                    if (checked.length > maxLimit) {
+                        cb.checked = false;
+                        warnEl.classList.remove('hidden');
+                        showToast(`Anda hanya dibenarkan memilih maksimum ${maxLimit} kesan daya sahaja.`);
+                    } else {
+                        warnEl.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        setupCheckboxLimit('.q2-cb', 'q2-warn', 2);
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function getGrade(percent) {
+            if (percent >= 80) return "A (Cemerlang)";
+            if (percent >= 65) return "B (Kepujian)";
+            if (percent >= 50) return "C (Lulus)";
+            if (percent >= 40) return "D (Lulus Lemah)";
+            return "F (Gagal - Perlu Ulangkaji)";
+        }
+
+        function gradeQuiz() {
+            let scoreC1 = 0; // Soalan 1 (4m) + Soalan 2 (2m) = 6m
+            let scoreC2 = 0; // Soalan 3 (6m) + Soalan 4 (4m) = 10m
+            let scoreC3 = 0; // Soalan 5 (9m) + Soalan 6 (5m) = 14m
+            const rowsData = [];
+
+            // --- SOALAN 1: FOUR (4) types of forces & categories (4 Markah) ---
+            let s_q1 = 0;
+            const f1 = document.getElementById('q1_f1').value;
+            const f2 = document.getElementById('q1_f2').value;
+            const f3 = document.getElementById('q1_f3').value;
+            const f4 = document.getElementById('q1_f4').value;
+
+            if (f1 === 'Contact Force') s_q1 += 1;
+            if (f2 === 'Non-Contact Force') s_q1 += 1;
+            if (f3 === 'Contact Force') s_q1 += 1;
+            if (f4 === 'Non-Contact Force') s_q1 += 1;
+            scoreC1 += s_q1;
+
+            const q1StudentSummary = `Geseran: ${f1 || '-'}, Graviti: ${f2 || '-'}<br>Tegangan/Normal: ${f3 || '-'}, Magnet: ${f4 || '-'}`;
+            const q1SchemeSummary = `<strong>Contact [2m]:</strong> Frictional Force [1m], Tension/Normal Force [1m].<br><strong>Non-Contact [2m]:</strong> Gravitational Force [1m], Magnetic/Electrostatic Force [1m].`;
+
+            document.getElementById('scheme-q1').classList.remove('hidden');
+            document.getElementById('scheme-q1').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan Soalan 1:</span>
+                    <span>Markah Anda: ${s_q1} / 4</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${q1SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "S1", student: q1StudentSummary, scheme: q1SchemeSummary, mark: `${s_q1} / 4`, full: s_q1 === 4 });
+
+            // --- SOALAN 2: TWO (2) effects of force on an object (2 Markah) ---
+            let s_q2 = 0;
+            const effChecked = Array.from(document.querySelectorAll('.q2-cb:checked')).map(el => el.value);
+            if (effChecked.includes('Mengubah bentuk atau saiz objek')) s_q2 += 1;
+            if (effChecked.includes('Mengubah halaju atau arah gerakan objek')) s_q2 += 1;
+            scoreC1 += s_q2;
+
+            const q2StudentSummary = effChecked.length ? effChecked.join('; ') : 'Tiada jawapan dipilih';
+            const q2SchemeSummary = `1. Mengubah <strong>bentuk atau saiz</strong> objek [1m].<br>2. Mengubah <strong>kelajuan atau arah gerakan</strong> objek [1m].`;
+
+            document.getElementById('scheme-q2').classList.remove('hidden');
+            document.getElementById('scheme-q2').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan Soalan 2:</span>
+                    <span>Markah Anda: ${s_q2} / 2</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${q2SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "S2", student: q2StudentSummary, scheme: q2SchemeSummary, mark: `${s_q2} / 2`, full: s_q2 === 2 });
+
+            // --- SOALAN 3: Compare weight and mass (6 Markah) ---
+            let s_q3 = 0;
+            const wUnit = document.getElementById('q3_w_unit').value;
+            const mUnit = document.getElementById('q3_m_unit').value;
+            const wType = document.getElementById('q3_w_type').value;
+            const mType = document.getElementById('q3_m_type').value;
+            const wVar = document.getElementById('q3_w_var').value;
+            const mVar = document.getElementById('q3_m_var').value;
+
+            if (wUnit === 'Newton (N)') s_q3 += 1;
+            if (mUnit === 'Kilogram (kg)') s_q3 += 1;
+            if (wType === 'Kuantiti Vektor & Terbitan') s_q3 += 1;
+            if (mType === 'Kuantiti Skalar & Asas') s_q3 += 1;
+            if (wVar === 'Berubah bergantung kepada tarikan graviti (g)') s_q3 += 1;
+            if (mVar === 'Sentiasa tetap / malar di mana-mana tempat') s_q3 += 1;
+            scoreC2 += s_q3;
+
+            const q3StudentSummary = `<strong>i. Unit:</strong> Berat=${wUnit || '-'}, Jisim=${mUnit || '-'}<br><strong>ii. Jenis:</strong> Berat=${wType || '-'}, Jisim=${mType || '-'}<br><strong>iii. Sifat:</strong> Berat=${wVar ? 'Berubah ikut g' : '-'}, Jisim=${mVar ? 'Tetap/Malar' : '-'}`;
+            const q3SchemeSummary = `<strong>i. Unit [2m]:</strong> Berat = Newton (N) [1m]; Jisim = Kilogram (kg) [1m].<br><strong>ii. Jenis [2m]:</strong> Berat = Vektor/Terbitan [1m]; Jisim = Skalar/Asas [1m].<br><strong>iii. Perubahan [2m]:</strong> Berat berubah ikut graviti (g) [1m]; Jisim sentiasa tetap/malar [1m].`;
+
+            document.getElementById('scheme-q3').classList.remove('hidden');
+            document.getElementById('scheme-q3').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan Soalan 3:</span>
+                    <span>Markah Anda: ${s_q3} / 6</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${q3SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "S3", student: q3StudentSummary, scheme: q3SchemeSummary, mark: `${s_q3} / 6`, full: s_q3 === 6 });
+
+            // --- SOALAN 4: Explain equilibrium of forces & effects on motion (4 Markah) ---
+            let s_q4 = 0;
+            const q4Exp = document.querySelector('input[name="q4_exp"]:checked');
+            let q4ExpText = "Tiada";
+            if (q4Exp) {
+                if (q4Exp.value === 'correct') {
+                    s_q4 += 2;
+                    q4ExpText = "Daya paduan = 0 N / ΣF = 0 (Betul)";
+                } else {
+                    q4ExpText = "Salah";
+                }
+            }
+            const q4Eff = document.querySelector('input[name="q4_eff"]:checked');
+            let q4EffText = "Tiada";
+            if (q4Eff) {
+                if (q4Eff.value === 'correct') {
+                    s_q4 += 2;
+                    q4EffText = "Terus bergerak dengan halaju malar (Betul)";
+                } else {
+                    q4EffText = "Salah";
+                }
+            }
+            scoreC2 += s_q4;
+
+            const q4StudentSummary = `<strong>Penerangan:</strong> ${q4ExpText}<br><strong>Kesan Gerakan:</strong> ${q4EffText}`;
+            const q4SchemeSummary = `<strong>Penerangan [2m]:</strong> Daya paduan (jumlah vektor semua daya) yang bertindak ke atas objek adalah sifar (ΣF = 0).<br><strong>Kesan [2m]:</strong> Objek bergerak terus bergerak dengan <strong>halaju malar (seragam)</strong> pada garis lurus.`;
+
+            document.getElementById('scheme-q4').classList.remove('hidden');
+            document.getElementById('scheme-q4').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan Soalan 4:</span>
+                    <span>Markah Anda: ${s_q4} / 4</span>
+                </div>
+                <div class="text-emerald-800 space-y-1">${q4SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "S4", student: q4StudentSummary, scheme: q4SchemeSummary, mark: `${s_q4} / 4`, full: s_q4 === 4 });
+
+            // --- SOALAN 5: Magnitude and direction of resultant force (9 Markah) ---
+            let s_q5 = 0;
+            const q5Fx = document.getElementById('q5_fx').value;
+            const q5Fy = document.getElementById('q5_fy').value;
+            const q5Mag = document.getElementById('q5_mag').value;
+            const q5Dir = document.getElementById('q5_dir').value;
+
+            if (q5Fx === '12.47 N') s_q5 += 2.5;
+            if (q5Fy === '-7.70 N') s_q5 += 2.5;
+            if (q5Mag === '14.66 N') s_q5 += 2;
+            if (q5Dir === '31.70° di bawah paksi +x (328.30°)') s_q5 += 2;
+            scoreC3 += s_q5;
+
+            const q5StudentSummary = `ΣFₓ: <span class="font-mono">${q5Fx || '-'}</span>, ΣFᵧ: <span class="font-mono">${q5Fy || '-'}</span><br>F_R: <strong>${q5Mag || '-'}</strong> | Arah: ${q5Dir || '-'}`;
+            const q5SchemeSummary = `<span class="font-mono text-xs">ΣFₓ = 8 + 10 cos 45° - 15 sin 10° = <strong>12.47 N</strong> [2.5m]<br>ΣFᵧ = 10 sin 45° - 15 cos 10° = <strong>-7.70 N</strong> [2.5m]<br>F_R = √(12.47² + (-7.70)²) = <strong>14.66 N</strong> [2m]<br>θ = tan⁻¹(7.70 / 12.47) = <strong>31.70° di bawah paksi +x</strong> (328.30°) [2m]</span>`;
+
+            document.getElementById('scheme-q5').classList.remove('hidden');
+            document.getElementById('scheme-q5').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan Soalan 5:</span>
+                    <span>Markah Anda: ${s_q5} / 9</span>
+                </div>
+                <div class="text-emerald-800">${q5SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "S5", student: q5StudentSummary, scheme: q5SchemeSummary, mark: `${s_q5} / 9`, full: s_q5 === 9 });
+
+            // --- SOALAN 6: Center of gravity from point A (5 Markah) ---
+            let s_q6 = 0;
+            const q6Fy = document.getElementById('q6_fy').value;
+            const q6Cg = document.getElementById('q6_cg').value;
+
+            if (q6Fy === '3.21 N') s_q6 += 2;
+            if (q6Cg === '1.61 m') s_q6 += 3;
+            scoreC3 += s_q6;
+
+            const q6StudentSummary = `F₂ᵧ: <span class="font-mono">${q6Fy || '-'}</span><br>Pusat Graviti (x̄): <strong>${q6Cg || '-'}</strong>`;
+            const q6SchemeSummary = `<span class="font-mono text-xs">F₂ᵧ = 5 sin 40° = <strong>3.214 N</strong> [2m]<br>x̄ = [(10 × 1.0) + (3.214 × 3.5)] / (10 + 3.214) = 21.25 / 13.214 = <strong>1.61 m</strong> dari A [3m]</span>`;
+
+            document.getElementById('scheme-q6').classList.remove('hidden');
+            document.getElementById('scheme-q6').innerHTML = `
+                <div class="flex justify-between font-bold text-emerald-900 mb-1">
+                    <span>Skema Pemarkahan Soalan 6:</span>
+                    <span>Markah Anda: ${s_q6} / 5</span>
+                </div>
+                <div class="text-emerald-800">${q6SchemeSummary}</div>
+            `;
+            rowsData.push({ q: "S6", student: q6StudentSummary, scheme: q6SchemeSummary, mark: `${s_q6} / 5`, full: s_q6 === 5 });
+
+            // --- KEMASKINI SKOR & HELAIAN KEPUTUSAN RASMI ---
+            const totalScore = scoreC1 + scoreC2 + scoreC3;
+            const percentage = Math.round((totalScore / 30) * 100);
+            const gradeLabel = getGrade(percentage);
+
+            const studentName = document.getElementById('student-name').value.trim() || "Pelajar (Tidak Dinyatakan)";
+            const studentId = document.getElementById('student-id').value.trim() || "-";
+            const studentClass = document.getElementById('student-class').value.trim() || "-";
+            const nowStr = new Date().toLocaleString('ms-MY', { dateStyle: 'long', timeStyle: 'short' });
+
+            document.getElementById('header-score').textContent = `${totalScore} / 30`;
+            document.getElementById('slip-timestamp').textContent = `Tarikh & Masa Penilaian: ${nowStr}`;
+            document.getElementById('slip-name').textContent = studentName;
+            document.getElementById('slip-id').textContent = studentId;
+            document.getElementById('slip-class').textContent = studentClass;
+
+            document.getElementById('slip-total-score').textContent = `${totalScore} / 30`;
+            document.getElementById('slip-grade-percent').textContent = `${percentage}% • ${gradeLabel}`;
+            document.getElementById('slip-part-c1').textContent = `${scoreC1} / 6`;
+            document.getElementById('slip-part-c2').textContent = `${scoreC2} / 10`;
+            document.getElementById('slip-part-c3').textContent = `${scoreC3} / 14`;
+
+            const tbody = document.getElementById('slip-table-body');
+            tbody.innerHTML = rowsData.map(row => `
+                <tr class="${row.full ? 'bg-emerald-50/40' : 'bg-white'}">
+                    <td class="p-2.5 font-bold text-slate-900 align-top">${row.q}</td>
+                    <td class="p-2.5 text-slate-700 align-top">${row.student}</td>
+                    <td class="p-2.5 text-emerald-900 bg-emerald-50/30 align-top">${row.scheme}</td>
+                    <td class="p-2.5 font-extrabold text-center align-top ${row.full ? 'text-emerald-700' : 'text-amber-700'}">${row.mark}</td>
+                </tr>
+            `).join('');
+
+            const sheetWrapper = document.getElementById('result-sheet-wrapper');
+            sheetWrapper.classList.remove('hidden');
+            sheetWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            showToast(`Penilaian Set 1 (Force in Equilibrium) selesai! Markah: ${totalScore} / 30 (${percentage}%)`);
+        }
+
+        // Fungsi Muat Turun 1 Helaian Slip Keputusan terus sebagai PDF (1 muka surat A4)
+        async function downloadResultPDF() {
+            const slipEl = document.getElementById('official-slip');
+            const btn = document.getElementById('btn-download-pdf');
+            const rawName = document.getElementById('student-name').value.trim() || "Pelajar";
+            const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+            if (typeof html2pdf === 'undefined') {
+                showToast("Pustaka PDF sedang dimuatkan. Sila cuba sebentar lagi.");
+                return;
+            }
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Menjana PDF 1 Halaman...</span>';
+
+            slipEl.classList.add('pdf-compact-mode');
+
+            const opt = {
+                margin:       [5, 5, 5, 5],
+                filename:     `Slip_Keputusan_ForceEquilibrium_Set1_${safeName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all'] }
+            };
+
+            try {
+                await html2pdf().set(opt).from(slipEl).save();
+                showToast("Fail PDF Set 1 (Force in Equilibrium) berjaya dimuat turun dalam 1 halaman!");
+            } catch (err) {
+                showToast("Gagal menjana PDF secara automatik. Sila cuba semula.");
+            } finally {
+                slipEl.classList.remove('pdf-compact-mode');
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHTML;
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.scheme-box').forEach(el => el.classList.add('hidden'));
+            document.getElementById('result-sheet-wrapper').classList.add('hidden');
+            document.getElementById('header-score').textContent = '0 / 30';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Kuiz Set 1 (Force in Equilibrium) telah ditetapkan semula.");
+        }
+    </script>
+</body>
+</html>
+```
